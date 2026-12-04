@@ -161,6 +161,7 @@ email_copied: Email copied.
 email_copy_failed: Select and copy the address manually.
 patents_in_research: View patents in Research
 publication_labels: Publication classifications
+cas_top_suffix: " Top"
 cas_zones:
   "1": CAS Zone 1
   "2": CAS Zone 2

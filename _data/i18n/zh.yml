@@ -161,8 +161,9 @@ email_copied: 已复制邮箱。
 email_copy_failed: 请手动复制已选中的邮箱。
 patents_in_research: 前往科学研究查看专利
 publication_labels: 论文分类
+cas_top_suffix: "Top"
 cas_zones:
-  "1": 中科院一区
-  "2": 中科院二区
-  "3": 中科院三区
-  "4": 中科院四区
+  "1": 中科院1区
+  "2": 中科院2区
+  "3": 中科院3区
+  "4": 中科院4区

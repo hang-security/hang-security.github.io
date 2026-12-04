@@ -39,7 +39,7 @@ if (publications) {
     entries: Array.from(group.querySelectorAll("[data-paper]"), (paper) => {
       const metadata = [".publication-title", ".publication-authors", ".publication-venue", ".publication-classification"]
         .map((selector) => paper.querySelector(selector)?.textContent || "");
-      return { paper, text: normalize([...metadata, paper.dataset.keywords].join(" ")) };
+      return { paper, text: normalize([...metadata, paper.dataset.venueName, paper.dataset.keywords].join(" ")) };
     }),
   }));
 

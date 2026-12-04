@@ -352,7 +352,6 @@ main:focus { outline: 0; }
 }
 .venue-label {
   display: inline-block;
-  margin-inline-end: .31rem;
   padding: .08rem .36rem;
   background: var(--wash);
   color: var(--ink);

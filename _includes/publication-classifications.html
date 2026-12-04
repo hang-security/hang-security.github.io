@@ -1,17 +1,17 @@
 {% assign classification_tags = include.paper.classifications %}
-{% if include.inline_ccf %}
-  {% assign classification_tags = classification_tags | where: 'kind', 'ccf' %}
-{% elsif include.exclude_ccf %}
-  {% assign classification_tags = classification_tags | where_exp: 'tag', "tag.kind != 'ccf'" %}
+{% if include.inline_ranks %}
+  {% assign classification_tags = classification_tags | where: 'inline_rank', true %}
+{% elsif include.exclude_inline_ranks %}
+  {% assign classification_tags = classification_tags | where: 'inline_rank', false %}
 {% endif %}
 {% if classification_tags.size > 0 %}
-  <ul class="publication-tags{% if include.inline_ccf %} publication-tags--inline{% endif %}" aria-label="{{ t.publication_labels }}" role="list">
+  <ul class="publication-tags{% if include.inline_ranks %} publication-tags--inline{% endif %}" aria-label="{{ t.publication_labels }}" role="list">
     {% for tag in classification_tags %}
       <li class="publication-tag{% if tag.kind == 'ccf' %} publication-tag--ccf{% endif %}"{% if tag.source %} title="{{ tag.source | escape }}"{% endif %}>
         {%- case tag.kind -%}
           {%- when 'ccf' -%}CCF {{ tag.value | escape }}
           {%- when 'jcr' -%}JCR {{ tag.value | escape }}
-          {%- when 'cas' -%}{{ t.cas_zones[tag.value] | escape }}
+          {%- when 'cas' -%}{{ t.cas_zones[tag.value] | escape }}{% if tag.top %}{{ t.cas_top_suffix | escape }}{% endif %}
           {%- when 'esi' -%}ESI Highly Cited
           {%- else -%}{{ tag.value | escape }}
         {%- endcase -%}

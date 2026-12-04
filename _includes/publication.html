@@ -10,7 +10,7 @@
     {% if links != '' %}<div class="publication-actions">{{ links }}</div>{% endif %}
   </li>
 {% else %}
-  <li class="publication" id="{{ paper.id }}" data-paper data-year="{{ paper.year }}" data-type="{{ paper.type }}" data-language="{{ paper.language }}" data-venue="{{ paper.venue_key | escape }}" data-research="{{ paper.research | join: ' ' | escape }}" data-selected="{{ paper.selected }}" data-keywords="{{ paper.keywords | escape }}">
+  <li class="publication" id="{{ paper.id }}" data-paper data-year="{{ paper.year }}" data-type="{{ paper.type }}" data-language="{{ paper.language }}" data-venue="{{ paper.venue_key | escape }}" data-venue-name="{{ paper.venue | escape }}" data-research="{{ paper.research | join: ' ' | escape }}" data-selected="{{ paper.selected }}" data-keywords="{{ paper.keywords | escape }}">
     <article>
       <h3 class="publication-title" lang="{{ paper.language }}">{{ paper.title | escape }}</h3>
       {% include publication-details.html paper=paper %}

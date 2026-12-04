@@ -224,11 +224,14 @@ module AcademicSite
       BibTeX::Entry.new(fields.merge(bibtex_key: entry.key, bibtex_type: entry.type)).to_s.strip
     end
 
-    def classifications(entry, venue, kind)
-      defaults = {}
-      if %w[journal conference].include?(kind) && !value(entry, :venue_classification).to_s.casecmp?("false")
-        defaults = @venue_classifications[normalize(venue)] || {}
-      end
+    def venue_defaults(entry, venue, venue_label, kind)
+      return {} unless %w[journal conference].include?(kind)
+      return {} if value(entry, :venue_classification).to_s.casecmp?("false")
+
+      @venue_classifications[normalize(venue)] || @venue_classifications[normalize(venue_label)] || {}
+    end
+
+    def classifications(entry, defaults)
       CLASSIFICATION_KINDS.filter_map do |key|
         explicit = value(entry, key.to_sym)
         # Awards, notes and ESI recognition apply to individual papers.
@@ -243,7 +246,16 @@ module AcademicSite
 
         basis = value(entry, :"#{key}_source")
         basis ||= defaults["#{key}_source"] if !explicit && inherited
-        { "kind" => key, "value" => label, "source" => display(basis&.to_s) }
+        tag = { "kind" => key, "value" => label, "source" => display(basis&.to_s),
+                "inline_rank" => %w[ccf cas].include?(key) }
+        if key == "cas"
+          top = value(entry, :cas_top)
+          if top && !%w[true false].include?(top.downcase)
+            invalid(entry, :cas_top, "use true or false for a CAS zone, or leave the field empty.")
+          end
+          tag["top"] = top ? top.casecmp?("true") : !explicit && defaults["cas_top"] == true
+        end
+        tag
       end
     end
 
@@ -290,7 +302,10 @@ module AcademicSite
       end
 
       author_list = authors(entry)
-      tags = classifications(entry, venue, kind)
+      venue_label = display(value(entry, :venue_short)) || @venue_labels[normalize(venue)]
+      defaults = venue_defaults(entry, venue, venue_label, kind)
+      tags = classifications(entry, defaults)
+      visible_kinds = defaults["show_ccf"] == false ? @visible_classifications - ["ccf"] : @visible_classifications
       {
         "key" => entry.key, "id" => "pub-#{Digest::SHA256.hexdigest(entry.key)[0, 16]}",
         "title" => title, "authors" => author_list, "venue" => venue, "year" => year,
@@ -298,7 +313,7 @@ module AcademicSite
         "type" => kind, "status" => status, "language" => language,
         "selected" => @selected_keys.include?(entry.key) || value(entry, :selected)&.downcase == "true",
         "research" => value(entry, :research).to_s.split(/\s*,\s*/).map(&:strip).uniq & @research_ids,
-        "venue_key" => normalize(venue), "venue_label" => display(value(entry, :venue_short)) || @venue_labels[normalize(venue)],
+        "venue_key" => normalize(venue_label || venue), "venue_label" => venue_label,
         "volume" => display(value(entry, :volume)),
         "issue" => display(value(entry, kind == "patent" ? :issue : :number) || value(entry, :issue)),
         "patent_number" => kind == "patent" ? value(entry, :number) : nil,
@@ -306,7 +321,7 @@ module AcademicSite
         "pages" => display(value(entry, :pages))&.gsub("--", "–"),
         "doi" => doi, "doi_url" => doi && "https://doi.org/#{CGI.escape(doi).gsub('%2F', '/')}",
         "ccf_grade" => tags.find { |tag| tag["kind"] == "ccf" }&.fetch("value"),
-        "classifications" => tags.select { |tag| @visible_classifications.include?(tag["kind"]) },
+        "classifications" => tags.select { |tag| visible_kinds.include?(tag["kind"]) },
         "abstract" => display(value(entry, :abstract)), "keywords" => display(value(entry, :keywords)),
         "pdf" => value(entry, :pdf), "code" => value(entry, :code),
         "project" => value(entry, :project) || value(entry, :url), "bibtex" => citation(entry)

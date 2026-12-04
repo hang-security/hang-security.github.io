@@ -54,7 +54,7 @@
               <select id="publication-venue" name="venue">
                 <option value="">{{ t.all_venues }}</option>
                 {% for venue in venues %}
-                  <option value="{{ venue.venue_key | escape }}">{{ venue.venue | escape }}</option>
+                  <option value="{{ venue.venue_key | escape }}">{{ venue.venue_label | default: venue.venue | escape }}</option>
                 {% endfor %}
               </select>
             </div>

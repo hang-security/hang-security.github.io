@@ -90,5 +90,24 @@ Dir.mktmpdir do |source|
   sorted = bibliography.read
   expected = %w[a_newest z_t1_first y_first w_corresponding x_student v_a_other u_other]
   check(sorted.map { |paper| paper["key"] } == expected, "Year and authorship groups should sort independently of label visibility.")
+
+  data["publication_settings"].merge!(
+    "classification_labels" => %w[ccf cas],
+    "venue_labels" => { "Journal" => "JRN", "J. Name" => "JRN" },
+    "venue_classifications" => { "JRN" => { "cas" => 2, "cas_top" => true, "show_ccf" => false } }
+  )
+  bibliography = AcademicSite::Bibliography.new(Struct.new(:source, :data).new(source, data))
+  related = sample.sub("{paper,", "{override,").sub("journal = {刊名},", "journal = {J. Name},\n  cas = {1},\n  cas_top = {false},")
+  File.write(path, sample.sub("journal = {刊名}", "journal = {Journal}") + related)
+  papers = bibliography.read.to_h { |entry| [entry["key"], entry] }
+  inherited = papers.fetch("paper")
+  override = papers.fetch("override")
+  check(papers.values.map { |entry| entry["venue_key"] }.uniq == ["jrn"], "Names mapped to one abbreviation should share one venue facet.")
+  check(inherited["ccf_grade"] == "T1" && inherited["classifications"].map { |tag| tag["kind"] } == ["cas"],
+        "Venue visibility should hide CCF only from the page.")
+  check(inherited["classifications"].first.values_at("value", "top", "inline_rank") == ["2", true, true],
+        "The abbreviation should inherit its CAS Top badge.")
+  check(override["classifications"].first.values_at("value", "top") == ["1", false],
+        "Paper-level CAS zone and Top fields should override the venue.")
 end
 puts "Bibliography checks passed."

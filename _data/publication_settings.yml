@@ -7,7 +7,7 @@ selected_order:
   - Liu2024TIFS
   - Liu2026TDSC
   - Liu2026TMC
-# Exact journal/conference names matched case-insensitively. A record's venue_short takes precedence.
+# Display abbreviations. The original journal/booktitle is kept for searching and BibTeX.
 venue_labels:
   "IEEE Transactions on Information Forensics and Security": TIFS
   "IEEE Transactions on Dependable and Secure Computing": TDSC
@@ -17,11 +17,29 @@ venue_labels:
   "IEEE Trans. Depend. Secure Comput.": TDSC
   "IEEE Trans. Mobile Comput.": TMC
   "IEEE Trans. Serv. Comput.": TSC
-  "中国科学：信息科学": 中国科学：信息科学
+  "IEEE Transactions on Industrial Informatics": TII
+  "IEEE Trans. Ind. Informat.": TII
+  "IEEE Internet of Things Journal": IoTJ
+  "IEEE Internet Things J.": IoTJ
+  "IEEE Transactions on Intelligent Transportation Systems": TITS
+  "IEEE Trans. Intell. Transp. Syst.": TITS
+  "Future Generation Computer Systems": FGCS
+  "Future Gener. Comput. Syst.": FGCS
+  "IEEE Transactions on Cloud Computing": TCC
+  "IEEE Trans. Cloud Comput.": TCC
+  "IEEE Transactions on Vehicular Technology": TVT
+  "IEEE Trans. Veh. Technol.": TVT
+  "IEEE Transactions on Network and Service Management": TNSM
+  "IEEE Trans. Netw. Serv. Manag.": TNSM
+  "Journal of Systems Architecture": JSA
+  "J. Syst. Archit.": JSA
+  "IEEE International Conference on Trust, Security and Privacy in Computing and Communications (TrustCom)": TrustCom
+  "International Conference on Information Security and Cryptology (Inscrypt)": Inscrypt
+  "中国科学：信息科学": SCIS
   "Science China Information Sciences": SCIS
-  "计算机学报": 计算机学报
+  "计算机学报": CJC
   "Chinese Journal of Computers": CJC
-  "软件学报": 软件学报
+  "软件学报": JoS
   "Journal of Software": JoS
 # Shared author role notation used in both languages.
 role_symbols:
@@ -31,6 +49,12 @@ role_symbols:
 
 # Remove kinds to hide them site-wide. An empty list hides all classification tags.
 classification_labels: [ccf, jcr, cas, esi, award, note]
-# Add only verified, versioned CCF/JCR/CAS defaults for exact journal or conference names.
+# Use exact names or a mapped abbreviation. CAS zones and Top designations below are owner-supplied.
 # Papers opt out of these defaults with venue_classification = {false}.
-venue_classifications: {}
+venue_classifications:
+  TIFS: {cas: 1, cas_top: true}
+  TMC: {cas: 1, cas_top: true}
+  TII: {cas: 1, cas_top: true, show_ccf: false}
+  IoTJ: {cas: 2, cas_top: true, show_ccf: false}
+  TITS: {cas: 2, cas_top: true, show_ccf: false}
+  FGCS: {cas: 2, cas_top: true, show_ccf: false}

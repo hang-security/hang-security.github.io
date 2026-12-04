@@ -2,8 +2,11 @@
 {% include publication-authors.html paper=record %}
 {% if record.venue_label or record.venue or record.year or record.volume or record.issue or record.pages %}
   <p class="publication-venue">
-    {%- if record.venue_label -%}<span class="venue-label">{{ record.venue_label | escape }}</span> {% endif -%}
-    {%- if record.venue -%}<cite>{{ record.venue | escape }}</cite>{%- endif -%}
+    {%- if record.venue_label -%}
+      <span class="venue-label" title="{{ record.venue | escape }}">{{ record.venue_label | escape }}</span>
+    {%- elsif record.venue -%}
+      <cite>{{ record.venue | escape }}</cite>
+    {%- endif -%}
     {%- if record.volume -%}{% if record.venue %}, {% endif %}{{ record.volume | escape }}{%- endif -%}
     {%- if record.issue -%}{% if record.volume %}({{ record.issue | escape }}){% elsif record.venue %}, {{ record.issue | escape }}{% else %}{{ record.issue | escape }}{% endif %}{%- endif -%}
     {%- if record.pages -%}{% if record.volume or record.issue %}: {% elsif record.venue %}, {% endif %}{{ record.pages | escape }}{%- endif -%}
@@ -17,4 +20,4 @@
   </p>
 {% endif %}
 
-{% include publication-classifications.html paper=record exclude_ccf=true %}
+{% include publication-classifications.html paper=record exclude_inline_ranks=true %}
