@@ -1,0 +1,10 @@
+{% assign service_heading = include.heading | default: 'h2' %}
+{% for category in t.services %}
+  {% assign entries = content_data.services | where: 'category', category[0] %}
+  {% if entries.size > 0 %}
+    <section class="{{ include.section_class | default: 'section' }}">
+      <{{ service_heading }}>{{ category[1] }}</{{ service_heading }}>
+      {% include record-list.html items=entries %}
+    </section>
+  {% endif %}
+{% endfor %}

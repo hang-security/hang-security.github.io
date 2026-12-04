@@ -1,4 +1,5 @@
 {% assign course = include.course %}
+{% assign resource_heading = include.heading | default: 'h3' %}
 {% capture metadata %}
   {% include field.html label=t.course_code value=course.code %}
   {% include field.html label=t.credits value=course.credits %}
@@ -17,7 +18,7 @@
   </details>
 {% endif %}
 {% if course.resources.size > 0 %}
-  <h3>{{ t.resources }}</h3>
+  <{{ resource_heading }}>{{ t.resources }}</{{ resource_heading }}>
   <ul class="text-list">
     {% for resource in course.resources %}
       {% assign resource_url = resource.url | public_link %}

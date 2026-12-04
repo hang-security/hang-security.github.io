@@ -1,0 +1,16 @@
+{% assign course_heading = include.heading | default: 'h2' %}
+<ul class="entry-list course-list">
+  {% for course in content_data.courses %}
+    <li class="record">
+      {% assign course_title = course.title | localized: page.lang %}
+      <{{ course_heading }} class="record-title">
+        {% if course.page == true %}
+          <a href="{{ lang_prefix | append: '/teaching/' | append: course.slug | append: '/' | relative_url }}">{{ course_title | escape }}</a>
+        {% else %}
+          {{ course_title | escape }}
+        {% endif %}
+      </{{ course_heading }}>
+      {% include course.html course=course heading=include.detail_heading %}
+    </li>
+  {% endfor %}
+</ul>

@@ -10,6 +10,8 @@ strict_front_matter: true
 liquid:
   error_mode: strict
   strict_filters: true
+# Home layout: a = sidebar, b = profile above content.
+home_layout: a
 news_limit: 3
 home_publications_limit: 6
 exclude:

@@ -7,7 +7,7 @@
 {%- if photo_url or name or job or affiliation or institution or address -%}
   <div class="identity">
     {% if photo_url %}
-      <img class="portrait" src="{{ photo_url | escape }}" alt="{% if page.lang == 'zh' %}{{ name | escape }}{{ t.photo_alt }}{% elsif name %}{{ t.photo_alt }} {{ name | escape }}{% else %}{{ t.photo_alt | remove: ' of' }}{% endif %}"{% if profile.photo.width and profile.photo.height %} width="{{ profile.photo.width | escape }}" height="{{ profile.photo.height | escape }}"{% endif %} decoding="async">
+      <img class="portrait" src="{{ photo_url | escape }}" alt="{% if page.lang == 'zh' %}{{ name | escape }}{{ t.photo_alt }}{% elsif name %}{{ t.photo_alt }} {{ name | escape }}{% else %}{{ t.photo_alt | remove: ' of' }}{% endif %}"{% if profile.photo.width and profile.photo.height %} width="{{ profile.photo.width | escape }}" height="{{ profile.photo.height | escape }}"{% endif %}{% if page.page_kind == 'home' %} fetchpriority="high"{% endif %}>
     {% endif %}
     <div class="identity-text">
       {% if name %}<p class="profile-name"{% if page.page_kind == 'home' %} id="person"{% endif %}>{{ name | escape }}</p>{% endif %}

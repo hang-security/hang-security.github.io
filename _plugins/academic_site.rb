@@ -99,6 +99,7 @@ module AcademicSite
       @data["selected_publications"] = @data["publications"].select { |paper| paper["selected"] }
         .sort_by.with_index { |paper, index| order.index(paper["key"]) || order.size + index }
 
+      @data["home_navigation"] = home_navigation
       @data["visible_navigation"] = navigation
       @data["visible_navigation"].each do |item|
         add_pages(item["id"], item["path"])
@@ -120,6 +121,24 @@ module AcademicSite
     end
 
     private
+
+    def home_navigation
+      content = @data.fetch("content")
+      student_count = %w[current alumni outcomes].sum { |key| content.fetch(key).size }
+      [
+        ["about", "biography", true],
+        ["news", "recent-news", !content["news"].empty?],
+        ["research", "research-interests", !content["research"].empty?],
+        ["publications", "selected-publications", !@data["selected_publications"].empty?],
+        ["projects", "research-projects", !content["projects"].empty?],
+        ["teaching", "teaching", !content["courses"].empty?],
+        ["honors", "honors-and-awards", content["awards"].size >= 3],
+        ["services", "academic-services", !content["services"].empty?],
+        ["students", "research-opportunities", content["show_on_home"] && student_count >= 3]
+      ].filter_map do |id, anchor, visible|
+        { "id" => id, "anchor" => anchor } if visible
+      end
+    end
 
     def navigation
       content = @data.fetch("content")

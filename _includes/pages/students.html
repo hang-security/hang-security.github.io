@@ -1,10 +1,2 @@
 {% include page-heading.html intro=t.descriptions.students %}
-{% include opportunities.html %}
-{% include student-list.html items=content_data.current heading=t.current_students %}
-{% include student-list.html items=content_data.alumni heading=t.alumni %}
-{% if content_data.outcomes.size > 0 %}
-  <section class="section">
-    <h2>{{ t.outcomes }}</h2>
-    {% include record-list.html items=content_data.outcomes %}
-  </section>
-{% endif %}
+{% include students-content.html %}

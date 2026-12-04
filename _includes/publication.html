@@ -1,41 +1,30 @@
 {% assign paper = include.paper %}
 {% assign destination = lang_prefix | append: '/publications/' | relative_url %}
-{% if include.compact %}
-  <li class="publication publication--compact">
-    <p class="publication-title" lang="{{ paper.language }}"><a href="{{ destination }}#{{ paper.id }}">{{ paper.title | escape }}</a></p>
+<li class="publication{% if include.compact %} publication--compact{% endif %}"{% unless include.compact %} id="{{ paper.id }}" data-paper data-year="{{ paper.year }}" data-type="{{ paper.type }}" data-language="{{ paper.language }}" data-venue="{{ paper.venue_key | escape }}" data-venue-name="{{ paper.venue | escape }}" data-research="{{ paper.research | join: ' ' | escape }}" data-selected="{{ paper.selected }}" data-keywords="{{ paper.keywords | escape }}"{% endunless %}>
+  <article>
+    <h3 class="publication-title" lang="{{ paper.language }}">{% if include.compact %}<a href="{{ destination }}#{{ paper.id }}">{{ paper.title | escape }}</a>{% else %}{{ paper.title | escape }}{% endif %}</h3>
     {% include publication-details.html paper=paper %}
-    {% if paper.status != 'published' %}<p class="publication-status">{{ t.publication_status[paper.status] }}</p>{% endif %}
-    {% capture links %}{% include publication-links.html paper=paper %}{% endcapture %}
-    {% assign links = links | strip %}
-    {% if links != '' %}<div class="publication-actions">{{ links }}</div>{% endif %}
-  </li>
-{% else %}
-  <li class="publication" id="{{ paper.id }}" data-paper data-year="{{ paper.year }}" data-type="{{ paper.type }}" data-language="{{ paper.language }}" data-venue="{{ paper.venue_key | escape }}" data-venue-name="{{ paper.venue | escape }}" data-research="{{ paper.research | join: ' ' | escape }}" data-selected="{{ paper.selected }}" data-keywords="{{ paper.keywords | escape }}">
-    <article>
-      <h3 class="publication-title" lang="{{ paper.language }}">{{ paper.title | escape }}</h3>
-      {% include publication-details.html paper=paper %}
-      {% if paper.status != 'published' %}
-        <p class="publication-classification">
-          <span class="publication-status">{{ t.publication_status[paper.status] }}</span>
-        </p>
-      {% endif %}
-      <div class="publication-actions">
-        {% include publication-links.html paper=paper %}
-        {% if paper.abstract %}
-          <details class="publication-disclosure">
-            <summary>{{ t.abstract }}</summary>
-            <p>{{ paper.abstract | escape }}</p>
-          </details>
-        {% endif %}
-        <details class="publication-disclosure" data-bibtex>
-          <summary>{{ t.bibtex }}</summary>
-          <div class="citation-actions">
-        <button class="publication-copy" type="button" data-copy data-success="{{ t.copied }}" data-failure="{{ t.copy_failed }}" hidden>{{ t.copy_bibtex }}</button>
-        <span class="copy-status" role="status" data-copy-status></span>
-          </div>
-          <pre><code>{{ paper.bibtex | escape }}</code></pre>
+    {% if paper.status != 'published' %}
+      <p class="publication-classification">
+        <span class="publication-status">{{ t.publication_status[paper.status] }}</span>
+      </p>
+    {% endif %}
+    <div class="publication-actions">
+      {% include publication-links.html paper=paper %}
+      {% if paper.abstract and include.compact != true %}
+        <details class="publication-disclosure">
+          <summary>{{ t.abstract }}</summary>
+          <p>{{ paper.abstract | escape }}</p>
         </details>
-      </div>
-    </article>
-  </li>
-{% endif %}
+      {% endif %}
+      <details class="publication-disclosure" data-bibtex>
+        <summary>{{ t.bibtex }}</summary>
+        <div class="citation-actions">
+          <button class="publication-copy" type="button" data-copy data-success="{{ t.copied | escape }}" data-failure="{{ t.copy_failed | escape }}" hidden>{{ t.copy_bibtex }}</button>
+          <span class="copy-status" role="status" data-copy-status></span>
+        </div>
+        <pre><code>{{ paper.bibtex | escape }}</code></pre>
+      </details>
+    </div>
+  </article>
+</li>

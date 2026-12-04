@@ -8,66 +8,69 @@
         <label for="publication-search">{{ t.find_publications }}</label>
         <input id="publication-search" name="q" type="search" placeholder="{{ t.search_placeholder | escape }}">
       </div>
-      <div>
-        <label for="publication-year">{{ t.filter_year }}</label>
-        <select id="publication-year" name="year">
-          <option value="">{{ t.all_years }}</option>
-          {% for group in publication_groups %}
-            {% if group.name != '' %}<option value="{{ group.name | escape }}">{{ group.name | escape }}</option>{% endif %}
+      <button class="button filter-toggle" type="button" data-filter-toggle aria-expanded="false" aria-controls="publication-filter-options">{{ t.filter_controls }}</button>
+      <div class="publication-filter-fields" id="publication-filter-options">
+        <div>
+          <label for="publication-year">{{ t.filter_year }}</label>
+          <select id="publication-year" name="year">
+            <option value="">{{ t.all_years }}</option>
+            {% for group in publication_groups %}
+              {% if group.name != '' %}<option value="{{ group.name | escape }}">{{ group.name | escape }}</option>{% endif %}
+            {% endfor %}
+          </select>
+        </div>
+        <div>
+          <label for="publication-type">{{ t.filter_type }}</label>
+          <select id="publication-type" name="type">
+            <option value="">{{ t.all_types }}</option>
+            {% for kind in t.item_types %}
+              {% if types contains kind[0] %}<option value="{{ kind[0] }}">{{ kind[1] }}</option>{% endif %}
+            {% endfor %}
+          </select>
+        </div>
+        <div>
+          <label for="publication-language">{{ t.filter_language }}</label>
+          <select id="publication-language" name="language">
+            <option value="">{{ t.all_languages }}</option>
+            <option value="en">{{ t.publication_languages.en }}</option>
+            <option value="zh">{{ t.publication_languages.zh }}</option>
+          </select>
+        </div>
+        <label class="filter-check"><input type="checkbox" name="selected"> {{ t.selected_only }}</label>
+        <button class="button button-text" type="reset">{{ t.reset_filters }}</button>
+        {% assign venues = site.data.publications | where_exp: 'paper', 'paper.venue_key != ""' | uniq: 'venue_key' | sort_natural: 'venue' %}
+        {% capture research_options %}
+          {% for area in content_data.research %}
+            {% assign tagged = site.data.publications | where_exp: 'paper', 'paper.research contains area.id' %}
+            {% if tagged.size > 0 %}<option value="{{ area.id | escape }}">{{ area.title | localized: page.lang | escape }}</option>{% endif %}
           {% endfor %}
-        </select>
-      </div>
-      <div>
-        <label for="publication-type">{{ t.filter_type }}</label>
-        <select id="publication-type" name="type">
-          <option value="">{{ t.all_types }}</option>
-          {% for kind in t.item_types %}
-            {% if types contains kind[0] %}<option value="{{ kind[0] }}">{{ kind[1] }}</option>{% endif %}
-          {% endfor %}
-        </select>
-      </div>
-      <div>
-        <label for="publication-language">{{ t.filter_language }}</label>
-        <select id="publication-language" name="language">
-          <option value="">{{ t.all_languages }}</option>
-          <option value="en">{{ t.publication_languages.en }}</option>
-          <option value="zh">{{ t.publication_languages.zh }}</option>
-        </select>
-      </div>
-      <label class="filter-check"><input type="checkbox" name="selected"> {{ t.selected_only }}</label>
-      <button class="button button-text" type="reset">{{ t.reset_filters }}</button>
-      {% assign venues = site.data.publications | where_exp: 'paper', 'paper.venue_key != ""' | uniq: 'venue_key' | sort_natural: 'venue' %}
-      {% capture research_options %}
-        {% for area in content_data.research %}
-          {% assign tagged = site.data.publications | where_exp: 'paper', 'paper.research contains area.id' %}
-          {% if tagged.size > 0 %}<option value="{{ area.id | escape }}">{{ area.title | localized: page.lang | escape }}</option>{% endif %}
-        {% endfor %}
-      {% endcapture %}
-      {% assign research_options = research_options | strip %}
-      {% if venues.size > 0 or research_options != '' %}
-        <details class="publication-facets">
-          <summary>{{ t.more_filters }}</summary>
-          <div class="publication-facet-fields">
-          {% if venues.size > 0 %}
-            <div>
-              <label for="publication-venue">{{ t.filter_venue }}</label>
-              <select id="publication-venue" name="venue">
-                <option value="">{{ t.all_venues }}</option>
-                {% for venue in venues %}
-                  <option value="{{ venue.venue_key | escape }}">{{ venue.venue_label | default: venue.venue | escape }}</option>
-                {% endfor %}
-              </select>
+        {% endcapture %}
+        {% assign research_options = research_options | strip %}
+        {% if venues.size > 0 or research_options != '' %}
+          <details class="publication-facets">
+            <summary>{{ t.more_filters }}</summary>
+            <div class="publication-facet-fields">
+            {% if venues.size > 0 %}
+              <div>
+                <label for="publication-venue">{{ t.filter_venue }}</label>
+                <select id="publication-venue" name="venue">
+                  <option value="">{{ t.all_venues }}</option>
+                  {% for venue in venues %}
+                    <option value="{{ venue.venue_key | escape }}">{{ venue.venue_label | default: venue.venue | escape }}</option>
+                  {% endfor %}
+                </select>
+              </div>
+            {% endif %}
+            {% if research_options != '' %}
+              <div>
+                <label for="publication-research">{{ t.filter_research }}</label>
+                <select id="publication-research" name="research"><option value="">{{ t.all_research }}</option>{{ research_options }}</select>
+              </div>
+            {% endif %}
             </div>
-          {% endif %}
-          {% if research_options != '' %}
-            <div>
-              <label for="publication-research">{{ t.filter_research }}</label>
-              <select id="publication-research" name="research"><option value="">{{ t.all_research }}</option>{{ research_options }}</select>
-            </div>
-          {% endif %}
-          </div>
-        </details>
-      {% endif %}
+          </details>
+        {% endif %}
+      </div>
     </form>
     <div class="publication-notes">
       <p class="result-count" role="status" data-result-count data-label="{{ t.result_label }}" hidden></p>

@@ -13,6 +13,8 @@
 {%- assign description = page.description | default: t.descriptions.teaching | markdownify | strip_html | normalize_whitespace -%}
 {%- assign document_title = page.title | append: ' · ' | append: site_name -%}
 {%- if page.page_kind == 'home' -%}
+  {%- assign home_layout = 'a' -%}
+  {%- if site.home_layout == 'b' -%}{%- assign home_layout = 'b' -%}{%- endif -%}
   {%- assign document_title = site_name | append: ' | ' | append: t.home_title -%}
 {%- endif -%}
 <!doctype html>
@@ -52,7 +54,7 @@
   <link rel="stylesheet" href="{{ '/assets/css/site.css' | relative_url }}">
   <script src="{{ '/assets/js/site.js' | relative_url }}" defer></script>
 </head>
-<body id="top" class="page-{{ page.page_kind }}">
+<body id="top" class="page-{{ page.page_kind }}"{% if home_layout %} data-home-layout="{{ home_layout }}"{% endif %}>
   <a class="skip-link" href="#main">{{ t.skip }}</a>
   {% include header.html %}
   {% capture sidebar %}{% include profile.html %}{% endcapture %}

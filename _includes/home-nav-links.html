@@ -1,0 +1,3 @@
+{% for item in site.data.home_navigation %}
+  <a href="{% unless page.page_kind == 'home' %}{{ home_url }}{% endunless %}#{{ item.anchor }}" data-section-link="{{ item.anchor }}"{% if item.id == nav_current %} aria-current="location"{% endif %}>{{ t.home_navigation[item.id] }}</a>
+{% endfor %}

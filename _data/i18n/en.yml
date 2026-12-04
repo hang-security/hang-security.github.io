@@ -9,7 +9,19 @@ theme_light: Light mode
 footer_top: Back to top
 photo_alt: Portrait of
 switch_language: 查看简体中文版
-switch_label: 简体中文
+switch_label: 中文
+menu: Menu
+academic_services: Academic Services
+home_navigation:
+  about: About
+  news: News
+  research: Research
+  publications: Publications
+  projects: Projects
+  teaching: Teaching
+  honors: Honors
+  services: Services
+  students: Students
 labels:
   home: Home
   research: Research
@@ -69,6 +81,7 @@ role: Role
 duration: Period
 find_publications: Search publications
 search_placeholder: Title, author, venue, or keyword
+filter_controls: Filters
 filter_language: Language
 all_languages: All Languages
 publication_languages:

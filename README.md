@@ -251,9 +251,15 @@ venue_classifications:
 
 未公开的论文、原始简历、内部资料及未获授权的资源请保留在仓库之外。任何人都可以读取公开仓库的源码及提交历史，`public` 字段只影响网站展示和发布检查。
 
+## 首页布局与导航
+
+`_config.yml` 的 `home_layout` 可设为 `a`（桌面双栏）或 `b`（桌面顶部个人资料）。两种布局共用数据、锚点和详情页，手机端都采用单栏。导航根据已公开内容更新。首页展示已公开的荣誉，三条起加入导航。学生需在 `_data/students.yml` 启用 `enabled` 和 `show_on_home`。达到三条已授权学生记录或已公开成果（合计）后加入导航。
+
+`/publications/` 保留完整检索，`/research/` 保留研究详情与公开专利。现有新闻、教学及荣誉服务路由继续按公开内容生成，中英文旧 CV 链接仍返回各自首页。维护首页研究短文用 `summary`，详情用 `description`。
+
 ## 构建与排查
 
-在 **Settings → Pages → Build and deployment**，发布源使用 **GitHub Actions**。本站保留 `_config.yml` 的 `url` 和 `baseurl` 为空，由工作流读取 Pages 的正式域名和仓库子路径。改名后可在 Actions 中重新运行发布流程，使链接和资源路径随新地址重新生成。当前入口为 [GitHub Pages 网站](https://hang-security.github.io/hangliu.github.io/)。在 Actions 打开失败的运行，展开第一个报错步骤，按提示核对 YAML 缩进、BibTeX 状态、路径和文件授权。修正并提交到 `main` 后会自动重试。也可在工作流页面使用 **Run workflow**。
+在 **Settings → Pages → Build and deployment**，发布源使用 **GitHub Actions**。本站保留 `_config.yml` 的 `url` 和 `baseurl` 为空，由工作流读取 Pages 的正式域名和仓库子路径。改名后可在 Actions 中重新运行发布流程，使链接和资源路径随新地址重新生成。当前入口为 [GitHub Pages 网站](https://hang-security.github.io/)。在 Actions 打开失败的运行，展开第一个报错步骤，按提示核对 YAML 缩进、BibTeX 状态、路径和文件授权。修正并提交到 `main` 后会自动重试。也可在工作流页面使用 **Run workflow**。
 
 本地需使用 `.ruby-version` 指定的 Ruby。在仓库根目录执行以下命令。
 

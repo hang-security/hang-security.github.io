@@ -9,7 +9,19 @@ theme_light: 浅色模式
 footer_top: 返回顶部
 photo_alt: 个人照片
 switch_language: View the English version
-switch_label: English
+switch_label: EN
+menu: 菜单
+academic_services: 学术服务
+home_navigation:
+  about: 个人简介
+  news: 最新动态
+  research: 研究方向
+  publications: 学术成果
+  projects: 科研项目
+  teaching: 教学工作
+  honors: 荣誉奖励
+  services: 学术服务
+  students: 学生培养
 labels:
   home: 首页
   research: 科学研究
@@ -69,6 +81,7 @@ role: 承担角色
 duration: 起止时间
 find_publications: 搜索成果
 search_placeholder: 标题、作者、期刊、会议或关键词
+filter_controls: 筛选条件
 filter_language: 论文语言
 all_languages: 全部语言
 publication_languages:

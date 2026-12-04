@@ -1,0 +1,12 @@
+{% assign student_heading = include.heading | default: 'h2' %}
+{% assign student_detail_heading = include.detail_heading | default: 'h3' %}
+{% assign student_section_class = include.section_class | default: 'section' %}
+{% include opportunities.html compact=include.compact %}
+{% include student-list.html items=content_data.current heading=t.current_students heading_tag=student_heading detail_tag=student_detail_heading section_class=student_section_class %}
+{% include student-list.html items=content_data.alumni heading=t.alumni heading_tag=student_heading detail_tag=student_detail_heading section_class=student_section_class %}
+{% if content_data.outcomes.size > 0 %}
+  <section class="{{ student_section_class }}">
+    <{{ student_heading }}>{{ t.outcomes }}</{{ student_heading }}>
+    {% include record-list.html items=content_data.outcomes %}
+  </section>
+{% endif %}

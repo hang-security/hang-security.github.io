@@ -1,18 +1,29 @@
+{% assign home_url = lang_prefix | append: '/' | relative_url %}
+{% assign nav_current = page.page_kind %}
+{% if nav_current == 'home' %}{% assign nav_current = 'about' %}{% endif %}
+{% if nav_current == 'course' %}{% assign nav_current = 'teaching' %}{% endif %}
+{% if nav_current == 'awards' %}
+  {% if content_data.services.size > 0 %}{% assign nav_current = 'services' %}{% else %}{% assign nav_current = 'honors' %}{% endif %}
+{% endif %}
 <header class="site-header">
   <div class="shell header-inner">
-    <a class="wordmark" href="{{ lang_prefix | append: '/' | relative_url }}">{{ site_name | escape }}</a>
-    <nav class="site-nav" aria-label="{{ t.navigation }}">
-      {% for item in site.data.visible_navigation %}
-        {% assign current = false %}
-        {% if item.id == page.page_kind or item.id == 'teaching' and page.page_kind == 'course' %}{% assign current = true %}{% endif %}
-        <a href="{{ lang_prefix | append: item.path | relative_url }}"{% if current %} aria-current="{% if item.id == page.page_kind %}page{% else %}location{% endif %}"{% endif %}>{{ t.labels[item.id] }}</a>
-      {% endfor %}
+    <a class="wordmark" href="{{ home_url }}#top">{{ site_name | escape }}</a>
+    <nav class="site-nav site-nav--desktop" aria-label="{{ t.navigation }}">
+      {% include home-nav-links.html %}
     </nav>
     <div class="preferences">
-      <a class="language-link" href="{{ alternate | relative_url }}" hreflang="{{ site.data.i18n[other_lang].language }}" lang="{{ site.data.i18n[other_lang].language }}" aria-label="{{ t.switch_language }}">{{ t.switch_label }}</a>
+      <a class="language-link" href="{{ alternate | relative_url }}" data-language-switch hreflang="{{ site.data.i18n[other_lang].language }}" lang="{{ site.data.i18n[other_lang].language }}" aria-label="{{ t.switch_language }}">{{ t.switch_label }}</a>
       <button class="theme-button" type="button" data-theme-toggle data-dark-label="{{ t.theme }}" data-light-label="{{ t.theme_light }}" aria-label="{{ t.theme }}" aria-pressed="false" hidden>
         <span class="theme-icon" aria-hidden="true"></span>
       </button>
     </div>
+    <details class="mobile-menu" data-mobile-menu>
+      <summary class="menu-toggle">
+        <span class="menu-icon" aria-hidden="true"></span><span class="visually-hidden">{{ t.menu }}</span>
+      </summary>
+      <nav class="site-nav mobile-nav" aria-label="{{ t.navigation }}">
+        {% include home-nav-links.html %}
+      </nav>
+    </details>
   </div>
 </header>
