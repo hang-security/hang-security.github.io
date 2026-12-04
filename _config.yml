@@ -1,6 +1,6 @@
 # For an Actions deployment, blank url uses the origin and base path reported by Pages.
 # Set both values explicitly to override it. url is the origin only, with no final slash.
-url: "https://hangchd.github.io"
+url: ""
 baseurl: ""
 lang: en
 timezone: Etc/UTC

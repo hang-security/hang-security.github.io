@@ -10,13 +10,13 @@
 
 | 内容 | 编辑入口 |
 | --- | --- |
-| 姓名、简介、任职、联系方式、照片与 CV 路径 | [编辑个人资料](https://github.com/hangCHD/hangCHD.github.io/edit/main/_data/profile.yml) |
-| 研究方向 | [编辑 Research](https://github.com/hangCHD/hangCHD.github.io/edit/main/_data/research.yml) |
-| 论文及专利、代表作顺序 | [编辑 BibTeX](https://github.com/hangCHD/hangCHD.github.io/edit/main/_bibliography/papers.bib) · [编辑代表作顺序](https://github.com/hangCHD/hangCHD.github.io/edit/main/_data/publication_settings.yml) |
-| 新闻、科研项目、课程 | [编辑新闻](https://github.com/hangCHD/hangCHD.github.io/edit/main/_data/news.yml) · [编辑项目](https://github.com/hangCHD/hangCHD.github.io/edit/main/_data/projects.yml) · [编辑教学](https://github.com/hangCHD/hangCHD.github.io/edit/main/_data/teaching.yml) |
-| 荣誉和学术服务 | [编辑荣誉](https://github.com/hangCHD/hangCHD.github.io/edit/main/_data/awards.yml) · [编辑学术服务](https://github.com/hangCHD/hangCHD.github.io/edit/main/_data/services.yml) |
-| 学生、招生及合作 | [编辑学生及机会](https://github.com/hangCHD/hangCHD.github.io/edit/main/_data/students.yml) |
-| 公开照片及 PDF、邮件与资源授权 | [上传图片](https://github.com/hangCHD/hangCHD.github.io/upload/main/assets/img) · [上传 PDF](https://github.com/hangCHD/hangCHD.github.io/upload/main/assets/pdf) · [编辑发布授权](https://github.com/hangCHD/hangCHD.github.io/edit/main/_data/release.yml) |
+| 姓名、简介、任职、联系方式、照片与 CV 路径 | [编辑个人资料](https://github.com/hang-security/hangliu.github.io/edit/main/_data/profile.yml) |
+| 研究方向 | [编辑 Research](https://github.com/hang-security/hangliu.github.io/edit/main/_data/research.yml) |
+| 论文及专利、代表作顺序 | [编辑 BibTeX](https://github.com/hang-security/hangliu.github.io/edit/main/_bibliography/papers.bib) · [编辑代表作顺序](https://github.com/hang-security/hangliu.github.io/edit/main/_data/publication_settings.yml) |
+| 新闻、科研项目、课程 | [编辑新闻](https://github.com/hang-security/hangliu.github.io/edit/main/_data/news.yml) · [编辑项目](https://github.com/hang-security/hangliu.github.io/edit/main/_data/projects.yml) · [编辑教学](https://github.com/hang-security/hangliu.github.io/edit/main/_data/teaching.yml) |
+| 荣誉和学术服务 | [编辑荣誉](https://github.com/hang-security/hangliu.github.io/edit/main/_data/awards.yml) · [编辑学术服务](https://github.com/hang-security/hangliu.github.io/edit/main/_data/services.yml) |
+| 学生、招生及合作 | [编辑学生及机会](https://github.com/hang-security/hangliu.github.io/edit/main/_data/students.yml) |
+| 公开照片及 PDF、邮件与资源授权 | [上传图片](https://github.com/hang-security/hangliu.github.io/upload/main/assets/img) · [上传 PDF](https://github.com/hang-security/hangliu.github.io/upload/main/assets/pdf) · [编辑发布授权](https://github.com/hang-security/hangliu.github.io/edit/main/_data/release.yml) |
 
 ## 个人资料
 
@@ -253,7 +253,7 @@ venue_classifications:
 
 ## 构建与排查
 
-在 **Settings → Pages → Build and deployment**，发布源使用 **GitHub Actions**。本站 `_config.yml` 使用 `url: "https://hangchd.github.io"` 和 `baseurl: ""`。在 Actions 打开失败的运行，展开第一个报错步骤，按提示核对 YAML 缩进、BibTeX 状态、路径和文件授权。修正并提交到 `main` 后会自动重试。也可在工作流页面使用 **Run workflow**。
+在 **Settings → Pages → Build and deployment**，发布源使用 **GitHub Actions**。本站保留 `_config.yml` 的 `url` 和 `baseurl` 为空，由工作流读取 Pages 的正式域名和仓库子路径。改名后可在 Actions 中重新运行发布流程，使链接和资源路径随新地址重新生成。当前入口为 [GitHub Pages 网站](https://hang-security.github.io/hangliu.github.io/)。在 Actions 打开失败的运行，展开第一个报错步骤，按提示核对 YAML 缩进、BibTeX 状态、路径和文件授权。修正并提交到 `main` 后会自动重试。也可在工作流页面使用 **Run workflow**。
 
 本地需使用 `.ruby-version` 指定的 Ruby。在仓库根目录执行以下命令。
 
