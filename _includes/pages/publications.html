@@ -1,4 +1,4 @@
-{% include page-heading.html %}
+{% include page-heading.html visually_hidden=true %}
 {% if site.data.publications.size > 0 %}
   {% assign publication_groups = site.data.publications | group_by: 'year' %}
   {% assign types = site.data.publications | map: 'type' | uniq %}

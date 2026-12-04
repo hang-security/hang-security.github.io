@@ -1,4 +1,8 @@
-<header class="page-heading">
-  <h1>{{ page.title | escape }}</h1>
-  {% if include.intro %}<p>{{ include.intro | escape }}</p>{% endif %}
-</header>
+{% if include.visually_hidden %}
+  <h1 class="visually-hidden">{{ page.title | escape }}</h1>
+{% else %}
+  <header class="page-heading">
+    <h1>{{ page.title | escape }}</h1>
+    {% if include.intro %}<p>{{ include.intro | escape }}</p>{% endif %}
+  </header>
+{% endif %}
