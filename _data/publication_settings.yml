@@ -3,10 +3,10 @@ owner_aliases: ["Liu, Hang"]
 # Liu2024TDSC (Comments) remains available in the full list.
 selected_order:
   - Liu2026TIFS2
-  - Liu2024TSC
-  - Liu2024TIFS
   - Liu2026TDSC
   - Liu2026TMC
+  - Liu2024TSC
+  - Liu2024TIFS
 # Short badges and stable venue keys. Chinese venue names render without a badge.
 venue_labels:
   "IEEE Transactions on Information Forensics and Security": TIFS
