@@ -1,4 +1,7 @@
 {% assign classification_tags = include.paper.classifications %}
+{% if page.lang == 'en' %}
+  {% assign classification_tags = classification_tags | where_exp: 'tag', "tag.kind != 'cas'" %}
+{% endif %}
 {% if include.inline_ranks %}
   {% assign classification_tags = classification_tags | where: 'inline_rank', true %}
 {% elsif include.exclude_inline_ranks %}
