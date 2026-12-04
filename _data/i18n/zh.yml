@@ -85,7 +85,7 @@ filter_year: 年份
 filter_type: 成果类型
 all_years: 全部年份
 all_types: 全部类型
-selected_only: 仅代表性成果
+first_or_corresponding: 第一/通信作者
 reset_filters: 重置
 no_matches: 没有符合筛选条件的成果。
 result_label: 当前显示成果数

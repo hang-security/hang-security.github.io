@@ -85,7 +85,7 @@ filter_year: Year
 filter_type: Type
 all_years: All years
 all_types: All types
-selected_only: Selected only
+first_or_corresponding: First/Corresponding Author
 reset_filters: Reset
 no_matches: No publications match these filters.
 result_label: Publications shown

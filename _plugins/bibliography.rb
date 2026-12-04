@@ -34,6 +34,7 @@ module AcademicSite
       names = name.is_a?(Hash) ? name.values : [name]
       @aliases = (Array(settings["owner_aliases"]) + names).map { |name| normalize(name) }.reject(&:empty?)
       @selected_keys = Array(settings["selected_order"]).map(&:to_s)
+      @legacy_supervisor_first_keys = Array(settings["legacy_supervisor_first_keys"]).map(&:to_s)
       @research_ids = Array(site.data.dig("content", "research")).map { |area| area["id"] }
       @venue_classifications = (settings["venue_classifications"] || {}).transform_keys { |name| normalize(name) }
       @visible_classifications = CLASSIFICATION_KINDS & Array(settings.fetch("classification_labels", CLASSIFICATION_KINDS))
@@ -123,14 +124,24 @@ module AcademicSite
     private
 
     def publication_priority(paper)
-      first = paper.fetch("authors").first
+      authors = paper.fetch("authors")
+      first = authors.first
       top_venue = %w[A T1].include?(paper["ccf_grade"])
       return top_venue ? 0 : 1 if first["owner"]
 
-      owner_corresponds = paper.fetch("authors").any? { |author| author["owner"] && author["roles"].include?("corresponding") }
-      return 2 if owner_corresponds || first["roles"].include?("student")
+      return 2 if owner_has_role?(authors, "corresponding") || first["roles"].include?("student")
 
       top_venue ? 3 : 4
+    end
+
+    def owner_has_role?(authors, role)
+      authors.any? { |author| author["owner"] && author["roles"].include?(role) }
+    end
+
+    def owner_first_or_corresponding?(key, authors)
+      return true if authors.first["owner"] || owner_has_role?(authors, "corresponding")
+
+      !@legacy_supervisor_first_keys.include?(key) && owner_has_role?(authors, "cofirst")
     end
 
     def diagnostic(key, field, message)
@@ -313,6 +324,7 @@ module AcademicSite
         "key" => entry.key, "id" => "pub-#{Digest::SHA256.hexdigest(entry.key)[0, 16]}",
         "title" => title, "authors" => author_list, "venue" => venue, "year" => year,
         "author_roles" => author_list.flat_map { |author| author["roles"] }.uniq,
+        "owner_first_or_corresponding" => owner_first_or_corresponding?(entry.key, author_list),
         "type" => kind, "status" => status, "language" => language,
         "selected" => @selected_keys.include?(entry.key) || value(entry, :selected)&.downcase == "true",
         "research" => value(entry, :research).to_s.split(/\s*,\s*/).map(&:strip).uniq & @research_ids,

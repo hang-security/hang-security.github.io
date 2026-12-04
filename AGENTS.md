@@ -13,5 +13,7 @@
 - 论文标签用 BibTeX 字段 `ccf`、`jcr`、`cas`、`esi`、`award` 和 `note`，相应 `*_source` 记录版本、年份或依据。只录入经核验且可公开的标签。
 - 在 `_data/publication_settings.yml` 通过 `classification_labels` 控制显示类别，以期刊或会议全称维护 `venue_classifications`。条目字段优先，`venue_classification = {false}` 停用当条的刊会默认值。三个页面共用标签组件，复制 BibTeX 的标准字段白名单应保留 `note`。
 - 论文记录保存为 UTF-8，引用键保持唯一。公开书目必须同时有 `public = {true}` 与核验过的 `status`（`published`、`accepted`、`early_access` 或 `preprint`）。`language = {zh}` 或 `{en}` 可覆盖标题判断。CCF 国际目录 `A/B/C` 与高质量科技期刊目录 `T1/T2/T3` 按各自来源记录。
-- `corresponding_author`、`student_author` 使用完整作者列表中的一基位置，可填多个，分别显示 `*` 和 `#`。`cofirst_author` 保留为历史字段，按其中指定的位置显示 `†`，本站含义为“导师第一作者”。保留旧 `first_author` 的输入兼容性和位置检查。角色、语言、分级和选中标记保持在复制引用的字段白名单之外。
+- `corresponding_author`、`student_author` 使用完整作者列表中的一基位置，可填多个，分别显示 `*` 和 `#`。`cofirst_author` 使用相同的作者位置，并保留站点既有的 `†` 标记。保留旧 `first_author` 的输入兼容性和位置检查。角色、语言、分级和选中标记保持在复制引用的字段白名单之外。
 - 首页代表作顺序使用 `_data/publication_settings.yml` 的 `selected_order`。在改动解析逻辑后运行 `bundle exec ruby tests/test_bibliography.rb` 和构建检查。
+- 论文页的「第一/通信作者」筛选复用 BibTeX 作者列表与 `owner_aliases`。作者排在首位、列在 `cofirst_author` 中或列在 `corresponding_author` 中，任一条件成立即可。三者均须匹配站点所有者。无需填写 `first_author`。
+- `_data/publication_settings.yml` 的 `legacy_supervisor_first_keys` 记录曾将 `cofirst_author` 用于“导师第一作者”标记的论文引用键。筛选这些条目时，只检查实际作者顺序和 `corresponding_author`。例如 TCC 条目 `Liu2024TCC` 继续保留原作者信息与显示标记。

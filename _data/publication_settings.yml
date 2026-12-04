@@ -1,4 +1,7 @@
 owner_aliases: ["Liu, Hang"]
+# These legacy cofirst_author values identify supervisor-first papers.
+# The filter still checks the full author order and corresponding_author for them.
+legacy_supervisor_first_keys: [Liu2024TCC]
 # Citation keys in homepage display order. Legacy selected = {true} still works.
 # Liu2024TDSC (Comments) remains available in the full list.
 selected_order:

@@ -36,7 +36,7 @@
             <option value="zh">{{ t.publication_languages.zh }}</option>
           </select>
         </div>
-        <label class="filter-check"><input type="checkbox" name="selected"> {{ t.selected_only }}</label>
+        <label class="filter-check"><input type="checkbox" name="first_or_corresponding"> {{ t.first_or_corresponding }}</label>
         <button class="button button-text" type="reset">{{ t.reset_filters }}</button>
         {% assign venues = site.data.publications | where_exp: 'paper', 'paper.venue_key != ""' | uniq: 'venue_key' | sort_natural: 'venue' %}
         {% capture research_options %}

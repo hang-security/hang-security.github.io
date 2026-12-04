@@ -48,7 +48,7 @@ if (publications) {
     const year = form.elements.year.value;
     const type = form.elements.type.value;
     const language = form.elements.language.value;
-    const selected = form.elements.selected.checked;
+    const firstOrCorresponding = form.elements.first_or_corresponding.checked;
     const venue = form.elements.venue?.value;
     const research = form.elements.research?.value;
     let visible = 0;
@@ -61,7 +61,7 @@ if (publications) {
           (!language || paper.dataset.language === language) &&
           (!venue || paper.dataset.venue === venue) &&
           (!research || paper.dataset.research.split(" ").includes(research)) &&
-          (!selected || paper.dataset.selected === "true") &&
+          (!firstOrCorresponding || paper.dataset.ownerFirstOrCorresponding === "true") &&
           query.every((word) => text.includes(word));
         paper.hidden = !matches;
         if (matches) groupCount++;

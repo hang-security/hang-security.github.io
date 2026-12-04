@@ -92,6 +92,35 @@ Dir.mktmpdir do |source|
   check(sorted.map { |paper| paper["key"] } == expected, "Year and authorship groups should sort independently of label visibility.")
 
   data["publication_settings"].merge!(
+    "owner_aliases" => ["Liu, Hang", "H. Liu"],
+    "legacy_supervisor_first_keys" => %w[supervisor_first supervisor_corresponding]
+  )
+  bibliography = AcademicSite::Bibliography.new(Struct.new(:source, :data).new(source, data))
+  author_cases = [
+    ["first", "Hang Liu and Other Author", "", true],
+    ["first_alias", "H. Liu and Other Author", "", true],
+    ["cofirst", "Other Author and Second Author and Liu, Hang", "cofirst_author={1,3},", true],
+    ["student_with_owner_corresponding", "Student Author and Other Author and 刘行",
+     "student_author={1}, corresponding_author={2,3},", true],
+    ["supervisor_first", "Supervisor Author and Hang Liu", "cofirst_author={2},", false],
+    ["supervisor_corresponding", "Supervisor Author and Hang Liu",
+     "cofirst_author={2}, corresponding_author={2},", true],
+    ["roles_of_other_authors", "Other Author and Second Author and Hang Liu",
+     "cofirst_author={1,2}, corresponding_author={2},", false],
+    ["only_student_first", "Student Author and Liu, Hang", "student_author={1},", false],
+    ["only_legacy_first", "Other Author and Hang Liu", "first_author={2}, selected={true},", false],
+    ["no_owner", "Other Author and Second Author", "corresponding_author={1,2},", false]
+  ]
+  File.write(path, author_cases.map do |key, authors, fields, _|
+    "@article{#{key}, title={#{key}}, author={#{authors}}, journal={Journal}, year={2026}, " \
+      "#{fields} status={published}, public={true}}"
+  end.join("\n"))
+  by_key = bibliography.read.to_h { |entry| [entry["key"], entry] }
+  author_cases.each do |key, _, _, expected|
+    check(by_key.fetch(key)["owner_first_or_corresponding"] == expected, "Unexpected author filter result for #{key}.")
+  end
+
+  data["publication_settings"].merge!(
     "classification_labels" => %w[ccf cas],
     "venue_labels" => { "Journal" => "JRN", "J. Name" => "JRN", "刊名" => "CHN" },
     "venue_citations" => { "JRN" => "J. Name" },
