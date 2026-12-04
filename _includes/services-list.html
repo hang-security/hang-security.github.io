@@ -2,9 +2,14 @@
 {% for category in t.services %}
   {% assign entries = content_data.services | where: 'category', category[0] %}
   {% if entries.size > 0 %}
-    <section class="{{ include.section_class | default: 'section' }}">
-      <{{ service_heading }}>{{ category[1] }}</{{ service_heading }}>
-      {% include record-list.html items=entries %}
-    </section>
+    {% assign service_group_title = category[1] %}
+    {% if service_group_title == include.parent_heading %}
+      {% include record-list.html items=entries group_title=service_group_title %}
+    {% else %}
+      <section class="{{ include.section_class | default: 'section' }}">
+        <{{ service_heading }}>{{ service_group_title }}</{{ service_heading }}>
+        {% include record-list.html items=entries group_title=service_group_title %}
+      </section>
+    {% endif %}
   {% endif %}
 {% endfor %}

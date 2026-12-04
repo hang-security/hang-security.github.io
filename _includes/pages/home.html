@@ -68,7 +68,7 @@
 {% if content_data.services.size > 0 %}
   <section class="home-section" id="academic-services">
     <h2>{{ t.academic_services }}</h2>
-    {% include services-list.html heading="h3" section_class="home-subsection" %}
+    {% include services-list.html heading="h3" section_class="home-subsection" parent_heading=t.academic_services %}
   </section>
 {% endif %}
 

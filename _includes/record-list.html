@@ -1,10 +1,14 @@
+{% assign record_group_title = include.group_title | strip | downcase %}
 <ul class="entry-list">
   {% for record in include.items %}
     <li class="record">
       {% assign target = record.url | public_link %}
       {% assign record_title = record.title | localized: page.lang %}
-      <p class="record-title">{% if target %}<a href="{{ target | escape }}">{% endif %}{{ record_title | escape }}{% if target %}</a>{% endif %}</p>
+      {% assign title_key = record_title | strip | downcase %}
       {% assign institution = record.organization | default: record.institution | localized: page.lang %}
+      {% unless record_group_title != '' and title_key == record_group_title and institution and target == nil %}
+        <p class="record-title">{% if target %}<a href="{{ target | escape }}">{% endif %}{{ record_title | escape }}{% if target %}</a>{% endif %}</p>
+      {% endunless %}
       {% if institution %}<p class="muted">{{ institution | escape }}</p>{% endif %}
       {% if record.date %}
         <p class="muted"><time datetime="{{ record.date | escape }}">{{ record.date | escape }}</time></p>
