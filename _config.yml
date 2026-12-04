@@ -11,7 +11,6 @@ liquid:
   error_mode: strict
   strict_filters: true
 news_limit: 3
-visual_style: b
 home_publications_limit: 6
 exclude:
   - AGENTS.md

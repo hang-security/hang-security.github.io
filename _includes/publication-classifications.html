@@ -1,0 +1,16 @@
+{% if include.paper.classifications.size > 0 %}
+  <ul class="publication-tags" aria-label="{{ t.publication_labels }}" role="list">
+    {% for tag in include.paper.classifications %}
+      <li class="publication-tag{% if tag.kind == 'ccf' %} publication-tag--ccf{% endif %}"{% if tag.source %} title="{{ tag.source | escape }}"{% endif %}>
+        {%- case tag.kind -%}
+          {%- when 'ccf' -%}CCF {{ tag.value | escape }}
+          {%- when 'jcr' -%}JCR {{ tag.value | escape }}
+          {%- when 'cas' -%}{{ t.cas_zones[tag.value] | escape }}
+          {%- when 'esi' -%}ESI Highly Cited
+          {%- else -%}{{ tag.value | escape }}
+        {%- endcase -%}
+        {%- if tag.source %}<span class="visually-hidden"> ({{ tag.source | escape }})</span>{% endif -%}
+      </li>
+    {% endfor %}
+  </ul>
+{% endif %}

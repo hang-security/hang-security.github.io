@@ -18,3 +18,9 @@ role_symbols:
   first: '‡'
   cofirst: '†'
   corresponding: '*'
+
+# Remove kinds to hide them site-wide. An empty list hides all classification tags.
+classification_labels: [ccf, jcr, cas, esi, award, note]
+# Add only verified, versioned CCF/JCR/CAS defaults for exact journal or conference names.
+# Papers opt out of these defaults with venue_classification = {false}.
+venue_classifications: {}

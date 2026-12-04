@@ -15,9 +15,8 @@ labels:
   research: Research
   publications: Publications
   teaching: Teaching
-  awards: Academic Services
+  awards: Services
   students: Students
-  cv: CV
   news: News
   not_found: Page not found
 titles:
@@ -25,19 +24,17 @@ titles:
   research: Research
   publications: Publications
   teaching: Teaching
-  awards: Academic Services
+  awards: Services
   students: Students
-  cv: Curriculum Vitae
   news: News
   not_found: Page not found
 descriptions:
   home: An academic homepage about applied cryptography, data security, and privacy protection.
-  research: Research directions and public projects in applied cryptography, data security, and privacy.
-  publications: Journal articles, conference papers, preprints, and patents, with citations and public resources.
+  research: Research directions, public projects, and patents in applied cryptography, data security, and privacy.
+  publications: Journal articles, conference papers, and preprints, with citations and public resources.
   teaching: Courses, syllabi, and public teaching resources.
   awards: Honors, academic service, reviewing, and professional memberships.
   students: Research opportunities, recruitment, and student work.
-  cv: Academic experience, publications, projects, teaching, and academic service.
   news: Research and academic updates.
   not_found: The requested page could not be found.
 home_title: Applied Cryptography, Data Security & Privacy
@@ -56,7 +53,6 @@ no_publications: No publications have been posted yet.
 no_teaching: No courses have been posted yet.
 no_projects: No public projects have been posted yet.
 no_awards: No honors or academic services have been posted yet.
-no_cv: No academic history has been posted yet.
 research_overview: Research Directions
 background: Background
 question: Research Question
@@ -70,9 +66,6 @@ category: Category
 funding: Funding Source
 role: Role
 duration: Period
-education: Education
-experience: Academic Experience
-download_cv: Download PDF
 find_publications: Search publications
 search_placeholder: Title, author, venue, or keyword
 filter_year: Year
@@ -156,3 +149,14 @@ research_opportunities: Research Opportunities
 patent_status:
   application: Published patent application
   granted: Granted patent
+content_updated: Content updated
+copy_email: Copy email address
+email_copied: Email copied.
+email_copy_failed: Select and copy the address manually.
+patents_in_research: View patents in Research
+publication_labels: Publication classifications
+cas_zones:
+  "1": CAS Zone 1
+  "2": CAS Zone 2
+  "3": CAS Zone 3
+  "4": CAS Zone 4

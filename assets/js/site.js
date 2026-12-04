@@ -78,28 +78,48 @@ if (publications) {
   form.hidden = false;
   count.hidden = false;
   filterPublications();
+}
 
-  for (const button of publications.querySelectorAll("[data-copy]")) {
-    const article = button.closest("article");
-    const disclosure = article.querySelector("[data-bibtex]");
-    const citation = disclosure.querySelector("code");
-    const status = article.querySelector("[data-copy-status]");
+for (const button of document.querySelectorAll("[data-copy]")) {
+  const article = button.closest("article");
+  const disclosure = article.querySelector("[data-bibtex]");
+  const citation = disclosure.querySelector("code");
+  const status = article.querySelector("[data-copy-status]");
 
-    button.addEventListener("click", async () => {
-      status.textContent = "";
-      try {
-        await navigator.clipboard.writeText(citation.textContent);
-        status.textContent = button.dataset.success;
-      } catch {
-        disclosure.open = true;
-        const range = document.createRange();
-        range.selectNodeContents(citation);
-        const selection = window.getSelection();
-        selection.removeAllRanges();
-        selection.addRange(range);
-        status.textContent = button.dataset.failure;
-      }
-    });
-    button.hidden = false;
-  }
+  button.addEventListener("click", async () => {
+    status.textContent = "";
+    try {
+      await navigator.clipboard.writeText(citation.textContent);
+      status.textContent = button.dataset.success;
+    } catch {
+      disclosure.open = true;
+      const range = document.createRange();
+      range.selectNodeContents(citation);
+      const selection = window.getSelection();
+      selection.removeAllRanges();
+      selection.addRange(range);
+      status.textContent = button.dataset.failure;
+    }
+  });
+  button.hidden = false;
+}
+
+const emailContact = document.querySelector("[data-email-contact]");
+if (emailContact) {
+  const button = emailContact.querySelector("[data-copy-email]");
+  const field = emailContact.querySelector("[data-email-value]");
+  const status = emailContact.querySelector("[data-email-status]");
+  button.addEventListener("click", async () => {
+    try {
+      await navigator.clipboard.writeText(field.value);
+      field.hidden = true;
+      status.textContent = button.dataset.success;
+    } catch {
+      field.hidden = false;
+      field.focus();
+      field.select();
+      status.textContent = button.dataset.failure;
+    }
+  });
+  button.hidden = false;
 }

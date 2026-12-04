@@ -17,18 +17,26 @@
       {% if job %}<p class="profile-job">{{ job | escape }}</p>{% endif %}
       {% if affiliation %}<p class="profile-detail">{{ affiliation | escape }}</p>{% endif %}
       {% if institution and institution != affiliation %}<p class="profile-detail">{{ institution | escape }}</p>{% endif %}
-      {% if address %}<p class="profile-email"><a href="mailto:{{ address | escape }}">{{ address | escape }}</a></p>{% endif %}
     </div>
   </div>
 {%- endif -%}
 {%- capture links -%}
+  {% if address %}
+    <li class="profile-contact" data-email-contact>
+      <a href="mailto:{{ address | escape }}" data-email-link>{% include profile-icon.html name="email" %}{{ t.email }}</a>
+      <button class="profile-copy" type="button" data-copy-email data-success="{{ t.email_copied | escape }}" data-failure="{{ t.email_copy_failed | escape }}" aria-label="{{ t.copy_email | escape }}" title="{{ t.copy_email | escape }}" hidden>{% include profile-icon.html name="copy" %}</button>
+      <input type="text" value="{{ address | escape }}" aria-label="{{ t.email | escape }}" readonly hidden data-email-value>
+      <span class="copy-status" role="status" data-email-status></span>
+    </li>
+  {% endif %}
   {%- for platform in t.platforms -%}
     {%- assign platform_key = platform[0] -%}
     {%- assign platform_url = profile.links[platform_key] | public_link -%}
-    {%- if platform_url -%}<li><a href="{{ platform_url | escape }}">{{ platform[1] }}</a></li>{%- endif -%}
+    {%- if platform_url -%}<li><a href="{{ platform_url | escape }}">{% include profile-icon.html name=platform_key %}{{ platform[1] }}</a></li>{%- endif -%}
   {%- endfor -%}
-  {%- if cv_file -%}<li><a href="{{ cv_file | escape }}" download>{{ t.cv_link }}</a></li>{%- endif -%}
+  {%- if cv_file -%}<li><a href="{{ cv_file | escape }}" download>{% include profile-icon.html name="document" %}{{ t.cv_link }}</a></li>{%- endif -%}
 {%- endcapture -%}
+{%- assign links = links | strip -%}
 {%- if links != '' -%}<ul class="profile-links">{{ links }}</ul>{%- endif -%}
 {%- capture page_links -%}
   {%- case page.page_kind -%}
@@ -37,6 +45,7 @@
         <li><a href="#{{ area.id | uri_escape }}">{{ area.title | localized: page.lang | escape }}</a></li>
       {%- endfor -%}
       {%- if content_data.projects.size > 0 -%}<li><a href="#research-projects">{{ t.projects }}</a></li>{%- endif -%}
+      {%- if site.data.patents.size > 0 -%}<li><a href="#patents">{{ t.item_types.patent }}</a></li>{%- endif -%}
   {%- endcase -%}
 {%- endcapture -%}
 {%- if page_links != '' -%}

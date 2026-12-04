@@ -16,12 +16,12 @@
   {%- assign document_title = site_name | append: ' | ' | append: t.home_title -%}
 {%- endif -%}
 <!doctype html>
-<html lang="{{ t.language }}" data-style="{% if site.visual_style == 'a' %}a{% else %}b{% endif %}">
+<html lang="{{ t.language }}">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light dark">
-  <link rel="icon" href="{{ '/assets/img/favicon.png' | relative_url }}" type="image/png" sizes="32x32">
+  <link rel="icon" href="{{ '/assets/img/favicon.svg' | relative_url }}" type="image/svg+xml">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <title>{{ document_title | escape }}</title>
   <meta name="description" content="{{ description | escape }}">
@@ -66,7 +66,10 @@
   </div>
   <footer class="shell site-footer">
     <div class="footer-inner">
-      <span>{{ site_name | escape }}</span>
+      <div class="footer-meta">
+        <span>© {{ site_name | escape }}</span>
+        {% if site.data.content_updated %}<span>{{ t.content_updated }} <time datetime="{{ site.data.content_updated }}">{{ site.data.content_updated }}</time></span>{% endif %}
+      </div>
       <a href="#top">{{ t.footer_top }} <span aria-hidden="true">↑</span></a>
     </div>
   </footer>

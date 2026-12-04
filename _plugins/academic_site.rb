@@ -2,6 +2,7 @@
 
 require "cgi"
 require "uri"
+require "open3"
 
 module AcademicSite
   module Content
@@ -90,7 +91,10 @@ module AcademicSite
         file.relative_path.start_with?("/assets/") || %w[/CNAME /.nojekyll].include?(file.relative_path)
       end
       @data["content"] = visible_content
-      @data["publications"] = Bibliography.new(site).read
+      @data["content_updated"] = content_date
+      patents, papers = Bibliography.new(site).read.partition { |paper| paper["type"] == "patent" }
+      @data["patents"] = patents
+      @data["publications"] = papers
       order = Array(@data.dig("publication_settings", "selected_order")).map(&:to_s)
       @data["selected_publications"] = @data["publications"].select { |paper| paper["selected"] }
         .sort_by.with_index { |paper, index| order.index(paper["key"]) || order.size + index }
@@ -101,6 +105,7 @@ module AcademicSite
       end
       add_pages("news", "/news/") unless @data["content"]["news"].empty?
       add_pages("not_found", "/404.html", indexable: false)
+      add_pages("home", "/cv/", indexable: false, redirect: true)
 
       @data["content"]["courses"].each do |course|
         next unless course["page"] == true
@@ -118,15 +123,24 @@ module AcademicSite
 
     def navigation
       content = @data.fetch("content")
-      profile = @data.fetch("profile")
       visible = {
         "teaching" => !content["courses"].empty?,
         "awards" => !content["awards"].empty? || !content["services"].empty?,
-        "students" => content["students_visible"],
-        "cv" => Content.url(@site, profile["cv_pdf"], asset: true) ||
-                Array(profile["education"]).any? || Array(profile["experience"]).any?
+        "students" => content["students_visible"]
       }
       @data.fetch("navigation").select { |item| visible.fetch(item["id"], true) }
+    end
+
+    def content_date
+      paths = %w[_bibliography/papers.bib _data/profile.yml _data/research.yml _data/publication_settings.yml
+                 _data/news.yml _data/projects.yml _data/awards.yml _data/services.yml _data/students.yml
+                 _data/teaching.yml assets/pdf/ assets/img/]
+      date, status = Open3.capture2("git", "log", "-1", "--format=%cs", "HEAD", "--",
+        *paths, ":(exclude)assets/img/favicon.*", ":(exclude)assets/img/profile-icons.svg",
+        chdir: @site.source, err: File::NULL)
+      date.strip if status.success? && !date.strip.empty?
+    rescue Errno::ENOENT
+      nil
     end
 
     def visible_content
@@ -166,7 +180,7 @@ module AcademicSite
         .sort_by { |student| student["year"].to_s }.reverse
     end
 
-    def add_pages(kind, path, indexable: true, course: nil)
+    def add_pages(kind, path, indexable: true, course: nil, redirect: false)
       alternates = { "en" => path, "zh" => "/zh#{path}" }
       LANGUAGES.each do |lang|
         translation = @data.fetch("i18n").fetch(lang)
@@ -175,11 +189,12 @@ module AcademicSite
         dir, basename = File.split(filename.delete_prefix("/"))
         page = Jekyll::PageWithoutAFile.new(@site, @site.source, dir == "." ? "" : dir, basename)
         page.data.merge!(
-          "layout" => "default", "lang" => lang, "page_kind" => kind, "permalink" => route,
+          "layout" => redirect ? "redirect" : "default", "lang" => lang, "page_kind" => kind, "permalink" => route,
           "title" => course ? Content.localized(course["title"], lang) : translation["titles"].fetch(kind),
           "description" => course ? Content.localized(course["description"], lang) : translation["descriptions"].fetch(kind),
           "alternates" => alternates, "indexable" => indexable, "course" => course,
-          "schema" => schema(kind, lang, route)
+          "redirect_to" => redirect ? (lang == "zh" ? "/zh/" : "/") : nil,
+          "schema" => redirect ? nil : schema(kind, lang, route)
         )
         if @site.pages.any? { |existing| existing.url == route }
           raise Jekyll::Errors::FatalException, "Duplicate page path: #{route}"
@@ -195,6 +210,7 @@ module AcademicSite
       graph = case kind
               when "home" then [person(lang, route)].compact
               when "publications" then @data["publications"].map { |paper| article(paper, route) }
+              when "research" then @data["patents"].map { |patent| article(patent, route) }
               else []
               end
       { "@context" => "https://schema.org", "@graph" => graph } unless graph.empty?

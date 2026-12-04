@@ -1,0 +1,14 @@
+{% assign t = site.data.i18n[page.lang] %}
+{% assign target = page.redirect_to | relative_url %}
+<!doctype html>
+<html lang="{{ t.language }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta http-equiv="refresh" content="0;url={{ target | escape }}">
+  <link rel="canonical" href="{{ page.redirect_to | absolute_url | escape }}">
+  <title>{{ t.back_home }}</title>
+</head>
+<body><p><a href="{{ target | escape }}">{{ t.back_home }}</a></p></body>
+</html>

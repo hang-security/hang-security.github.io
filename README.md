@@ -41,7 +41,7 @@ links:
 
 `title` 填职称，`institution` 填学校，`affiliation` 填学院或系。职称和学校均需填写 `en` 和 `zh`，学院或系可以留空。网站已启用已确认任职的发布模式，日常更新任职资料时保留 `_data/release.yml` 中的 `identity_confirmed: true` 和 `basic_profile_approved: false`。公布或更换邮箱时，在同一文件的 `approved_email` 同步填入公开邮箱。学术平台填真实的 `https://` 主页，未知项留空。
 
-**照片**上传至 `assets/img/portrait.jpg`。在 `_data/profile.yml` 更新以下字段，宽高填写原图像素。**CV** 上传公开版至 `assets/pdf/cv.pdf`，填写 `cv_pdf`。在线版教育与工作经历分别维护在同一文件的 `education` 和 `experience`。
+**照片**上传至 `assets/img/portrait.jpg`。在 `_data/profile.yml` 更新以下字段，宽高填写原图像素。**CV** 上传公开版至 `assets/pdf/cv.pdf`，填写 `cv_pdf`。公开版 PDF 链接显示在个人信息栏。首页简介的博士背景直接写在 `biography` 中，原有 `education` 和 `experience` 继续保存在数据中。旧版中英文 CV 地址会跳转至对应首页。
 
 ```yaml
 photo:
@@ -51,7 +51,7 @@ photo:
 cv_pdf: /assets/pdf/cv.pdf
 ```
 
-在 `_data/release.yml` 的现有 `approved_assets` 下，为每个获准文件加入如下条目，保留原有 favicon 条目。替换图片或 PDF 后，重新计算 SHA-256 并更新对应条目。macOS 使用 `shasum -a 256 文件路径`，Linux 使用 `sha256sum 文件路径`，Windows PowerShell 使用 `Get-FileHash -Algorithm SHA256 文件路径`。网页只保留同一路径的当前资源。旧版本仍可从 Git 历史读取，因此上传前请检查资料内容和元数据。
+在 `_data/release.yml` 的现有 `approved_assets` 下，为每个获准文件加入如下条目，保留原有 favicon 及站点图标条目。替换图片或 PDF 后，重新计算 SHA-256 并更新对应条目。macOS 使用 `shasum -a 256 文件路径`，Linux 使用 `sha256sum 文件路径`，Windows PowerShell 使用 `Get-FileHash -Algorithm SHA256 文件路径`。网页只保留同一路径的当前资源。旧版本仍可从 Git 历史读取，因此上传前请检查资料内容和元数据。
 
 ```yaml
   /assets/img/portrait.jpg: "替换为照片的64位小写SHA-256"
@@ -87,7 +87,7 @@ cv_pdf: /assets/pdf/cv.pdf
 }
 ```
 
-已公开的申请专利用 `patent_status = {application}`。公开代表作在 `_data/publication_settings.yml` 按顺序填写 BibTeX 键，如下。移出代表作时也要移除该论文旧的 `selected = {true}`（如有）。首页最多显示 6 篇。非标准姓名拼写在 `owner_aliases` 添加。关联研究方向使用 `_data/research.yml` 中的 `id`。
+已公开的申请专利用 `patent_status = {application}`。专利归入 Research，仍在同一个 BibTeX 文件维护。公开代表作在 `_data/publication_settings.yml` 按顺序填写 BibTeX 键，如下。移出代表作时也要移除该论文旧的 `selected = {true}`（如有）。首页最多显示 6 篇。非标准姓名拼写在 `owner_aliases` 添加。关联研究方向使用 `_data/research.yml` 中的 `id`。
 
 ```yaml
 selected_order:
@@ -95,6 +95,47 @@ selected_order:
 ```
 
 本地论文 PDF 放入 `assets/pdf/`，加入 `approved_assets` 并在 BibTeX 填根路径。获准使用的外部 PDF 或专利文件链接在 `_data/release.yml` 的 `approved_document_urls` 加入完整网址。先用官方页面核对 DOI、年份、作者和卷期。
+
+## 论文等级与成果标签
+
+在 `_bibliography/papers.bib` 的相应条目中按需增加字段。示例刊名与档次仅说明格式。上线前以适用的正式目录、年份和实际获奖记录为准。CCF、JCR、中科院分区分别使用 `A–C`、`Q1–Q4`、`1–4`。ESI 高被引填写 `highly_cited`，`award` 和 `note` 填公开文字。可用 `ccf_source`、`jcr_source`、`cas_source`、`esi_source`、`award_source`、`note_source` 记录对应依据。带依据的标签可悬停查看，读屏也能读到依据。
+
+```bibtex
+@article{ExampleKey,
+  title = {填写真实论文题目},
+  author = {填写正式作者列表},
+  journal = {Example Journal},
+  year = {2026},
+  status = {published},
+  public = {true},
+  ccf = {A},
+  ccf_source = {填写目录名称和版本},
+  jcr = {Q1},
+  jcr_source = {填写JCR年度和学科分类},
+  cas = {1},
+  cas_source = {填写分区表年度和学科范围},
+  esi = {highly_cited},
+  esi_source = {填写核验年月},
+  award = {Best Paper Award},
+  award_source = {填写颁奖机构、年份或依据},
+  note = {填写可公开的标准引用备注}
+}
+```
+
+在 `_data/publication_settings.yml` 下按期刊或会议全称设置经过核验的默认标签。只有启用的类别显示，可将 `classification_labels` 改成 `[ccf]` 或 `[]`。逐篇填写的分类优先。同一刊物特定年份的目录或分区不同，按论文补写对应字段及依据。条目里加 `venue_classification = {false}` 可禁用该条的全部期刊或会议默认等级，明确填写的字段仍然显示。获奖、ESI 和备注按论文维护。复制 BibTeX 时保留标准 `note`，分类标签和依据仅用于页面。
+
+```yaml
+classification_labels: [ccf, jcr, cas, esi, award, note]
+venue_classifications:
+  "Example Journal":
+    jcr: Q1
+    jcr_source: "填写JCR年度及学科分类"
+    cas: 1
+    cas_source: "填写分区表年度及学科范围"
+  "Example Conference":
+    ccf: A
+    ccf_source: "填写CCF目录版本"
+```
 
 ## 新闻、项目、教学与学术活动
 

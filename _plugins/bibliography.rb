@@ -10,11 +10,16 @@ module AcademicSite
     TYPES = %w[journal conference preprint patent].freeze
     STATUSES = %w[published accepted early_access preprint].freeze
     PATENT_STATUSES = %w[application granted].freeze
+    CLASSIFICATION_KINDS = %w[ccf jcr cas esi award note].freeze
+    CLASSIFICATION_VALUES = {
+      "ccf" => /\A[ABC]\z/, "jcr" => /\AQ[1-4]\z/, "cas" => /\A[1-4]\z/,
+      "esi" => /\Ahighly_cited\z/
+    }.freeze
     ROLES = { first_author: "first", cofirst_author: "cofirst", corresponding_author: "corresponding" }.freeze
     CITATION_FIELDS = %i[title author editor journal journaltitle booktitle year month date volume
                          number issue pages doi publisher organization address edition series
                          institution school howpublished type isbn issn eprint eprinttype
-                         archiveprefix primaryclass].freeze
+                         archiveprefix primaryclass note].freeze
 
     def self.approved?(entry)
       entry[:public].to_s.strip.casecmp?("true")
@@ -28,6 +33,8 @@ module AcademicSite
       @aliases = (Array(settings["owner_aliases"]) + names).map { |name| normalize(name) }.reject(&:empty?)
       @selected_keys = Array(settings["selected_order"]).map(&:to_s)
       @research_ids = Array(site.data.dig("content", "research")).map { |area| area["id"] }
+      @venue_classifications = (settings["venue_classifications"] || {}).transform_keys { |name| normalize(name) }
+      @visible_classifications = CLASSIFICATION_KINDS & Array(settings.fetch("classification_labels", CLASSIFICATION_KINDS))
       @venue_labels = settings.fetch("venue_labels", {}).transform_keys { |name| normalize(name) }
     end
 
@@ -124,6 +131,29 @@ module AcademicSite
       BibTeX::Entry.new(fields.merge(bibtex_key: entry.key, bibtex_type: entry.type)).to_s.strip
     end
 
+    def classifications(entry, venue, kind)
+      defaults = {}
+      if %w[journal conference].include?(kind) && !value(entry, :venue_classification).to_s.casecmp?("false")
+        defaults = @venue_classifications[normalize(venue)] || {}
+      end
+      @visible_classifications.filter_map do |key|
+        explicit = value(entry, key.to_sym)
+        # Awards, notes and ESI recognition apply to individual papers.
+        inherited = %w[ccf jcr cas].include?(key) ? defaults[key] : nil
+        label = display(explicit || inherited&.to_s)
+        next if label.to_s.empty?
+
+        label = label.upcase if %w[ccf jcr].include?(key)
+        label = label.downcase if key == "esi"
+        allowed = CLASSIFICATION_VALUES[key]
+        next if allowed && !allowed.match?(label)
+
+        basis = value(entry, :"#{key}_source")
+        basis ||= defaults["#{key}_source"] if !explicit && inherited
+        { "kind" => key, "value" => label, "source" => display(basis&.to_s) }
+      end
+    end
+
     def publication(entry)
       title = display(value(entry, :title))
       if title.to_s.empty?
@@ -160,6 +190,7 @@ module AcademicSite
         "patent_status" => patent_status,
         "pages" => display(value(entry, :pages))&.gsub("--", "–"),
         "doi" => doi, "doi_url" => doi && "https://doi.org/#{CGI.escape(doi).gsub('%2F', '/')}",
+        "classifications" => classifications(entry, venue, kind),
         "abstract" => display(value(entry, :abstract)), "keywords" => display(value(entry, :keywords)),
         "pdf" => value(entry, :pdf), "code" => value(entry, :code),
         "project" => value(entry, :project) || value(entry, :url), "bibtex" => citation(entry)

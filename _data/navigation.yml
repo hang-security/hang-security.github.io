@@ -4,4 +4,3 @@
 - { id: teaching, path: /teaching/ }
 - { id: awards, path: /awards-services/ }
 - { id: students, path: /students/ }
-- { id: cv, path: /cv/ }

@@ -24,7 +24,10 @@
         {% capture citations %}
           {% for paper in site.data.selected_publications %}
             {% if paper.research contains area.id or area.publications contains paper.key %}
-              <li><a href="{{ lang_prefix | append: '/publications/' | relative_url }}#{{ paper.id }}">{{ paper.title | escape }}</a></li>
+              <li>
+                <a href="{{ lang_prefix | append: '/publications/' | relative_url }}#{{ paper.id }}">{{ paper.title | escape }}</a>
+                {% include publication-classifications.html paper=paper %}
+              </li>
             {% endif %}
           {% endfor %}
         {% endcapture %}
@@ -46,5 +49,16 @@
   <section class="section" id="research-projects">
     <h2>{{ t.projects }}</h2>
     {% include projects.html %}
+  </section>
+{% endif %}
+
+{% if site.data.patents.size > 0 %}
+  <section class="section" id="patents">
+    <h2>{{ t.item_types.patent }}</h2>
+    <ol class="entry-list">
+      {% for patent in site.data.patents %}
+        {% include publication.html paper=patent %}
+      {% endfor %}
+    </ol>
   </section>
 {% endif %}

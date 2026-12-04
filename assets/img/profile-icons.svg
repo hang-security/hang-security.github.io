@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg">
+  <g fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+    <symbol id="icon-email" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round">
+      <rect x="2.75" y="5.5" width="18.5" height="13" rx="1.4"/><path d="m3.5 7 8.5 6 8.5-6"/>
+    </symbol>
+    <symbol id="icon-copy" viewBox="0 0 24 24">
+      <rect x="8" y="8" width="11" height="12" rx="1.2"/><path d="M15 5V4H5v12h1"/>
+    </symbol>
+    <symbol id="icon-scholar" viewBox="0 0 24 24">
+      <path d="m2.5 9 9.5-4.5L21.5 9 12 13.5 2.5 9Zm4 2v4.5c2.6 2.5 8.4 2.5 11 0V11m4-2v5"/>
+    </symbol>
+    <symbol id="icon-dblp" viewBox="0 0 24 24">
+      <path d="M12 6v14M3.5 4.5h3a5.5 5.5 0 0 1 5.5 4 5.5 5.5 0 0 1 5.5-4h3V18h-3a6.5 6.5 0 0 0-5.5 2 6.5 6.5 0 0 0-5.5-2h-3z"/>
+    </symbol>
+    <symbol id="icon-orcid" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="9"/><path d="M8 11v5m0-8v.2m4-.2h2a4 4 0 0 1 0 8h-2z"/>
+    </symbol>
+    <symbol id="icon-github" viewBox="0 0 24 24">
+      <path d="m7.5 7-5 5 5 5m9-10 5 5-5 5m-3-12-3 14"/>
+    </symbol>
+    <symbol id="icon-researchgate" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="8.5"/><path d="M9.5 16.5v-9h3a2.5 2.5 0 0 1 0 5h-3m3 0 3 4"/>
+    </symbol>
+    <symbol id="icon-institution" viewBox="0 0 24 24">
+      <path d="M3 9h18L12 4 3 9Zm2.5 2.5V17m4.3-5.5V17m4.4-5.5V17m4.3-5.5V17M3 20h18"/>
+    </symbol>
+    <symbol id="icon-document" viewBox="0 0 24 24">
+      <path d="M6 3.5h8l4 4v13H6zM14 4v4h4M9 12h6m-6 4h6"/>
+    </symbol>
+  </g>
+</svg>

@@ -90,3 +90,7 @@
 {% else %}
   <p class="empty">{{ t.no_publications }}</p>
 {% endif %}
+
+{% if site.data.patents.size > 0 %}
+  <p class="muted related-patents"><a href="{{ lang_prefix | append: '/research/' | relative_url }}#patents">{{ t.patents_in_research }}</a></p>
+{% endif %}

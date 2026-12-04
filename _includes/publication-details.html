@@ -30,3 +30,5 @@
     {{ t.patent_status[record.patent_status] }}{% if record.patent_number %} · {{ t.patent_number }} {{ record.patent_number | escape }}{% endif %}
   </p>
 {% endif %}
+
+{% include publication-classifications.html paper=record %}

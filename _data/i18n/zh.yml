@@ -17,7 +17,6 @@ labels:
   teaching: 教学工作
   awards: 学术服务
   students: 学生培养
-  cv: 个人简历
   news: 最新动态
   not_found: 页面未找到
 titles:
@@ -27,17 +26,15 @@ titles:
   teaching: 教学工作
   awards: 学术服务
   students: 学生培养
-  cv: 学术简历
   news: 最新动态
   not_found: 页面未找到
 descriptions:
   home: 聚焦应用密码学、数据安全与隐私保护的个人学术主页。
-  research: 应用密码学、数据安全与隐私保护方向及公开科研项目。
-  publications: 期刊论文、会议论文、预印本与专利，以及引用信息和公开资源。
+  research: 应用密码学、数据安全与隐私保护方向，以及公开科研项目与专利。
+  publications: 期刊论文、会议论文和预印本，以及引用信息和公开资源。
   teaching: 讲授课程、教学大纲及公开教学资源。
   awards: 荣誉奖励、学术服务、审稿及专业学会会员信息。
   students: 招生、科研合作与学生科研成果。
-  cv: 学术经历、学术成果、科研项目、教学及学术服务。
   news: 科研与学术动态。
   not_found: 未找到所请求的页面。
 home_title: 应用密码学、数据安全与隐私保护
@@ -56,7 +53,6 @@ no_publications: 暂无已发布成果。
 no_teaching: 暂无已发布课程。
 no_projects: 暂无已公开项目。
 no_awards: 暂无已发布的荣誉与学术服务。
-no_cv: 暂无已发布的学术经历。
 research_overview: 研究方向
 background: 研究背景
 question: 核心科学问题
@@ -70,9 +66,6 @@ category: 项目类别
 funding: 项目来源
 role: 承担角色
 duration: 起止时间
-education: 教育经历
-experience: 学术经历
-download_cv: 下载 PDF
 find_publications: 搜索成果
 search_placeholder: 标题、作者、期刊、会议或关键词
 filter_year: 年份
@@ -156,3 +149,14 @@ research_opportunities: 科研机会
 patent_status:
   application: 已公开专利申请
   granted: 已授权专利
+content_updated: 内容更新于
+copy_email: 复制电子邮箱
+email_copied: 已复制邮箱。
+email_copy_failed: 请手动复制已选中的邮箱。
+patents_in_research: 前往科学研究查看专利
+publication_labels: 论文分类
+cas_zones:
+  "1": 中科院一区
+  "2": 中科院二区
+  "3": 中科院三区
+  "4": 中科院四区

@@ -27,7 +27,8 @@ class Page(HTMLParser):
         if tag == "html":
             self.language = attrs["lang"]
         if tag == "meta":
-            self.meta[attrs.get("name") or attrs.get("property")] = attrs.get("content")
+            key = attrs.get("name") or attrs.get("property") or attrs.get("http-equiv")
+            self.meta[key] = attrs.get("content")
         if tag == "link":
             key = attrs.get("rel"), attrs.get("hreflang")
             self.relations[key] = attrs.get("href")
@@ -63,11 +64,21 @@ def check(destination, origin, baseurl):
             assert unquote(parsed.fragment) in pages[target].ids, f"Broken fragment: {url}"
 
     indexable = set()
+    legacy_routes = {"cv/index.html": "/", "zh/cv/index.html": "/zh/"}
+    assert all(destination / relative in pages for relative in legacy_routes), "Missing legacy CV redirect"
     for path, page in pages.items():
         relative = path.relative_to(destination).as_posix()
         assert page.language == ("zh-CN" if relative.startswith("zh/") else "en"), relative
         assert len(page.ids) == len(set(page.ids)), f"Duplicate HTML IDs on {relative}"
         loc = origin + baseurl + "/" + re.sub(r"index\.html$", "", relative)
+        if relative in legacy_routes:
+            target = baseurl + legacy_routes[relative]
+            assert page.meta["robots"] == "noindex", relative
+            assert page.meta["refresh"] == "0;url=" + target, relative
+            assert page.relations["canonical", None] == origin + target, relative
+            assert page.links.count(target) == 1, relative
+            find_target(origin + target)
+            continue
         assert page.relations["canonical", None] == loc, relative
         assert page.meta["description"], relative
         assert page.meta["og:url"] == loc, relative
