@@ -1,2 +1,5 @@
 # Fields for approved honors: public: true, title, organization, date, and optional url.
-[]
+- public: true
+  title: {en: "National Scholarship", zh: "国家奖学金"}
+  organization: {en: "Ministry of Education of the People's Republic of China", zh: "中华人民共和国教育部"}
+  date: "2025"
