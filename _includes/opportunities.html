@@ -1,0 +1,32 @@
+{% if include.compact %}
+  {% assign subsection_heading = 'h3' %}
+  {% assign detail_heading = 'h4' %}
+{% else %}
+  {% assign subsection_heading = 'h2' %}
+  {% assign detail_heading = 'h3' %}
+{% endif %}
+{% if content_data.recruitment %}
+  <section class="{% if include.compact %}opportunity-detail{% else %}section{% endif %}" id="recruitment">
+    <{{ subsection_heading }}>{{ t.recruitment }}</{{ subsection_heading }}>
+    {% assign recruitment_text = content_data.recruitment.description | localized: page.lang %}
+    {% if recruitment_text %}<div class="prose">{{ recruitment_text | public_markdown }}</div>{% endif %}
+    {% if content_data.recruitment.topics.size > 0 %}
+      <{{ detail_heading }}>{{ t.recruitment_topics }}</{{ detail_heading }}>
+      <ul class="text-list">
+        {% for item in content_data.recruitment.topics %}<li>{{ item | localized: page.lang | escape }}</li>{% endfor %}
+      </ul>
+    {% endif %}
+    {% if content_data.recruitment.requirements.size > 0 %}
+      <{{ detail_heading }}>{{ t.requirements }}</{{ detail_heading }}>
+      <ul class="text-list">
+        {% for item in content_data.recruitment.requirements %}<li>{{ item | localized: page.lang | escape }}</li>{% endfor %}
+      </ul>
+    {% endif %}
+  </section>
+{% endif %}
+{% if content_data.collaboration %}
+  <section class="{% if include.compact %}opportunity-detail{% else %}section{% endif %}" id="collaboration">
+    <{{ subsection_heading }}>{{ t.collaboration }}</{{ subsection_heading }}>
+    <div class="prose">{{ content_data.collaboration.description | localized: page.lang | public_markdown }}</div>
+  </section>
+{% endif %}

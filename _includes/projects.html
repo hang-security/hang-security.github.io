@@ -1,0 +1,26 @@
+{% if content_data.projects.size > 0 %}
+  {% assign statuses = 'ongoing,completed' | split: ',' %}
+  {% for status in statuses %}
+    {% assign projects = content_data.projects | where: 'status', status %}
+    {% if projects.size > 0 %}
+      <h3 class="group-title">{{ t.project_status[status] }}</h3>
+      <ul class="entry-list">
+        {% for project in projects %}
+          <li class="record" id="{{ project.anchor }}">
+            <h4>{{ project.title | localized: page.lang | escape }}</h4>
+            {% capture period %}{% if project.start %}{{ project.start | escape }}{% endif %}{% if project.start and project.end %} – {% endif %}{% if project.end %}{{ project.end | escape }}{% endif %}{% endcapture %}
+            <dl class="metadata">
+              {% include field.html label=t.category value=project.category %}
+              {% include field.html label=t.funding value=project.source %}
+              {% assign period = period | strip %}
+              {% include field.html label=t.duration value=period %}
+              {% include field.html label=t.role value=project.role %}
+            </dl>
+          </li>
+        {% endfor %}
+      </ul>
+    {% endif %}
+  {% endfor %}
+{% else %}
+  <p class="empty">{{ t.no_projects }}</p>
+{% endif %}

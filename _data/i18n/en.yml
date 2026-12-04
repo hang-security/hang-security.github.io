@@ -1,0 +1,158 @@
+language: en
+site_name: Academic Homepage
+profile: Research Profile
+on_this_page: On this page
+skip: Skip to content
+navigation: Main navigation
+theme: Dark mode
+theme_light: Light mode
+footer_top: Back to top
+photo_alt: Portrait of
+switch_language: 查看简体中文版
+switch_label: 简体中文
+labels:
+  home: Home
+  research: Research
+  publications: Publications
+  teaching: Teaching
+  awards: Academic Services
+  students: Students
+  cv: CV
+  news: News
+  not_found: Page not found
+titles:
+  home: Home
+  research: Research
+  publications: Publications
+  teaching: Teaching
+  awards: Academic Services
+  students: Students
+  cv: Curriculum Vitae
+  news: News
+  not_found: Page not found
+descriptions:
+  home: An academic homepage about applied cryptography, data security, and privacy protection.
+  research: Research directions and public projects in applied cryptography, data security, and privacy.
+  publications: Journal articles, conference papers, preprints, and patents, with citations and public resources.
+  teaching: Courses, syllabi, and public teaching resources.
+  awards: Honors, academic service, reviewing, and professional memberships.
+  students: Research opportunities, recruitment, and student work.
+  cv: Academic experience, publications, projects, teaching, and academic service.
+  news: Research and academic updates.
+  not_found: The requested page could not be found.
+home_title: Applied Cryptography, Data Security & Privacy
+home_overview: Research Overview
+home_intro: Research on applied cryptography and data security, focusing on privacy-preserving protocols, trusted data sharing, and their use in vehicular networks and intelligent connected vehicles.
+cv_link: CV (PDF)
+biography: About Me
+interests: Research Interests
+recent_news: Recent News
+all_news: All news
+selected_publications: Selected Publications
+all_publications: All publications
+no_news: No updates have been posted yet.
+no_selected: No selected publications have been posted yet.
+no_publications: No publications have been posted yet.
+no_teaching: No courses have been posted yet.
+no_projects: No public projects have been posted yet.
+no_awards: No honors or academic services have been posted yet.
+no_cv: No academic history has been posted yet.
+research_overview: Research Directions
+background: Background
+question: Research Question
+scope: Research Topics
+related: Related Publications
+projects: Research Projects
+project_status:
+  ongoing: Ongoing
+  completed: Completed
+category: Category
+funding: Funding Source
+role: Role
+duration: Period
+education: Education
+experience: Academic Experience
+download_cv: Download PDF
+find_publications: Search publications
+search_placeholder: Title, author, venue, or keyword
+filter_year: Year
+filter_type: Type
+all_years: All years
+all_types: All types
+selected_only: Selected only
+reset_filters: Reset
+no_matches: No publications match these filters.
+result_label: Publications shown
+undated: Undated
+item_type:
+  journal: Journal Article
+  conference: Conference Paper
+  preprint: Preprint
+  patent: Patent
+item_types:
+  journal: Journal Articles
+  conference: Conference Papers
+  preprint: Preprints
+  patent: Patents
+publication_status:
+  early_access: Early Access
+  published: Published
+  accepted: Accepted
+  preprint: Preprint
+selected: Selected
+doi: DOI
+pdf: PDF
+code: Code
+project_page: Project Page
+abstract: Abstract
+bibtex: BibTeX
+copy_bibtex: Copy BibTeX
+copied: BibTeX copied.
+copy_failed: Select the BibTeX text to copy it manually.
+author_roles: Author notes
+author_role:
+  first: First author
+  cofirst: Co-first author
+  corresponding: Corresponding author
+course_code: Course Code
+credits: Credits
+term: Term
+audience: Audience
+syllabus: Syllabus
+resources: Public Resources
+all_courses: All courses
+awards: Honors and Awards
+services:
+  academic: Academic Services
+  journals: Journal Reviewing
+  conferences: Conference Reviewing
+  memberships: Professional Memberships
+recruitment: Recruitment
+recruitment_topics: Research Areas
+requirements: Requirements
+current_students: Current Students
+alumni: Alumni
+outcomes: Student Research
+collaboration: Research Collaboration
+email: Email
+platforms:
+  scholar: Google Scholar
+  dblp: DBLP
+  orcid: ORCID
+  github: GitHub
+  researchgate: ResearchGate
+  institution: Institutional Homepage
+back_home: Back to home
+
+filter_venue: Venue
+all_venues: All venues
+filter_research: Research area
+all_research: All research areas
+patent_number: Patent no.
+more_filters: Venue and research area
+research_keywords: Research keywords
+related_projects: Related public projects
+research_opportunities: Research Opportunities
+patent_status:
+  application: Published patent application
+  granted: Granted patent

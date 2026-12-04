@@ -1,0 +1,13 @@
+{% if include.items.size > 0 %}
+  <ul class="news-list">
+  {% for item in include.items %}
+    {% assign target = item.url | public_link %}
+    <li>
+      <time datetime="{{ item.date | date: '%Y-%m-%d' }}">{{ item.date | date: '%Y-%m-%d' }}</time>
+      <span>{% if target %}<a href="{{ target | escape }}">{% endif %}{{ item.text | localized: page.lang | escape }}{% if target %}</a>{% endif %}</span>
+    </li>
+  {% endfor %}
+  </ul>
+{% else %}
+  <p class="empty">{{ t.no_news }}</p>
+{% endif %}

@@ -1,0 +1,17 @@
+---
+layout: null
+---
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+{% if site.url != '' %}
+  {% assign indexed = site.pages | where: 'indexable', true | sort: 'url' %}
+  {% for entry in indexed %}
+  <url>
+    <loc>{{ entry.url | absolute_url | xml_escape }}</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="{{ entry.alternates.en | absolute_url | xml_escape }}" />
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="{{ entry.alternates.zh | absolute_url | xml_escape }}" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="{{ entry.alternates.en | absolute_url | xml_escape }}" />
+  </url>
+  {% endfor %}
+{% endif %}
+</urlset>

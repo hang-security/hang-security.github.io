@@ -1,0 +1,52 @@
+{% assign bio = profile.biography | localized: page.lang %}
+<section class="home-intro" id="biography">
+  <h1>{% if bio %}{{ t.biography }}{% else %}{{ t.home_overview }}{% endif %}</h1>
+  <div class="prose">
+    {% if bio %}{{ bio | public_markdown }}{% else %}<p>{{ t.home_intro }}</p>{% endif %}
+  </div>
+</section>
+
+{% if content_data.research.size > 0 %}
+  <section class="section" id="research-interests">
+    <h2>{{ t.interests }}</h2>
+    <ul class="interest-list" role="list">
+      {% for area in content_data.research %}
+        <li>
+          <h3><a href="{{ lang_prefix | append: '/research/' | relative_url }}#{{ area.id | uri_escape }}">{{ area.title | localized: page.lang | escape }}</a></h3>
+          {% assign summary = area.summary | localized: page.lang %}
+          {% if summary %}<p>{{ summary | escape }}</p>{% endif %}
+        </li>
+      {% endfor %}
+    </ul>
+  </section>
+{% endif %}
+
+{% if content_data.news.size > 0 %}
+  <section class="section" id="recent-news">
+    <div class="section-heading">
+      <h2>{{ t.recent_news }}</h2>
+      <a class="text-link" href="{{ lang_prefix | append: '/news/' | relative_url }}">{{ t.all_news }} <span aria-hidden="true">→</span></a>
+    </div>
+    {% assign news_limit = site.news_limit | default: 3 %}
+    {% assign latest = content_data.news | slice: 0, news_limit %}
+    {% include news-list.html items=latest %}
+  </section>
+{% endif %}
+
+{% if site.data.selected_publications.size > 0 %}
+  <section class="section" id="selected-publications">
+    <div class="section-heading">
+      <h2>{{ t.selected_publications }}</h2>
+      <a class="text-link" href="{{ lang_prefix | append: '/publications/' | relative_url }}">{{ t.all_publications }} <span aria-hidden="true">→</span></a>
+    </div>
+    {% assign home_limit = site.home_publications_limit | default: 6 %}
+    {% include selected-publications.html limit=home_limit %}
+  </section>
+{% endif %}
+
+{% if content_data.show_on_home %}
+  <section class="section" id="research-opportunities">
+    <h2>{{ t.research_opportunities }}</h2>
+    {% include opportunities.html compact=true %}
+  </section>
+{% endif %}

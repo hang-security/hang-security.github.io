@@ -1,0 +1,50 @@
+{% include page-heading.html %}
+{% if content_data.research.size > 0 %}
+  <div class="research-list">
+    {% for area in content_data.research %}
+      <article class="research-area" id="{{ area.id | escape }}">
+        {% for legacy_id in area.legacy_ids %}<span class="legacy-anchor" id="{{ legacy_id | escape }}" aria-hidden="true"></span>{% endfor %}
+        <h2>{{ area.title | localized: page.lang | escape }}</h2>
+        {% assign description = area.description | default: area.summary | localized: page.lang %}
+        {% if description %}<div class="prose research-intro">{{ description | public_markdown }}</div>{% endif %}
+        {% if area.keywords.size > 0 %}
+          <ul class="research-keywords" aria-label="{{ t.research_keywords }}" role="list">
+            {% for keyword in area.keywords %}<li>{{ keyword | localized: page.lang | escape }}</li>{% endfor %}
+          </ul>
+        {% endif %}
+        {% assign figure_url = area.figure.path | public_asset %}
+        {% assign figure_alt = area.figure.alt | localized: page.lang %}
+        {% if figure_url and figure_alt %}
+          <figure class="research-figure">
+            <img src="{{ figure_url | escape }}" alt="{{ figure_alt | escape }}" loading="lazy" decoding="async"{% if area.figure.width and area.figure.height %} width="{{ area.figure.width | escape }}" height="{{ area.figure.height | escape }}"{% endif %}>
+            {% assign caption = area.figure.caption | localized: page.lang %}
+            {% if caption %}<figcaption>{{ caption | escape }}</figcaption>{% endif %}
+          </figure>
+        {% endif %}
+        {% capture citations %}
+          {% for paper in site.data.selected_publications %}
+            {% if paper.research contains area.id or area.publications contains paper.key %}
+              <li><a href="{{ lang_prefix | append: '/publications/' | relative_url }}#{{ paper.id }}">{{ paper.title | escape }}</a></li>
+            {% endif %}
+          {% endfor %}
+        {% endcapture %}
+        {% assign citations = citations | strip %}
+        {% if citations != '' %}<h3>{{ t.related }}</h3><ul class="text-list">{{ citations }}</ul>{% endif %}
+        {% assign related_projects = content_data.projects | where_exp: 'item', 'item.research contains area.id' %}
+        {% if related_projects.size > 0 %}
+          <h3>{{ t.related_projects }}</h3>
+          <ul class="text-list">
+            {% for item in related_projects %}<li><a href="#{{ item.anchor }}">{{ item.title | localized: page.lang | escape }}</a></li>{% endfor %}
+          </ul>
+        {% endif %}
+
+      </article>
+    {% endfor %}
+  </div>
+{% endif %}
+{% if content_data.projects.size > 0 %}
+  <section class="section" id="research-projects">
+    <h2>{{ t.projects }}</h2>
+    {% include projects.html %}
+  </section>
+{% endif %}

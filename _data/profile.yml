@@ -1,0 +1,56 @@
+# TODO: Fill only with information approved for public display. Leave unknown values blank.
+name:
+  en: Hang Liu
+  zh: 刘行
+title:
+  en:
+  zh:
+affiliation:
+  en:
+  zh:
+institution:
+  en:
+  zh:
+photo:
+  path:
+  width:
+  height:
+email:
+links:
+  scholar:
+  dblp:
+  orcid:
+  github:
+  researchgate:
+  institution:
+biography:
+  en: >-
+    I studied Network Engineering at Xi’an University of Technology and pursued graduate
+    studies in Electronic Information and Traffic Information Engineering and Control at
+    Chang’an University. My research uses applied cryptography to study how encrypted data
+    can be searched, shared, and accessed under explicit authorization, with vehicular data
+    security and privacy as a main application.
+  zh: >-
+    我在西安理工大学学习网络工程，随后在长安大学接受电子信息和交通信息工程及控制方向的研究生培养。
+    我的研究以应用密码学为基础，关注密态数据检索、授权共享和访问控制，并以车联网数据安全与隐私保护为重点应用场景。
+cv_pdf:
+education:
+  - title:
+      en: Doctoral studies in Traffic Information Engineering and Control
+      zh: 博士阶段 · 交通信息工程及控制
+    institution: {en: Chang’an University, zh: 长安大学}
+    start: '2022-09'
+  - title:
+      en: Master’s stage of an integrated master’s–doctoral program in Electronic Information
+      zh: 硕士阶段（硕博连读）· 电子信息
+    institution: {en: Chang’an University, zh: 长安大学}
+    start: '2020-09'
+    end: '2022-07'
+  - title:
+      en: Undergraduate studies in Network Engineering
+      zh: 本科阶段 · 网络工程
+    institution: {en: Xi’an University of Technology, zh: 西安理工大学}
+    start: '2016-09'
+    end: '2020-07'
+experience: []
+# education / experience: { title: {en: "", zh: ""}, institution: {en: "", zh: ""}, start: "YYYY", end: "YYYY" }

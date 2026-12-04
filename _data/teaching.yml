@@ -1,0 +1,4 @@
+# Only courses and resource entries with public: true are rendered.
+# Fields: public, slug, page, title, code, credits, term, audience, description, syllabus, resources.
+# Each resource: { public: true, label: {en: "", zh: ""}, url: "" }
+[]

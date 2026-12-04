@@ -1,0 +1,8 @@
+{% assign resource_paper = include.paper %}
+{% assign pdf = resource_paper.pdf | public_link %}
+{% if pdf %}<a href="{{ pdf | escape }}">{{ t.pdf }}</a>{% endif %}
+{% if resource_paper.doi_url %}<a href="{{ resource_paper.doi_url | escape }}">{{ t.doi }}</a>{% endif %}
+{% assign code = resource_paper.code | public_link %}
+{% if code %}<a href="{{ code | escape }}">{{ t.code }}</a>{% endif %}
+{% assign project = resource_paper.project | public_link %}
+{% if project %}<a href="{{ project | escape }}">{{ t.project_page }}</a>{% endif %}

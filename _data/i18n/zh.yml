@@ -1,0 +1,158 @@
+language: zh-CN
+site_name: 学术主页
+profile: 科研档案
+on_this_page: 本页导航
+skip: 跳转至主要内容
+navigation: 主导航
+theme: 深色模式
+theme_light: 浅色模式
+footer_top: 返回顶部
+photo_alt: 个人照片
+switch_language: View the English version
+switch_label: English
+labels:
+  home: 首页
+  research: 科学研究
+  publications: 学术成果
+  teaching: 教学工作
+  awards: 学术服务
+  students: 学生培养
+  cv: 个人简历
+  news: 最新动态
+  not_found: 页面未找到
+titles:
+  home: 首页
+  research: 科学研究
+  publications: 学术成果
+  teaching: 教学工作
+  awards: 学术服务
+  students: 学生培养
+  cv: 学术简历
+  news: 最新动态
+  not_found: 页面未找到
+descriptions:
+  home: 聚焦应用密码学、数据安全与隐私保护的个人学术主页。
+  research: 应用密码学、数据安全与隐私保护方向及公开科研项目。
+  publications: 期刊论文、会议论文、预印本与专利，以及引用信息和公开资源。
+  teaching: 讲授课程、教学大纲及公开教学资源。
+  awards: 荣誉奖励、学术服务、审稿及专业学会会员信息。
+  students: 招生、科研合作与学生科研成果。
+  cv: 学术经历、学术成果、科研项目、教学及学术服务。
+  news: 科研与学术动态。
+  not_found: 未找到所请求的页面。
+home_title: 应用密码学、数据安全与隐私保护
+home_overview: 研究概况
+home_intro: 研究应用密码学、数据安全与隐私保护，重点关注安全可信数据共享与隐私保护密码协议，以及这些技术在车联网与智能网联汽车中的应用。
+cv_link: 简历 PDF
+biography: 个人简介
+interests: 研究方向
+recent_news: 最新动态
+all_news: 全部动态
+selected_publications: 代表性成果
+all_publications: 全部学术成果
+no_news: 暂无已发布动态。
+no_selected: 暂无已发布的代表性成果。
+no_publications: 暂无已发布成果。
+no_teaching: 暂无已发布课程。
+no_projects: 暂无已公开项目。
+no_awards: 暂无已发布的荣誉与学术服务。
+no_cv: 暂无已发布的学术经历。
+research_overview: 研究方向
+background: 研究背景
+question: 核心科学问题
+scope: 主要研究内容
+related: 相关成果
+projects: 科研项目
+project_status:
+  ongoing: 在研
+  completed: 已结题
+category: 项目类别
+funding: 项目来源
+role: 承担角色
+duration: 起止时间
+education: 教育经历
+experience: 学术经历
+download_cv: 下载 PDF
+find_publications: 搜索成果
+search_placeholder: 标题、作者、期刊、会议或关键词
+filter_year: 年份
+filter_type: 成果类型
+all_years: 全部年份
+all_types: 全部类型
+selected_only: 仅代表性成果
+reset_filters: 重置
+no_matches: 没有符合筛选条件的成果。
+result_label: 当前显示成果数
+undated: 年份未定
+item_type:
+  journal: 期刊论文
+  conference: 会议论文
+  preprint: 预印本
+  patent: 专利
+item_types:
+  journal: 期刊论文
+  conference: 会议论文
+  preprint: 预印本
+  patent: 专利
+publication_status:
+  early_access: 在线优先发表
+  published: 已正式发表
+  accepted: 已录用
+  preprint: 预印本
+selected: 代表性成果
+doi: DOI
+pdf: PDF
+code: 代码
+project_page: 项目主页
+abstract: 摘要
+bibtex: BibTeX
+copy_bibtex: 复制 BibTeX
+copied: 已复制 BibTeX。
+copy_failed: 请选择 BibTeX 文本并手动复制。
+author_roles: 作者标记
+author_role:
+  first: 第一作者
+  cofirst: 共同第一作者
+  corresponding: 通信作者
+course_code: 课程编号
+credits: 学分
+term: 授课学期
+audience: 授课对象
+syllabus: 教学大纲
+resources: 公开教学资源
+all_courses: 全部课程
+awards: 荣誉与奖励
+services:
+  academic: 学术服务
+  journals: 期刊审稿
+  conferences: 会议审稿
+  memberships: 专业学会会员
+recruitment: 招生信息
+recruitment_topics: 招生方向
+requirements: 招生要求
+current_students: 在读学生
+alumni: 毕业学生
+outcomes: 学生科研成果
+collaboration: 科研合作
+email: 电子邮箱
+platforms:
+  scholar: Google Scholar
+  dblp: DBLP
+  orcid: ORCID
+  github: GitHub
+  researchgate: ResearchGate
+  institution: 单位主页
+back_home: 返回首页
+
+filter_venue: 期刊或会议
+all_venues: 全部期刊与会议
+filter_research: 研究方向
+all_research: 全部研究方向
+patent_number: 专利号
+more_filters: 期刊、会议与研究方向
+research_keywords: 研究关键词
+related_projects: 相关公开项目
+research_opportunities: 科研机会
+patent_status:
+  application: 已公开专利申请
+  granted: 已授权专利

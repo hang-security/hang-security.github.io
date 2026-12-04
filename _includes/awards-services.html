@@ -1,0 +1,15 @@
+{% if content_data.awards.size > 0 %}
+  <section class="section">
+    <h2>{{ t.awards }}</h2>
+    {% include record-list.html items=content_data.awards %}
+  </section>
+{% endif %}
+{% for category in t.services %}
+  {% assign entries = content_data.services | where: 'category', category[0] %}
+  {% if entries.size > 0 %}
+    <section class="section">
+      <h2>{{ category[1] }}</h2>
+      {% include record-list.html items=entries %}
+    </section>
+  {% endif %}
+{% endfor %}

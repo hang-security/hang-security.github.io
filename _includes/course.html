@@ -1,0 +1,27 @@
+{% assign course = include.course %}
+{% capture metadata %}
+  {% include field.html label=t.course_code value=course.code %}
+  {% include field.html label=t.credits value=course.credits %}
+  {% include field.html label=t.term value=course.term %}
+  {% include field.html label=t.audience value=course.audience %}
+{% endcapture %}
+{% assign metadata = metadata | strip %}
+{% if metadata != '' %}<dl class="metadata">{{ metadata }}</dl>{% endif %}
+{% assign course_description = course.description | localized: page.lang %}
+{% if course_description %}<div class="prose">{{ course_description | public_markdown }}</div>{% endif %}
+{% assign syllabus = course.syllabus | localized: page.lang %}
+{% if syllabus %}
+  <details class="publication-disclosure">
+    <summary>{{ t.syllabus }}</summary>
+    <div class="prose">{{ syllabus | public_markdown }}</div>
+  </details>
+{% endif %}
+{% if course.resources.size > 0 %}
+  <h3>{{ t.resources }}</h3>
+  <ul class="text-list">
+    {% for resource in course.resources %}
+      {% assign resource_url = resource.url | public_link %}
+      <li><a href="{{ resource_url | escape }}">{{ resource.label | localized: page.lang | escape }}</a></li>
+    {% endfor %}
+  </ul>
+{% endif %}

@@ -1,0 +1,16 @@
+# Enable this section only after confirming that you can post recruitment or student information.
+enabled: false
+show_on_home: false
+recruitment:
+  public: false
+  description: {en: "", zh: ""}
+  topics: []
+  requirements: []
+collaboration:
+  public: false
+  description: {en: "", zh: ""}
+current: []
+alumni: []
+outcomes: []
+# Student fields: public, consent, name, program, year, url, photo (path, width, height).
+# Outcome fields: public, title, date, url.

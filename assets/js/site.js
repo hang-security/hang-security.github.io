@@ -1,0 +1,105 @@
+"use strict";
+
+const themeToggle = document.querySelector("[data-theme-toggle]");
+if (themeToggle) {
+  const systemTheme = window.matchMedia("(prefers-color-scheme: dark)");
+  const isDark = () => (document.documentElement.dataset.theme || (systemTheme.matches ? "dark" : "light")) === "dark";
+  function updateThemeButton() {
+    const dark = isDark();
+    themeToggle.setAttribute("aria-pressed", String(dark));
+    themeToggle.title = dark ? themeToggle.dataset.lightLabel : themeToggle.dataset.darkLabel;
+  }
+
+  themeToggle.addEventListener("click", () => {
+    const preference = isDark() ? "light" : "dark";
+    document.documentElement.dataset.theme = preference;
+    try {
+      localStorage.setItem("academic-site-theme", preference);
+    } catch {
+      // The current page still uses the chosen theme.
+    }
+    updateThemeButton();
+  });
+
+  if (systemTheme.addEventListener) systemTheme.addEventListener("change", updateThemeButton);
+  else systemTheme.addListener(updateThemeButton);
+  updateThemeButton();
+  themeToggle.hidden = false;
+}
+
+const publications = document.querySelector("[data-publications]");
+if (publications) {
+  const form = publications.querySelector("[data-filters]");
+  const count = publications.querySelector("[data-result-count]");
+  const emptyState = publications.querySelector("[data-no-results]");
+  const groups = Array.from(publications.querySelectorAll("[data-year-group]"));
+  const normalize = (value) => value.normalize("NFKD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+  const papers = groups.map((group) => ({
+    group,
+    entries: Array.from(group.querySelectorAll("[data-paper]"), (paper) => {
+      const metadata = [".publication-title", ".publication-authors", ".publication-venue", ".publication-classification"]
+        .map((selector) => paper.querySelector(selector)?.textContent || "");
+      return { paper, text: normalize([...metadata, paper.dataset.keywords].join(" ")) };
+    }),
+  }));
+
+  function filterPublications() {
+    const query = normalize(form.elements.q.value).trim().split(/\s+/).filter(Boolean);
+    const year = form.elements.year.value;
+    const type = form.elements.type.value;
+    const selected = form.elements.selected.checked;
+    const venue = form.elements.venue?.value;
+    const research = form.elements.research?.value;
+    let visible = 0;
+
+    for (const { group, entries } of papers) {
+      let groupCount = 0;
+      for (const { paper, text } of entries) {
+        const matches = (!year || paper.dataset.year === year) &&
+          (!type || paper.dataset.type === type) &&
+          (!venue || paper.dataset.venue === venue) &&
+          (!research || paper.dataset.research.split(" ").includes(research)) &&
+          (!selected || paper.dataset.selected === "true") &&
+          query.every((word) => text.includes(word));
+        paper.hidden = !matches;
+        if (matches) groupCount++;
+      }
+      group.hidden = groupCount === 0;
+      visible += groupCount;
+    }
+    count.textContent = `${count.dataset.label} · ${visible}`;
+    emptyState.hidden = visible !== 0;
+  }
+
+  form.addEventListener("input", filterPublications);
+  form.addEventListener("change", filterPublications);
+  form.addEventListener("submit", (event) => event.preventDefault());
+  form.addEventListener("reset", () => requestAnimationFrame(filterPublications));
+  form.hidden = false;
+  count.hidden = false;
+  filterPublications();
+
+  for (const button of publications.querySelectorAll("[data-copy]")) {
+    const article = button.closest("article");
+    const disclosure = article.querySelector("[data-bibtex]");
+    const citation = disclosure.querySelector("code");
+    const status = article.querySelector("[data-copy-status]");
+
+    button.addEventListener("click", async () => {
+      status.textContent = "";
+      try {
+        await navigator.clipboard.writeText(citation.textContent);
+        status.textContent = button.dataset.success;
+      } catch {
+        disclosure.open = true;
+        const range = document.createRange();
+        range.selectNodeContents(citation);
+        const selection = window.getSelection();
+        selection.removeAllRanges();
+        selection.addRange(range);
+        status.textContent = button.dataset.failure;
+      }
+    });
+    button.hidden = false;
+  }
+}

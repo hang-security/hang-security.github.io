@@ -1,0 +1,10 @@
+{% if site.data.selected_publications.size > 0 %}
+  <ol class="entry-list">
+    {% assign limit = include.limit | default: site.data.selected_publications.size %}
+    {% for paper in site.data.selected_publications limit:limit %}
+      {% include publication.html paper=paper compact=true %}
+    {% endfor %}
+  </ol>
+{% else %}
+  <p class="empty">{{ t.no_selected }}</p>
+{% endif %}

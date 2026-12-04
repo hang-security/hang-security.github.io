@@ -1,0 +1,6 @@
+{% include page-heading.html intro=t.descriptions.awards %}
+{% if content_data.awards.size > 0 or content_data.services.size > 0 %}
+  {% include awards-services.html %}
+{% else %}
+  <p class="empty">{{ t.no_awards }}</p>
+{% endif %}

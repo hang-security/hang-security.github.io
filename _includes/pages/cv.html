@@ -1,0 +1,39 @@
+{% include page-heading.html %}
+{% assign cv = profile.cv_pdf | public_asset %}
+{% if cv %}<p><a class="button button-primary" href="{{ cv | escape }}" download>{{ t.download_cv }} <span aria-hidden="true">↓</span></a></p>{% endif %}
+{% assign education = profile.education | sort: 'start' | reverse %}
+{% assign experience = profile.experience | sort: 'start' | reverse %}
+{% if education.size > 0 %}
+  <section class="section"><h2>{{ t.education }}</h2>{% include record-list.html items=education %}</section>
+{% endif %}
+{% if experience.size > 0 %}
+  <section class="section"><h2>{{ t.experience }}</h2>{% include record-list.html items=experience %}</section>
+{% endif %}
+{% if education.size == 0 and experience.size == 0 %}<p class="empty">{{ t.no_cv }}</p>{% endif %}
+{% if content_data.research.size > 0 %}
+  <section class="section">
+    <h2>{{ t.interests }}</h2>
+    <ul class="text-list">
+    {% for area in content_data.research %}
+      <li><a href="{{ lang_prefix | append: '/research/' | relative_url }}#{{ area.id | uri_escape }}">{{ area.title | localized: page.lang | escape }}</a></li>
+    {% endfor %}
+    </ul>
+  </section>
+{% endif %}
+{% if site.data.selected_publications.size > 0 %}
+  <section class="section"><h2>{{ t.selected_publications }}</h2>{% include selected-publications.html %}</section>
+{% endif %}
+{% if content_data.projects.size > 0 %}
+  <section class="section"><h2>{{ t.projects }}</h2>{% include projects.html %}</section>
+{% endif %}
+{% if content_data.courses.size > 0 %}
+  <section class="section">
+    <h2>{{ t.labels.teaching }}</h2>
+    <ul class="text-list">
+      {% for course in content_data.courses %}
+      <li><a href="{{ lang_prefix | append: '/teaching/' | relative_url }}{% if course.page == true %}{{ course.slug }}/{% endif %}">{{ course.title | localized: page.lang | escape }}</a></li>
+      {% endfor %}
+    </ul>
+  </section>
+{% endif %}
+{% include awards-services.html %}

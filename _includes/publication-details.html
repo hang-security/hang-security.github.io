@@ -1,0 +1,32 @@
+{% assign record = include.paper %}
+{% if record.authors.size > 0 %}
+  <p class="publication-authors">
+    {%- for author in record.authors -%}
+      {%- if author.owner -%}<strong>{{ author.name | escape }}</strong>{%- else -%}{{ author.name | escape }}{%- endif -%}
+      {%- if author.roles.size > 0 -%}
+        <sup class="author-roles">
+          {%- for role in author.roles -%}
+            <span class="author-role" title="{{ t.author_role[role] | escape }}"><span aria-hidden="true">{{ site.data.publication_settings.role_symbols[role] }}</span><span class="visually-hidden"> {{ t.author_role[role] }}</span></span>
+          {%- endfor -%}
+        </sup>
+      {%- endif -%}
+      {%- unless forloop.last -%}, {% endunless -%}
+    {%- endfor -%}
+  </p>
+{% endif %}
+{% if record.venue_label or record.venue or record.year or record.volume or record.issue or record.pages %}
+  <p class="publication-venue">
+    {%- if record.venue_label -%}<span class="venue-label">{{ record.venue_label | escape }}</span> {% endif -%}
+    {%- if record.venue -%}<cite>{{ record.venue | escape }}</cite>{%- endif -%}
+    {%- if record.volume -%}{% if record.venue %}, {% endif %}{{ record.volume | escape }}{%- endif -%}
+    {%- if record.issue -%}{% if record.volume %}({{ record.issue | escape }}){% elsif record.venue %}, {{ record.issue | escape }}{% else %}{{ record.issue | escape }}{% endif %}{%- endif -%}
+    {%- if record.pages -%}{% if record.volume or record.issue %}: {% elsif record.venue %}, {% endif %}{{ record.pages | escape }}{%- endif -%}
+    {%- if record.year -%}{% if record.venue or record.volume or record.issue or record.pages %} · {% endif %}{{ record.year }}{%- endif -%}
+  </p>
+{% endif %}
+
+{% if record.type == 'patent' and record.patent_status %}
+  <p class="publication-venue">
+    {{ t.patent_status[record.patent_status] }}{% if record.patent_number %} · {{ t.patent_number }} {{ record.patent_number | escape }}{% endif %}
+  </p>
+{% endif %}

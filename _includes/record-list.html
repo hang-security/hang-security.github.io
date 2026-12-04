@@ -1,0 +1,16 @@
+<ul class="entry-list">
+  {% for record in include.items %}
+    <li class="record">
+      {% assign target = record.url | public_link %}
+      {% assign record_title = record.title | localized: page.lang %}
+      <p class="record-title">{% if target %}<a href="{{ target | escape }}">{% endif %}{{ record_title | escape }}{% if target %}</a>{% endif %}</p>
+      {% assign institution = record.organization | default: record.institution | localized: page.lang %}
+      {% if institution %}<p class="muted">{{ institution | escape }}</p>{% endif %}
+      {% if record.date %}
+        <p class="muted"><time datetime="{{ record.date | escape }}">{{ record.date | escape }}</time></p>
+      {% elsif record.start or record.end %}
+        <p class="muted">{{ record.start | escape }}{% if record.start and record.end %} – {% endif %}{{ record.end | escape }}</p>
+      {% endif %}
+    </li>
+  {% endfor %}
+</ul>

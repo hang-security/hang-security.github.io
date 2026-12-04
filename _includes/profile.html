@@ -1,0 +1,47 @@
+{%- assign alternate_name = profile.name[other_lang] | strip -%}
+{%- assign job = profile.title | localized: page.lang -%}
+{%- assign affiliation = profile.affiliation | localized: page.lang -%}
+{%- assign institution = profile.institution | localized: page.lang -%}
+{%- assign address = profile.email | email_address -%}
+{%- assign cv_file = profile.cv_pdf | public_asset -%}
+{%- if photo_url or name or job or affiliation or institution or address -%}
+  <div class="identity">
+    {% if photo_url %}
+      <img class="portrait" src="{{ photo_url | escape }}" alt="{% if page.lang == 'zh' %}{{ name | escape }}{{ t.photo_alt }}{% elsif name %}{{ t.photo_alt }} {{ name | escape }}{% else %}{{ t.photo_alt | remove: ' of' }}{% endif %}"{% if profile.photo.width and profile.photo.height %} width="{{ profile.photo.width | escape }}" height="{{ profile.photo.height | escape }}"{% endif %} decoding="async">
+    {% endif %}
+    <div class="identity-text">
+      {% if name %}<p class="profile-name"{% if page.page_kind == 'home' %} id="person"{% endif %}>{{ name | escape }}</p>{% endif %}
+      {% if alternate_name != '' and alternate_name != name %}
+        <p class="alternate-name" lang="{{ site.data.i18n[other_lang].language }}">{{ alternate_name | escape }}</p>
+      {% endif %}
+      {% if job %}<p class="profile-job">{{ job | escape }}</p>{% endif %}
+      {% if affiliation %}<p class="profile-detail">{{ affiliation | escape }}</p>{% endif %}
+      {% if institution and institution != affiliation %}<p class="profile-detail">{{ institution | escape }}</p>{% endif %}
+      {% if address %}<p class="profile-email"><a href="mailto:{{ address | escape }}">{{ address | escape }}</a></p>{% endif %}
+    </div>
+  </div>
+{%- endif -%}
+{%- capture links -%}
+  {%- for platform in t.platforms -%}
+    {%- assign platform_key = platform[0] -%}
+    {%- assign platform_url = profile.links[platform_key] | public_link -%}
+    {%- if platform_url -%}<li><a href="{{ platform_url | escape }}">{{ platform[1] }}</a></li>{%- endif -%}
+  {%- endfor -%}
+  {%- if cv_file -%}<li><a href="{{ cv_file | escape }}" download>{{ t.cv_link }}</a></li>{%- endif -%}
+{%- endcapture -%}
+{%- if links != '' -%}<ul class="profile-links">{{ links }}</ul>{%- endif -%}
+{%- capture page_links -%}
+  {%- case page.page_kind -%}
+    {%- when 'research' -%}
+      {%- for area in content_data.research -%}
+        <li><a href="#{{ area.id | uri_escape }}">{{ area.title | localized: page.lang | escape }}</a></li>
+      {%- endfor -%}
+      {%- if content_data.projects.size > 0 -%}<li><a href="#research-projects">{{ t.projects }}</a></li>{%- endif -%}
+  {%- endcase -%}
+{%- endcapture -%}
+{%- if page_links != '' -%}
+  <nav class="page-nav" aria-label="{{ t.on_this_page }}">
+    <p class="eyebrow">{{ t.on_this_page }}</p>
+    <ul>{{ page_links }}</ul>
+  </nav>
+{%- endif -%}

@@ -1,0 +1,41 @@
+{% assign paper = include.paper %}
+{% assign destination = lang_prefix | append: '/publications/' | relative_url %}
+{% if include.compact %}
+  <li class="publication publication--compact">
+    <p class="publication-title"><a href="{{ destination }}#{{ paper.id }}">{{ paper.title | escape }}</a></p>
+    {% include publication-details.html paper=paper %}
+    {% if paper.status != 'published' %}<p class="publication-status">{{ t.publication_status[paper.status] }}</p>{% endif %}
+    {% capture links %}{% include publication-links.html paper=paper %}{% endcapture %}
+    {% assign links = links | strip %}
+    {% if links != '' %}<div class="publication-actions">{{ links }}</div>{% endif %}
+  </li>
+{% else %}
+  <li class="publication" id="{{ paper.id }}" data-paper data-year="{{ paper.year }}" data-type="{{ paper.type }}" data-venue="{{ paper.venue_key | escape }}" data-research="{{ paper.research | join: ' ' | escape }}" data-selected="{{ paper.selected }}" data-keywords="{{ paper.keywords | escape }}">
+    <article>
+      <h3 class="publication-title">{{ paper.title | escape }}</h3>
+      {% include publication-details.html paper=paper %}
+      {% if paper.status != 'published' %}
+        <p class="publication-classification">
+          <span class="publication-status">{{ t.publication_status[paper.status] }}</span>
+        </p>
+      {% endif %}
+      <div class="publication-actions">
+        {% include publication-links.html paper=paper %}
+        {% if paper.abstract %}
+          <details class="publication-disclosure">
+            <summary>{{ t.abstract }}</summary>
+            <p>{{ paper.abstract | escape }}</p>
+          </details>
+        {% endif %}
+        <details class="publication-disclosure" data-bibtex>
+          <summary>{{ t.bibtex }}</summary>
+          <div class="citation-actions">
+        <button class="publication-copy" type="button" data-copy data-success="{{ t.copied }}" data-failure="{{ t.copy_failed }}" hidden>{{ t.copy_bibtex }}</button>
+        <span class="copy-status" role="status" data-copy-status></span>
+          </div>
+          <pre><code>{{ paper.bibtex | escape }}</code></pre>
+        </details>
+      </div>
+    </article>
+  </li>
+{% endif %}

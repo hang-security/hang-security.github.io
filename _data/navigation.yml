@@ -1,0 +1,7 @@
+- { id: home, path: / }
+- { id: research, path: /research/ }
+- { id: publications, path: /publications/ }
+- { id: teaching, path: /teaching/ }
+- { id: awards, path: /awards-services/ }
+- { id: students, path: /students/ }
+- { id: cv, path: /cv/ }

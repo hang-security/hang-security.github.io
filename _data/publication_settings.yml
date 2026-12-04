@@ -1,0 +1,20 @@
+owner_aliases: []
+# Citation keys in homepage and CV display order. Legacy selected = {true} still works.
+selected_order: []
+# Exact journal/conference names matched case-insensitively. A record's venue_short takes precedence.
+venue_labels:
+  "IEEE Transactions on Information Forensics and Security": TIFS
+  "IEEE Transactions on Dependable and Secure Computing": TDSC
+  "IEEE Transactions on Mobile Computing": TMC
+  "IEEE Transactions on Services Computing": TSC
+  "中国科学：信息科学": 中国科学：信息科学
+  "Science China Information Sciences": SCIS
+  "计算机学报": 计算机学报
+  "Chinese Journal of Computers": CJC
+  "软件学报": 软件学报
+  "Journal of Software": JoS
+# Shared author role notation used in both languages.
+role_symbols:
+  first: '‡'
+  cofirst: '†'
+  corresponding: '*'

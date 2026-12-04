@@ -1,0 +1,4 @@
+{% assign field_value = include.value | localized: page.lang %}
+{% if field_value and field_value != '' %}
+  <div><dt>{{ include.label }}</dt><dd>{{ field_value | escape }}</dd></div>
+{% endif %}

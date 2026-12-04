@@ -1,0 +1,11 @@
+# Fill only after reviewing the exact public data and resource versions.
+identity_confirmed: false
+# The owner approved the bilingual name, education, biography and research for an initial release.
+# This approval does not cover any current position or institutional affiliation.
+basic_profile_approved: true
+approved_email: ""
+# Keys are root-relative paths. Values are SHA-256 hashes of approved public assets.
+approved_assets:
+  /assets/img/favicon.png: 574b20514ef6094542cfeb7f4d4e2a97f0d2197f3bcf46234846b2ea7d5193f4
+# External URLs serving a PDF or a patent document require explicit approval.
+approved_document_urls: []

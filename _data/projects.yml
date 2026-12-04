@@ -1,0 +1,4 @@
+# Only entries with public: true are rendered. Keep confidential material out of the repository.
+# Fields: public, title, category, source, start, end, role, status (ongoing / completed), research (list of research IDs).
+# title, category, source and role can be {en: "", zh: ""} or a shared string.
+[]

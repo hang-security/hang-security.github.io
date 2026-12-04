@@ -1,0 +1,44 @@
+- id: applied-cryptography
+  public: true
+  legacy_ids: [privacy-preserving-protocols]
+  title: {en: Applied Cryptography, zh: 应用密码学}
+  summary:
+    en: Cryptographic primitives and protocols for protecting data and enforcing access policies.
+    zh: 面向数据保护与访问控制的密码原语和协议。
+  description:
+    en: How can a system search protected data and delegate decryption rights to authorized recipients? I study searchable encryption and proxy re-encryption, focusing on what a server or recipient can learn and the computational costs of enforcing access policies.
+    zh: 如何在保护原始数据的同时实现检索，并将解密权限委托给获授权的接收方？我关注可搜索加密和代理重加密，重点分析服务器与接收方可获知的信息，以及执行访问策略的计算开销。
+  keywords:
+    - {en: Cryptographic protocols, zh: 密码协议}
+    - {en: Searchable encryption, zh: 可搜索加密}
+    - {en: Proxy re-encryption, zh: 代理重加密}
+  publications: []
+- id: privacy-preserving-sharing
+  public: true
+  legacy_ids: [data-security-privacy, access-control]
+  title: {en: Secure and Trusted Data Circulation, zh: 密态数据可信流通}
+  summary:
+    en: Controlled sharing and authorized processing of encrypted data across trust boundaries.
+    zh: 跨信任边界的密态数据可控共享与授权使用。
+  description:
+    en: When encrypted data crosses organizational boundaries, who can search it, what can each recipient access, and what happens when permissions change? I study encrypted search, selective sharing, and how authorization and accountability can be enforced as data moves between parties.
+    zh: 密态数据跨机构流通时，谁可以检索、不同接收方能访问哪些内容、权限变化后如何限制后续使用？我关注密态检索、选择性共享，以及授权约束与使用问责如何贯穿数据流通过程。
+  keywords:
+    - {en: Encrypted data sharing, zh: 密态数据共享}
+    - {en: Fine-grained authorization, zh: 细粒度授权}
+    - {en: Accountability, zh: 数据使用问责}
+  publications: []
+- id: vehicular-networks
+  public: true
+  title: {en: Vehicular Data Security and Privacy, zh: 车联网数据安全与隐私保护}
+  summary:
+    en: Secure communication, authentication, and data sharing in vehicular networks.
+    zh: 车联网中的安全通信、身份认证与隐私保护数据共享。
+  description:
+    en: Vehicles need to authenticate messages and share data with roadside infrastructure and connected services, while limiting identity disclosure and the linking of separate interactions. I study how to provide these protections within the computing and latency constraints of vehicular networks.
+    zh: 车辆与路侧设备、网联服务交互时，需要认证消息和共享数据，同时减少身份暴露与跨会话关联。我关注如何在车载计算能力和时延约束下实现这些隐私保护。
+  keywords:
+    - {en: Vehicular networks, zh: 车联网}
+    - {en: Privacy-preserving authentication, zh: 隐私保护认证}
+    - {en: Vehicular data sharing, zh: 车辆数据共享}
+  publications: []
