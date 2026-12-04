@@ -25,14 +25,9 @@ links:
   institution:
 biography:
   en: >-
-    I studied Network Engineering at Xi’an University of Technology and pursued graduate
-    studies in Electronic Information and Traffic Information Engineering and Control at
-    Chang’an University. My research uses applied cryptography to study how encrypted data
-    can be searched, shared, and accessed under explicit authorization, with vehicular data
-    security and privacy as a main application.
+    I am currently a postdoctoral researcher at Xidian University. I received the Ph.D. degree from Chang’an University in 2026. My research interests include applied cryptography, data security and privacy, with a particular focus on secure and trusted data circulation and vehicular data security. My research has been published in IEEE TIFS, IEEE TDSC, IEEE TMC, IEEE TSC, and other academic venues.
   zh: >-
-    我在西安理工大学学习网络工程，随后在长安大学接受电子信息和交通信息工程及控制方向的研究生培养。
-    我的研究以应用密码学为基础，关注密态数据检索、授权共享和访问控制，并以车联网数据安全与隐私保护为重点应用场景。
+    刘行，西安电子科技大学网络安全与密码学部博士后。获长安大学博士学位，主要从事应用密码学、数据安全与隐私保护研究，重点关注密态数据可信流通及车联网数据安全。相关研究成果发表于 IEEE TIFS、IEEE TDSC、IEEE TMC、IEEE TSC、《计算机学报》等学术期刊。
 cv_pdf:
 education:
   - title:
