@@ -23,16 +23,23 @@ module ReleaseCheck
     if %w[en zh].any? { |lang| profile.dig("name", lang).to_s.strip.empty? }
       errors << "Confirm both names in _data/profile.yml before release."
     end
-    current_identity = %w[title institution].all? do |field|
-      profile[field].is_a?(Hash) && %w[en zh].all? { |lang| !profile[field][lang].to_s.strip.empty? }
+    missing_identity_fields = %w[title institution].product(%w[en zh]).reject do |field, lang|
+      translations = profile[field]
+      translations.is_a?(Hash) && !translations[lang].to_s.strip.empty?
     end
     blank_current_identity = %w[title institution affiliation].all? do |field|
       %w[en zh].all? { |lang| AcademicSite::Content.localized(profile[field], lang).to_s.strip.empty? }
     end
-    full_approval = release["identity_confirmed"] == true && current_identity
+    identity_confirmed = release["identity_confirmed"] == true
+    full_approval = identity_confirmed && missing_identity_fields.empty?
     basic_approval = release["basic_profile_approved"] == true && blank_current_identity
     unless full_approval || basic_approval
-      errors << "Confirm current title and institution, or approve a basic profile with those fields and affiliation left blank."
+      if identity_confirmed
+        fields = missing_identity_fields.map { |field, lang| "#{field}.#{lang}" }.join(", ")
+        errors << "Complete these fields in _data/profile.yml: #{fields}. Use institution for the university and affiliation for the optional department."
+      else
+        errors << "Confirm current title and institution, or approve a basic profile with those fields and affiliation left blank."
+      end
     end
     approved_email = release["approved_email"].to_s.strip.downcase
     profile_email = profile["email"].to_s.strip.downcase

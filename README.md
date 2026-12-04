@@ -4,6 +4,20 @@
 
 下面的中文引导文字、日期和数字仅用于说明格式。复制后先换成已经核验并获准公开的实际信息。编辑原文件中的键，保留缩进，避免新增同名键。空列表写成 `[]`，加入第一条时用下面的 `- public` 列表替换 `[]`。
 
+## GitHub 网页编辑入口
+
+使用仓库所有者账号打开链接，编辑后点 **Commit changes**。需要同时更新内容和资源授权时，可先提交到同一个编辑分支，再合并到 `main`。内容检查通过后，正式网站会自动更新。
+
+| 内容 | 编辑入口 |
+| --- | --- |
+| 姓名、简介、任职、联系方式、照片与 CV 路径 | [编辑个人资料](https://github.com/hangCHD/hangCHD.github.io/edit/main/_data/profile.yml) |
+| 研究方向 | [编辑 Research](https://github.com/hangCHD/hangCHD.github.io/edit/main/_data/research.yml) |
+| 论文及专利、代表作顺序 | [编辑 BibTeX](https://github.com/hangCHD/hangCHD.github.io/edit/main/_bibliography/papers.bib) · [编辑代表作顺序](https://github.com/hangCHD/hangCHD.github.io/edit/main/_data/publication_settings.yml) |
+| 新闻、科研项目、课程 | [编辑新闻](https://github.com/hangCHD/hangCHD.github.io/edit/main/_data/news.yml) · [编辑项目](https://github.com/hangCHD/hangCHD.github.io/edit/main/_data/projects.yml) · [编辑教学](https://github.com/hangCHD/hangCHD.github.io/edit/main/_data/teaching.yml) |
+| 荣誉和学术服务 | [编辑荣誉](https://github.com/hangCHD/hangCHD.github.io/edit/main/_data/awards.yml) · [编辑学术服务](https://github.com/hangCHD/hangCHD.github.io/edit/main/_data/services.yml) |
+| 学生、招生及合作 | [编辑学生及机会](https://github.com/hangCHD/hangCHD.github.io/edit/main/_data/students.yml) |
+| 公开照片及 PDF、邮件与资源授权 | [上传图片](https://github.com/hangCHD/hangCHD.github.io/upload/main/assets/img) · [上传 PDF](https://github.com/hangCHD/hangCHD.github.io/upload/main/assets/pdf) · [编辑发布授权](https://github.com/hangCHD/hangCHD.github.io/edit/main/_data/release.yml) |
+
 ## 个人资料
 
 **简介、职称、学校、邮箱、学术平台**均在 `_data/profile.yml`。按需替换对应字段。
@@ -14,7 +28,7 @@ biography:
   zh: "已确认的中文个人简介。"
 title: {en: "英文职称", zh: "中文职称"}
 institution: {en: "英文学校名", zh: "中文学校名"}
-affiliation: {en: "英文学（院）名", zh: "中文学院名"}
+affiliation: {en: "英文学院名", zh: "中文学院名"}
 email: "替换为已获准公开的邮箱"
 links:
   scholar:
@@ -25,7 +39,7 @@ links:
   institution:
 ```
 
-首次公开当前职称和学校时，把中英文填全，再在 `_data/release.yml` 将 `identity_confirmed` 改为 `true`，将 `basic_profile_approved` 改为 `false`。公布或更换邮箱时，在同一文件的 `approved_email` 同步填入公开邮箱。学术平台填真实的 `https://` 主页，未知项留空。
+`title` 填职称，`institution` 填学校，`affiliation` 填学院或系。职称和学校均需填写 `en` 和 `zh`，学院或系可以留空。网站已启用已确认任职的发布模式，日常更新任职资料时保留 `_data/release.yml` 中的 `identity_confirmed: true` 和 `basic_profile_approved: false`。公布或更换邮箱时，在同一文件的 `approved_email` 同步填入公开邮箱。学术平台填真实的 `https://` 主页，未知项留空。
 
 **照片**上传至 `assets/img/portrait.jpg`。在 `_data/profile.yml` 更新以下字段，宽高填写原图像素。**CV** 上传公开版至 `assets/pdf/cv.pdf`，填写 `cv_pdf`。在线版教育与工作经历分别维护在同一文件的 `education` 和 `experience`。
 
