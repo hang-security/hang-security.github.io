@@ -1,8 +1,10 @@
 # Fill only after reviewing the exact public data and resource versions.
-identity_confirmed: false
+# identity_confirmed: false
+identity_confirmed: true
+basic_profile_approved: false
 # The owner approved the bilingual name, education, biography and research for an initial release.
 # This approval does not cover any current position or institutional affiliation.
-basic_profile_approved: true
+# basic_profile_approved: true
 approved_email: ""
 # Keys are root-relative paths. Values are SHA-256 hashes of approved public assets.
 approved_assets:
