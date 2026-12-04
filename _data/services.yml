@@ -2,20 +2,10 @@
 - public: true
   category: journals
   title: {en: "Journal reviewing", zh: "期刊审稿"}
-  organization: {en: "IEEE Transactions on Dependable and Secure Computing", zh: "IEEE Transactions on Dependable and Secure Computing"}
+  organization: {en: "IEEE Transactions on Dependable and Secure Computing, IEEE Transactions on Knowledge and Data Engineering, IEEE Transactions on Vehicular Technology, IEEE Internet of Things Journal et al.", zh: "IEEE Transactions on Dependable and Secure Computing, IEEE Transactions on Knowledge and Data Engineering, IEEE Transactions on Vehicular Technology, IEEE Internet of Things Journal..."}
   date: "2026"
 - public: true
-  category: journals
-  title: {en: "Journal reviewing", zh: "期刊审稿"}
-  organization: {en: "IEEE Transactions on Knowledge and Data Engineering", zh: "IEEE Transactions on Knowledge and Data Engineering"}
-  date: "2026"
-- public: true
-  category: journals
-  title: {en: "Journal reviewing", zh: "期刊审稿"}
-  organization: {en: "IEEE Transactions on Vehicular Technology", zh: "IEEE Transactions on Vehicular Technology"}
-  date: "2026"
-- public: true
-  category: journals
-  title: {en: "Journal reviewing", zh: "期刊审稿"}
-  organization: {en: "IEEE Internet of Things Journal", zh: "IEEE Internet of Things Journal"}
+  category: academic
+  title: {en: "PC member", zh: "程序委员会成员"}
+  organization: {en: "International Conference on Cyberspace Simulation and Evaluation", zh: "International Conference on Cyberspace Simulation and Evaluation"}
   date: "2026"
