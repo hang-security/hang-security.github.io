@@ -2,7 +2,7 @@
 - public: true
   category: journals
   title: {en: "Journal reviewing", zh: "期刊审稿"}
-  organization: {en: "IEEE Transactions on Dependable and Secure Computing, IEEE Transactions on Knowledge and Data Engineering, IEEE Transactions on Vehicular Technology, IEEE Internet of Things Journal et al.", zh: "IEEE Transactions on Dependable and Secure Computing, IEEE Transactions on Knowledge and Data Engineering, IEEE Transactions on Vehicular Technology, IEEE Internet of Things Journal..."}
+  organization: {en: "IEEE Transactions on Dependable and Secure Computing, IEEE Transactions on Knowledge and Data Engineering, IEEE Transactions on Vehicular Technology, IEEE Internet of Things Journal, etc.", zh: "IEEE Transactions on Dependable and Secure Computing, IEEE Transactions on Knowledge and Data Engineering, IEEE Transactions on Vehicular Technology, IEEE Internet of Things Journal..."}
   date: "2026"
 - public: true
   category: academic
