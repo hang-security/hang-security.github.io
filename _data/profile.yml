@@ -11,10 +11,10 @@ affiliation:
 institution:
   en: Xidian University
   zh: 西安电子科技大学
-photo:
-  path:
-  width:
-  height:
+photo: 
+  path: /assets/img/HangLiu.jpeg
+  width: 600
+  height: 800
 email: liuhang@xidian.edu.cn
 links:
   scholar:
