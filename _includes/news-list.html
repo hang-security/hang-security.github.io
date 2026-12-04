@@ -4,7 +4,10 @@
     {% assign target = item.url | public_link %}
     <li>
       <time datetime="{{ item.date | date: '%Y-%m-%d' }}">{{ item.date | date: '%Y-%m-%d' }}</time>
-      <span>{% if target %}<a href="{{ target | escape }}">{% endif %}{{ item.text | localized: page.lang | escape }}{% if target %}</a>{% endif %}</span>
+      <span class="news-copy">
+        <span class="news-celebration" aria-hidden="true">🎉</span>
+        {% if target %}<a href="{{ target | escape }}">{% endif %}{{ item.text | localized: page.lang | news_inline }}{% if target %}</a>{% endif %}
+      </span>
     </li>
   {% endfor %}
   </ul>

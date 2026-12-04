@@ -124,7 +124,7 @@ copy_failed: Select the BibTeX text to copy it manually.
 author_roles: Author notes
 author_role:
   corresponding: Corresponding author
-  cofirst: ‌Supervisor as the first author
+  cofirst: Supervisor is the first author
   student: My student
 course_code: Course Code
 credits: Credits

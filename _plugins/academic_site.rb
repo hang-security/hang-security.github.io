@@ -67,6 +67,10 @@ module AcademicSite
       Content.email(value)
     end
 
+    def news_inline(value)
+      CGI.escapeHTML(value.to_s).gsub(/\*\*([^*]+)\*\*/, '<strong>\1</strong>')
+    end
+
     def public_markdown(value)
       return "" if value.to_s.empty?
 
@@ -127,8 +131,8 @@ module AcademicSite
       student_count = %w[current alumni outcomes].sum { |key| content.fetch(key).size }
       [
         ["about", "biography", true],
-        ["news", "recent-news", !content["news"].empty?],
         ["research", "research-interests", !content["research"].empty?],
+        ["news", "recent-news", !content["news"].empty?],
         ["publications", "selected-publications", !@data["selected_publications"].empty?],
         ["projects", "research-projects", !content["projects"].empty?],
         ["teaching", "teaching", !content["courses"].empty?],

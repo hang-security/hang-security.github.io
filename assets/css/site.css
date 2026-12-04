@@ -317,6 +317,9 @@ main:focus { outline: 0; }
 }
 .news-list time { padding-top: .06rem; color: var(--muted); font-size: .815rem; font-variant-numeric: tabular-nums; }
 
+.news-celebration { margin-inline-end: .22em; }
+.news-copy strong { color: var(--heading); font-weight: 680; }
+
 .research-area { position: relative; padding-block: .85rem 1.12rem; }
 .research-area:first-child { padding-top: 0; }
 .research-area + .research-area { border-top: 1px solid var(--line); }
