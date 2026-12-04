@@ -1,2 +1,6 @@
 # Fields for approved service: public: true, category (academic / journals / conferences / memberships), title, organization, date and optional url. journals and conferences are reviewing entries.
-[]
+- public: true
+  category: journals
+  title: {en: "Journal reviewing", zh: "期刊审稿"}
+  organization: {en: "IEEE Transactions on Dependable and Secure Computing", zh: "IEEE Transactions on Dependable and Secure Computing"}
+  date: "2026"
