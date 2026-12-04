@@ -7,7 +7,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex">
   <meta http-equiv="refresh" content="0;url={{ target | escape }}">
-  <link rel="canonical" href="{{ page.redirect_to | absolute_url | escape }}">
+  <link rel="canonical" href="{{ page.redirect_to | split: '#' | first | absolute_url | escape }}">
   <title>{{ t.back_home }}</title>
 </head>
 <body><p><a href="{{ target | escape }}">{{ t.back_home }}</a></p></body>

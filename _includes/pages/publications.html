@@ -94,5 +94,12 @@
 {% endif %}
 
 {% if site.data.patents.size > 0 %}
-  <p class="muted related-patents"><a href="{{ lang_prefix | append: '/research/' | relative_url }}#patents">{{ t.patents_in_research }}</a></p>
+  <section class="section" id="patents">
+    <h2>{{ t.item_types.patent }}</h2>
+    <ol class="entry-list">
+      {% for patent in site.data.patents %}
+        {% include publication.html paper=patent %}
+      {% endfor %}
+    </ol>
+  </section>
 {% endif %}

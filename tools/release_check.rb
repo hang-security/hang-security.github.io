@@ -54,6 +54,12 @@ module ReleaseCheck
       end
     end
 
+    %w[directions keywords].each do |key|
+      if Array(data.dig("research_interests", key)).any? { |item| item["public"] != true }
+        errors << "Keep unapproved homepage research #{key} in private intake."
+      end
+    end
+
     path = File.join(source, AcademicSite::Bibliography::PATH)
     bibliography = AcademicSite::Bibliography.new(site)
     begin

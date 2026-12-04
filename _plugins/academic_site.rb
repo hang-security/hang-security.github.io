@@ -110,7 +110,9 @@ module AcademicSite
       end
       add_pages("news", "/news/") unless @data["content"]["news"].empty?
       add_pages("not_found", "/404.html", indexable: false)
-      add_pages("home", "/cv/", indexable: false, redirect: true)
+      add_pages("home", "/cv/", indexable: false, redirect_to: "/")
+      research_target = @data["content"]["research_interests"].empty? ? "/" : "/#research-interests"
+      add_pages("home", "/research/", indexable: false, redirect_to: research_target)
 
       @data["content"]["courses"].each do |course|
         next unless course["page"] == true
@@ -131,7 +133,7 @@ module AcademicSite
       student_count = %w[current alumni outcomes].sum { |key| content.fetch(key).size }
       [
         ["about", "biography", true],
-        ["research", "research-interests", !content["research"].empty?],
+        ["research", "research-interests", !content["research_interests"].empty?],
         ["news", "recent-news", !content["news"].empty?],
         ["publications", "selected-publications", !@data["selected_publications"].empty?],
         ["projects", "research-projects", !content["projects"].empty?],
@@ -155,7 +157,7 @@ module AcademicSite
     end
 
     def content_date
-      paths = %w[_bibliography/papers.bib _data/profile.yml _data/research.yml _data/publication_settings.yml
+      paths = %w[_bibliography/papers.bib _data/profile.yml _data/research.yml _data/research_interests.yml _data/publication_settings.yml
                  _data/news.yml _data/projects.yml _data/awards.yml _data/services.yml _data/students.yml
                  _data/teaching.yml assets/pdf/ assets/img/]
       date, status = Open3.capture2("git", "log", "-1", "--format=%cs", "HEAD", "--",
@@ -190,8 +192,11 @@ module AcademicSite
       courses = Content.public_entries(@data["teaching"]).map do |course|
         course.merge("resources" => Content.public_entries(course["resources"]).select { |resource| Content.url(@site, resource["url"]) })
       end
+      interests = @data["research_interests"] || {}
       {
         "research" => Content.public_entries(@data["research"]),
+        "research_interests" => Content.public_entries(interests["directions"]),
+        "research_keywords" => Content.public_entries(interests["keywords"]),
         "projects" => projects,
         "courses" => courses,
         "news" => Content.public_entries(news).sort_by { |item| item["date"].to_s }.reverse,
@@ -208,7 +213,7 @@ module AcademicSite
         .sort_by { |student| student["year"].to_s }.reverse
     end
 
-    def add_pages(kind, path, indexable: true, course: nil, redirect: false)
+    def add_pages(kind, path, indexable: true, course: nil, redirect_to: nil)
       alternates = { "en" => path, "zh" => "/zh#{path}" }
       LANGUAGES.each do |lang|
         translation = @data.fetch("i18n").fetch(lang)
@@ -217,12 +222,12 @@ module AcademicSite
         dir, basename = File.split(filename.delete_prefix("/"))
         page = Jekyll::PageWithoutAFile.new(@site, @site.source, dir == "." ? "" : dir, basename)
         page.data.merge!(
-          "layout" => redirect ? "redirect" : "default", "lang" => lang, "page_kind" => kind, "permalink" => route,
+          "layout" => redirect_to ? "redirect" : "default", "lang" => lang, "page_kind" => kind, "permalink" => route,
           "title" => course ? Content.localized(course["title"], lang) : translation["titles"].fetch(kind),
           "description" => course ? Content.localized(course["description"], lang) : translation["descriptions"].fetch(kind),
           "alternates" => alternates, "indexable" => indexable, "course" => course,
-          "redirect_to" => redirect ? (lang == "zh" ? "/zh/" : "/") : nil,
-          "schema" => redirect ? nil : schema(kind, lang, route)
+          "redirect_to" => redirect_to && (lang == "zh" ? "/zh#{redirect_to}" : redirect_to),
+          "schema" => redirect_to ? nil : schema(kind, lang, route)
         )
         if @site.pages.any? { |existing| existing.url == route }
           raise Jekyll::Errors::FatalException, "Duplicate page path: #{route}"
@@ -237,8 +242,7 @@ module AcademicSite
 
       graph = case kind
               when "home" then [person(lang, route)].compact
-              when "publications" then @data["publications"].map { |paper| article(paper, route) }
-              when "research" then @data["patents"].map { |patent| article(patent, route) }
+              when "publications" then (@data["publications"] + @data["patents"]).map { |paper| article(paper, route) }
               else []
               end
       { "@context" => "https://schema.org", "@graph" => graph } unless graph.empty?

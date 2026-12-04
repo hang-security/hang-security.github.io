@@ -6,18 +6,21 @@
   </div>
 </section>
 
-{% if content_data.research.size > 0 %}
+{% if content_data.research_interests.size > 0 %}
   <section class="home-section" id="research-interests">
     <h2>{{ t.interests }}</h2>
-    <ul class="interest-list" role="list">
-      {% for area in content_data.research %}
-        <li>
-          <h3><a href="{{ lang_prefix | append: '/research/' | relative_url }}#{{ area.id | uri_escape }}">{{ area.title | localized: page.lang | escape }}</a></h3>
-          {% assign summary = area.summary | localized: page.lang %}
-          {% if summary %}<p>{{ summary | escape }}</p>{% endif %}
-        </li>
+    <ul class="research-directions" role="list">
+      {% for interest in content_data.research_interests %}
+        <li>{{ interest.title | localized: page.lang | escape }}</li>
       {% endfor %}
     </ul>
+    {% if content_data.research_keywords.size > 0 %}
+      <ul class="research-keywords" aria-label="{{ t.research_keywords }}" role="list">
+        {% for keyword in content_data.research_keywords %}
+          <li>{{ keyword.title | localized: page.lang | escape }}</li>
+        {% endfor %}
+      </ul>
+    {% endif %}
   </section>
 {% endif %}
 

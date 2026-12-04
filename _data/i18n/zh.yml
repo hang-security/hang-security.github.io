@@ -1,7 +1,6 @@
 language: zh-CN
 site_name: 学术主页
 profile: 科研档案
-on_this_page: 本页导航
 skip: 跳转至主要内容
 navigation: 主导航
 theme: 深色模式
@@ -66,11 +65,6 @@ no_publications: 暂无已发布成果。
 no_teaching: 暂无已发布课程。
 no_projects: 暂无已公开项目。
 no_awards: 暂无已发布的荣誉与学术服务。
-research_overview: 研究方向
-background: 研究背景
-question: 核心科学问题
-scope: 主要研究内容
-related: 相关成果
 projects: 科研项目
 project_status:
   ongoing: 在研
@@ -163,7 +157,6 @@ all_research: 全部研究方向
 patent_number: 专利号
 more_filters: 期刊、会议与研究方向
 research_keywords: 研究关键词
-related_projects: 相关公开项目
 research_opportunities: 科研机会
 patent_status:
   application: 已公开专利申请
@@ -172,7 +165,6 @@ content_updated: 内容更新于
 copy_email: 复制电子邮箱
 email_copied: 已复制邮箱。
 email_copy_failed: 请手动复制已选中的邮箱。
-patents_in_research: 前往科学研究查看专利
 publication_labels: 论文分类
 cas_top_suffix: "Top"
 cas_zones:

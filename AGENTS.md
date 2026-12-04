@@ -9,7 +9,7 @@
 - 未经所有者确认，不执行远程推送、公开仓库操作、远程设置变更或发布。
 
 - 私有资料导入遵循 `intake/README.md`。源文件、提取内容、核验记录以及未授权资源保持在仓库之外或 `.private/`。只从已提交的公开树生成审查源码归档。
-- 研究方向用 `summary` 写首页短文，用 `description` 写研究页正文。可用 `keywords` 和稳定的研究 ID 关联已公开成果。
+- 首页研究方向和主题在 `_data/research_interests.yml` 维护，条目使用 `public: true`。论文研究筛选使用 `_data/research.yml` 中的稳定 ID，首页方向调整时保留已关联的 ID。
 - 论文标签用 BibTeX 字段 `ccf`、`jcr`、`cas`、`esi`、`award` 和 `note`，相应 `*_source` 记录版本、年份或依据。只录入经核验且可公开的标签。
 - 在 `_data/publication_settings.yml` 通过 `classification_labels` 控制显示类别，以期刊或会议全称维护 `venue_classifications`。条目字段优先，`venue_classification = {false}` 停用当条的刊会默认值。三个页面共用标签组件，复制 BibTeX 的标准字段白名单应保留 `note`。
 - 论文记录保存为 UTF-8，引用键保持唯一。公开书目必须同时有 `public = {true}` 与核验过的 `status`（`published`、`accepted`、`early_access` 或 `preprint`）。`language = {zh}` 或 `{en}` 可覆盖标题判断。CCF 国际目录 `A/B/C` 与高质量科技期刊目录 `T1/T2/T3` 按各自来源记录。

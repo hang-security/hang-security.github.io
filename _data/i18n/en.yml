@@ -1,7 +1,6 @@
 language: en
 site_name: Academic Homepage
 profile: Research Profile
-on_this_page: On this page
 skip: Skip to content
 navigation: Main navigation
 theme: Dark mode
@@ -66,11 +65,6 @@ no_publications: No publications have been posted yet.
 no_teaching: No courses have been posted yet.
 no_projects: No public projects have been posted yet.
 no_awards: No honors or academic services have been posted yet.
-research_overview: Research Directions
-background: Background
-question: Research Question
-scope: Research Topics
-related: Related Publications
 projects: Research Projects
 project_status:
   ongoing: Ongoing
@@ -163,7 +157,6 @@ all_research: All research areas
 patent_number: Patent no.
 more_filters: Venue and research area
 research_keywords: Research keywords
-related_projects: Related public projects
 research_opportunities: Research Opportunities
 patent_status:
   application: Published patent application
@@ -172,7 +165,6 @@ content_updated: Content updated
 copy_email: Copy email address
 email_copied: Email copied.
 email_copy_failed: Select and copy the address manually.
-patents_in_research: View patents in Research
 publication_labels: Publication classifications
 cas_top_suffix: " Top"
 cas_zones:

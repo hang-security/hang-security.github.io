@@ -38,19 +38,3 @@
 {%- endcapture -%}
 {%- assign links = links | strip -%}
 {%- if links != '' -%}<ul class="profile-links">{{ links }}</ul>{%- endif -%}
-{%- capture page_links -%}
-  {%- case page.page_kind -%}
-    {%- when 'research' -%}
-      {%- for area in content_data.research -%}
-        <li><a href="#{{ area.id | uri_escape }}">{{ area.title | localized: page.lang | escape }}</a></li>
-      {%- endfor -%}
-      {%- if content_data.projects.size > 0 -%}<li><a href="#research-projects">{{ t.projects }}</a></li>{%- endif -%}
-      {%- if site.data.patents.size > 0 -%}<li><a href="#patents">{{ t.item_types.patent }}</a></li>{%- endif -%}
-  {%- endcase -%}
-{%- endcapture -%}
-{%- if page_links != '' -%}
-  <nav class="page-nav" aria-label="{{ t.on_this_page }}">
-    <p class="eyebrow">{{ t.on_this_page }}</p>
-    <ul>{{ page_links }}</ul>
-  </nav>
-{%- endif -%}

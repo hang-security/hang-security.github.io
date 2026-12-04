@@ -1,0 +1,18 @@
+# Bilingual labels on the homepage. Maintain publication filter IDs in research.yml.
+directions:
+  - public: true
+    title: {en: Applied Cryptography, zh: 应用密码学}
+  - public: true
+    title: {en: Data Security and Privacy Preserving, zh: 数据安全与隐私保护}
+
+keywords:
+  - public: true
+    title: {en: Anonymous Credentials, zh: 匿名凭证}
+  - public: true
+    title: {en: Threshold Cryptography, zh: 门限密码}
+  - public: true
+    title: {en: Attribute-Based Encryption, zh: 属性基加密}
+  - public: true
+    title: {en: Proxy Re-Encryption, zh: 代理重加密}
+  - public: true
+    title: {en: Functional Encryption, zh: 函数加密}

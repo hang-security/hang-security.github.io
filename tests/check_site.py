@@ -64,8 +64,13 @@ def check(destination, origin, baseurl):
             assert unquote(parsed.fragment) in pages[target].ids, f"Broken fragment: {url}"
 
     indexable = set()
-    legacy_routes = {"cv/index.html": "/", "zh/cv/index.html": "/zh/"}
-    assert all(destination / relative in pages for relative in legacy_routes), "Missing legacy CV redirect"
+    legacy_routes = {}
+    for prefix in ("", "zh/"):
+        homepage = f"/{prefix}"
+        research_fragment = "#research-interests" if "research-interests" in pages[destination / f"{prefix}index.html"].ids else ""
+        legacy_routes[f"{prefix}cv/index.html"] = homepage
+        legacy_routes[f"{prefix}research/index.html"] = homepage + research_fragment
+    assert all(destination / relative in pages for relative in legacy_routes), "Missing legacy redirect"
     for path, page in pages.items():
         relative = path.relative_to(destination).as_posix()
         assert page.language == ("zh-CN" if relative.startswith("zh/") else "en"), relative
@@ -75,7 +80,7 @@ def check(destination, origin, baseurl):
             target = baseurl + legacy_routes[relative]
             assert page.meta["robots"] == "noindex", relative
             assert page.meta["refresh"] == "0;url=" + target, relative
-            assert page.relations["canonical", None] == origin + target, relative
+            assert page.relations["canonical", None] == origin + target.split("#", 1)[0], relative
             assert page.links.count(target) == 1, relative
             find_target(origin + target)
             continue
