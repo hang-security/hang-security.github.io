@@ -364,6 +364,7 @@ main:focus { outline: 0; }
   margin-top: .38rem;
   list-style: none;
 }
+.publication-tags--inline { margin: 0; white-space: nowrap; }
 .publication-tag {
   max-width: 100%;
   padding: .1rem .38rem;

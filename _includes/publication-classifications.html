@@ -1,6 +1,12 @@
-{% if include.paper.classifications.size > 0 %}
-  <ul class="publication-tags" aria-label="{{ t.publication_labels }}" role="list">
-    {% for tag in include.paper.classifications %}
+{% assign classification_tags = include.paper.classifications %}
+{% if include.inline_ccf %}
+  {% assign classification_tags = classification_tags | where: 'kind', 'ccf' %}
+{% elsif include.exclude_ccf %}
+  {% assign classification_tags = classification_tags | where_exp: 'tag', "tag.kind != 'ccf'" %}
+{% endif %}
+{% if classification_tags.size > 0 %}
+  <ul class="publication-tags{% if include.inline_ccf %} publication-tags--inline{% endif %}" aria-label="{{ t.publication_labels }}" role="list">
+    {% for tag in classification_tags %}
       <li class="publication-tag{% if tag.kind == 'ccf' %} publication-tag--ccf{% endif %}"{% if tag.source %} title="{{ tag.source | escape }}"{% endif %}>
         {%- case tag.kind -%}
           {%- when 'ccf' -%}CCF {{ tag.value | escape }}
