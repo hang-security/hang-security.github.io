@@ -38,6 +38,7 @@ module AcademicSite
       @venue_classifications = (settings["venue_classifications"] || {}).transform_keys { |name| normalize(name) }
       @visible_classifications = CLASSIFICATION_KINDS & Array(settings.fetch("classification_labels", CLASSIFICATION_KINDS))
       @venue_labels = settings.fetch("venue_labels", {}).transform_keys { |name| normalize(name) }
+      @venue_citations = settings.fetch("venue_citations", {}).transform_keys { |name| normalize(name) }
     end
 
     def load
@@ -303,6 +304,8 @@ module AcademicSite
 
       author_list = authors(entry)
       venue_label = display(value(entry, :venue_short)) || @venue_labels[normalize(venue)]
+      chinese_venue = venue.to_s.match?(/\p{Han}/)
+      venue_citation = chinese_venue ? venue : @venue_citations[normalize(venue_label)] || venue
       defaults = venue_defaults(entry, venue, venue_label, kind)
       tags = classifications(entry, defaults)
       visible_kinds = defaults["show_ccf"] == false ? @visible_classifications - ["ccf"] : @visible_classifications
@@ -313,7 +316,8 @@ module AcademicSite
         "type" => kind, "status" => status, "language" => language,
         "selected" => @selected_keys.include?(entry.key) || value(entry, :selected)&.downcase == "true",
         "research" => value(entry, :research).to_s.split(/\s*,\s*/).map(&:strip).uniq & @research_ids,
-        "venue_key" => normalize(venue_label || venue), "venue_label" => venue_label,
+        "venue_key" => normalize(venue_label || venue), "venue_label" => chinese_venue ? nil : venue_label,
+        "venue_citation" => venue_citation,
         "volume" => display(value(entry, :volume)),
         "issue" => display(value(entry, kind == "patent" ? :issue : :number) || value(entry, :issue)),
         "patent_number" => kind == "patent" ? value(entry, :number) : nil,

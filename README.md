@@ -175,7 +175,7 @@ selected_order:
 }
 ```
 
-在 `_data/publication_settings.yml` 的 `venue_labels` 维护刊会名称到页面简称的映射。`venue_classifications` 可用刊会名称或已映射的简称设置默认标签。用 `cas_top: true` 在分区后显示 Top，单篇可用 `cas_top = {true}` 或 `{false}` 指定。用 `show_ccf: false` 仅隐藏该刊会的 CCF 标签，原有等级数据仍参与排序。只有启用的类别显示，可将 `classification_labels` 改成 `[ccf]` 或 `[]`。逐篇填写的分类优先。条目里加 `venue_classification = {false}` 可禁用该条的刊会默认配置。获奖、ESI 和备注按论文维护。复制 BibTeX 时保留标准 `note`，分类标签和依据仅用于页面。
+在 `_data/publication_settings.yml` 的 `venue_labels` 维护刊会名称与简称徽标的映射，在 `venue_citations` 用徽标简称设置旁边的斜体刊会缩写，例如 `TIFS: "IEEE Trans. Inf. Forensics Secur."`。中文刊名按原名显示。复制 BibTeX 时保留原有 `journal` 或 `booktitle`。`venue_classifications` 可用刊会名称或已映射的简称设置默认标签。用 `cas_top: true` 在分区后显示 Top，单篇可用 `cas_top = {true}` 或 `{false}` 指定。用 `show_ccf: false` 仅隐藏该刊会的 CCF 标签，原有等级数据仍参与排序。只有启用的类别显示，可将 `classification_labels` 改成 `[ccf]` 或 `[]`。逐篇填写的分类优先。条目里加 `venue_classification = {false}` 可禁用该条的刊会默认配置。获奖、ESI 和备注按论文维护。复制 BibTeX 时保留标准 `note`，分类标签和依据仅用于页面。
 
 ```yaml
 classification_labels: [ccf, jcr, cas, esi, award, note]

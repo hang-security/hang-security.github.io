@@ -93,7 +93,8 @@ Dir.mktmpdir do |source|
 
   data["publication_settings"].merge!(
     "classification_labels" => %w[ccf cas],
-    "venue_labels" => { "Journal" => "JRN", "J. Name" => "JRN" },
+    "venue_labels" => { "Journal" => "JRN", "J. Name" => "JRN", "刊名" => "CHN" },
+    "venue_citations" => { "JRN" => "J. Name" },
     "venue_classifications" => { "JRN" => { "cas" => 2, "cas_top" => true, "show_ccf" => false } }
   )
   bibliography = AcademicSite::Bibliography.new(Struct.new(:source, :data).new(source, data))
@@ -109,5 +110,12 @@ Dir.mktmpdir do |source|
         "The abbreviation should inherit its CAS Top badge.")
   check(override["classifications"].first.values_at("value", "top") == ["1", false],
         "Paper-level CAS zone and Top fields should override the venue.")
+  check(inherited.values_at("venue_label", "venue_citation") == ["JRN", "J. Name"] &&
+        inherited["bibtex"].include?("journal = {Journal}"),
+        "The badge and abbreviated citation should be separate from the journal in BibTeX.")
+  File.write(path, sample)
+  native = bibliography.read.fetch(0)
+  check(native.values_at("venue_label", "venue_citation", "venue_key") == [nil, "刊名", "chn"],
+        "Chinese venues should keep their original name and omit the badge.")
 end
 puts "Bibliography checks passed."

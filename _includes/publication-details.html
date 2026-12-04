@@ -3,9 +3,10 @@
 {% if record.venue_label or record.venue or record.year or record.volume or record.issue or record.pages %}
   <p class="publication-venue">
     {%- if record.venue_label -%}
-      <span class="venue-label" title="{{ record.venue | escape }}">{{ record.venue_label | escape }}</span>
-    {%- elsif record.venue -%}
-      <cite>{{ record.venue | escape }}</cite>
+      <span class="venue-label" title="{{ record.venue | escape }}">{{ record.venue_label | escape }}</span>{{ ' ' }}
+    {%- endif -%}
+    {%- if record.venue_citation -%}
+      <cite>{{ record.venue_citation | escape }}</cite>
     {%- endif -%}
     {%- if record.volume -%}{% if record.venue %}, {% endif %}{{ record.volume | escape }}{%- endif -%}
     {%- if record.issue -%}{% if record.volume %}({{ record.issue | escape }}){% elsif record.venue %}, {{ record.issue | escape }}{% else %}{{ record.issue | escape }}{% endif %}{%- endif -%}

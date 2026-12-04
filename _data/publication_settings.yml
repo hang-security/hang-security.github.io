@@ -7,7 +7,7 @@ selected_order:
   - Liu2024TIFS
   - Liu2026TDSC
   - Liu2026TMC
-# Display abbreviations. The original journal/booktitle is kept for searching and BibTeX.
+# Short badges and stable venue keys. Chinese venue names render without a badge.
 venue_labels:
   "IEEE Transactions on Information Forensics and Security": TIFS
   "IEEE Transactions on Dependable and Secure Computing": TDSC
@@ -41,6 +41,22 @@ venue_labels:
   "Chinese Journal of Computers": CJC
   "软件学报": JoS
   "Journal of Software": JoS
+# Bibliographic abbreviations shown in italics beside the badge.
+venue_citations:
+  TIFS: "IEEE Trans. Inf. Forensics Secur."
+  TDSC: "IEEE Trans. Depend. Secure Comput."
+  TMC: "IEEE Trans. Mobile Comput."
+  TSC: "IEEE Trans. Serv. Comput."
+  TII: "IEEE Trans. Ind. Informat."
+  IoTJ: "IEEE Internet Things J."
+  TITS: "IEEE Trans. Intell. Transp. Syst."
+  FGCS: "Future Gener. Comput. Syst."
+  TCC: "IEEE Trans. Cloud Comput."
+  TVT: "IEEE Trans. Veh. Technol."
+  TNSM: "IEEE Trans. Netw. Serv. Manag."
+  JSA: "J. Syst. Archit."
+  TrustCom: "IEEE Int. Conf. Trust Secur. Privacy Comput. Commun."
+  Inscrypt: "Int. Conf. Inf. Secur. Cryptol."
 # Shared author role notation used in both languages.
 role_symbols:
   corresponding: '*'
