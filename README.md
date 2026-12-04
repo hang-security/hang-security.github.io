@@ -1,4 +1,4 @@
-# 刘行个人学术网站维护指南
+# 个人学术网站维护指南
 
 在 GitHub 的 **Code** 页面打开对应文件，点击铅笔图标，编辑后选择 **Commit changes**。改动多个文件时，在提交窗口创建一个分支，将相关改动放在同一个 Pull Request 中，核对后合并到 `main`。上传文件用 **Add file → Upload files**。每次提交到 `main` 后，在 **Actions → Deploy academic website** 查看结果。构建通过后，GitHub Pages 会更新。
 
