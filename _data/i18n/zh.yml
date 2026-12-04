@@ -46,6 +46,7 @@ interests: 研究方向
 recent_news: 最新动态
 all_news: 全部动态
 selected_publications: 代表性成果
+view_all_publications: 查看全部论文
 all_publications: 全部学术成果
 no_news: 暂无已发布动态。
 no_selected: 暂无已发布的代表性成果。
@@ -68,6 +69,11 @@ role: 承担角色
 duration: 起止时间
 find_publications: 搜索成果
 search_placeholder: 标题、作者、期刊、会议或关键词
+filter_language: 论文语言
+all_languages: 全部语言
+publication_languages:
+  en: 英文
+  zh: 中文
 filter_year: 年份
 filter_type: 成果类型
 all_years: 全部年份
@@ -88,7 +94,7 @@ item_types:
   preprint: 预印本
   patent: 专利
 publication_status:
-  early_access: 在线优先发表
+  early_access: 网络首发
   published: 已正式发表
   accepted: 已录用
   preprint: 预印本
@@ -104,9 +110,9 @@ copied: 已复制 BibTeX。
 copy_failed: 请选择 BibTeX 文本并手动复制。
 author_roles: 作者标记
 author_role:
-  first: 第一作者
-  cofirst: 共同第一作者
   corresponding: 通信作者
+  cofirst: 共同第一作者
+  student: 本人指导的学生
 course_code: 课程编号
 credits: 学分
 term: 授课学期

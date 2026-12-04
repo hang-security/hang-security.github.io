@@ -21,18 +21,25 @@
             {% if caption %}<figcaption>{{ caption | escape }}</figcaption>{% endif %}
           </figure>
         {% endif %}
-        {% capture citations %}
-          {% for paper in site.data.selected_publications %}
-            {% if paper.research contains area.id or area.publications contains paper.key %}
+        {% assign related_papers = '' | split: '' %}
+        {% for paper in site.data.publications %}
+          {% if paper.research contains area.id or area.publications contains paper.key %}
+            {% assign related_papers = related_papers | push: paper %}
+          {% endif %}
+        {% endfor %}
+        {% if related_papers.size > 0 %}
+          <h3>{{ t.related }}</h3>
+          {% include author-role-legend.html papers=related_papers %}
+          <ul class="text-list">
+            {% for paper in related_papers %}
               <li>
-                <a href="{{ lang_prefix | append: '/publications/' | relative_url }}#{{ paper.id }}">{{ paper.title | escape }}</a>
+                <a href="{{ lang_prefix | append: '/publications/' | relative_url }}#{{ paper.id }}" lang="{{ paper.language }}">{{ paper.title | escape }}</a>
+                {% include publication-authors.html paper=paper %}
                 {% include publication-classifications.html paper=paper %}
               </li>
-            {% endif %}
-          {% endfor %}
-        {% endcapture %}
-        {% assign citations = citations | strip %}
-        {% if citations != '' %}<h3>{{ t.related }}</h3><ul class="text-list">{{ citations }}</ul>{% endif %}
+            {% endfor %}
+          </ul>
+        {% endif %}
         {% assign related_projects = content_data.projects | where_exp: 'item', 'item.research contains area.id' %}
         {% if related_projects.size > 0 %}
           <h3>{{ t.related_projects }}</h3>

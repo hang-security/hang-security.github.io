@@ -1,19 +1,5 @@
 {% assign record = include.paper %}
-{% if record.authors.size > 0 %}
-  <p class="publication-authors">
-    {%- for author in record.authors -%}
-      {%- if author.owner -%}<strong>{{ author.name | escape }}</strong>{%- else -%}{{ author.name | escape }}{%- endif -%}
-      {%- if author.roles.size > 0 -%}
-        <sup class="author-roles">
-          {%- for role in author.roles -%}
-            <span class="author-role" title="{{ t.author_role[role] | escape }}"><span aria-hidden="true">{{ site.data.publication_settings.role_symbols[role] }}</span><span class="visually-hidden"> {{ t.author_role[role] }}</span></span>
-          {%- endfor -%}
-        </sup>
-      {%- endif -%}
-      {%- unless forloop.last -%}, {% endunless -%}
-    {%- endfor -%}
-  </p>
-{% endif %}
+{% include publication-authors.html paper=record %}
 {% if record.venue_label or record.venue or record.year or record.volume or record.issue or record.pages %}
   <p class="publication-venue">
     {%- if record.venue_label -%}<span class="venue-label">{{ record.venue_label | escape }}</span> {% endif -%}

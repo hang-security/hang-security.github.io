@@ -1,0 +1,16 @@
+{% assign author_record = include.paper %}
+{% if author_record.authors.size > 0 %}
+  <p class="publication-authors" lang="{{ author_record.language }}">
+    {%- for author in author_record.authors -%}
+      {%- if author.owner -%}<strong>{{ author.name | escape }}</strong>{%- else -%}{{ author.name | escape }}{%- endif -%}
+      {%- if author.roles.size > 0 -%}
+        <sup class="author-roles">
+          {%- for role in author.roles -%}
+            <span class="author-role" title="{{ t.author_role[role] | escape }}"><span aria-hidden="true">{{ site.data.publication_settings.role_symbols[role] }}</span><span class="visually-hidden"> {{ t.author_role[role] }}</span></span>
+          {%- endfor -%}
+        </sup>
+      {%- endif -%}
+      {%- unless forloop.last -%}, {% endunless -%}
+    {%- endfor -%}
+  </p>
+{% endif %}

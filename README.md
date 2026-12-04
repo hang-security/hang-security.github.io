@@ -60,45 +60,96 @@ cv_pdf: /assets/pdf/cv.pdf
 
 ## 论文及专利
 
-在 `_bibliography/papers.bib` 文件末尾追加获准公开的 BibTeX。示例中的键、作者、刊名、日期和角色位置请按官方记录更换，作者按正式顺序用 `and` 分隔。会议论文使用 `@inproceedings` 和 `booktitle`。可选 `doi`、`pdf`、`code`、`url`、`abstract` 等字段没有实际值就省略。明确填写 `published`、`accepted`、`early_access` 或 `preprint`，仅在文件可公开时填 `public = {true}`。作者角色字段从 1 开始编号，以已核验的标注为准，无标注时删去对应行。
+在同一份 `_bibliography/papers.bib` 中维护所有论文。保存为 UTF-8，给每篇论文使用唯一引用键，作者按照正式顺序使用 `and` 分隔。期刊使用 `@article`，会议使用 `@inproceedings`。已经核验并获准公开的记录填写 `public = {true}` 及具体 `status`。未公开稿件留在仓库之外。
+
+- 已正式发表填 `published`，并填写可核验的出版年份及已有卷期页码。
+- 已录用填 `accepted`，未知年份和卷期留空。确认网络首发后改为 `early_access`，可填写核验过的在线日期 `date = {YYYY-MM-DD}`。预印本使用 `preprint`。
+- `language = {zh}` 或 `{en}` 可覆盖标题判断。中文标题、作者和刊名保留原文。
+- `corresponding_author`（`*`）、`cofirst_author`（`†`）、`student_author`（`#`）填已确认的作者序号，从 1 开始，多位用逗号分隔。同一人可拥有多个标记。旧 `first_author` 仍可保留，页面省略普通第一作者符号。
+- 构建日志会指出文件、行号（可定位时）、引用键和错误字段。遇到 DOI 重复时，在已有记录上更新。
+
+以下模板应替换为真实信息后再提交。
 
 ```bibtex
-@article{PaperKey,
-  title = {正式论文题目},
-  author = {第一位真实作者 and 第二位真实作者},
-  journal = {正式期刊名},
+% 英文期刊，学生第一作者，本人第二作者和通信作者，两位共同第一作者
+@article{EnglishJournalKey,
+  title = {Approved English Title},
+  author = {Student Name and Liu, Hang and Other Author},
+  journal = {Verified Journal},
   year = {2026},
   status = {published},
   public = {true},
-  first_author = {1},
-  cofirst_author = {1, 2},
+  language = {en},
+  ccf = {A},
+  ccf_source = {填写CCF推荐国际学术刊物目录版本},
+  student_author = {1},
   corresponding_author = {2},
-  research = {applied-cryptography}
+  cofirst_author = {1,2}
 }
 
-@patent{PatentKey,
-  title = {官方记录中的专利名称},
-  author = {第一位真实发明人 and 第二位真实发明人},
-  number = {官方公开或授权编号},
+% 中文期刊，本人为通信作者
+@article{ChineseJournalKey,
+  title = {已核验的中文论文题目},
+  author = {其他作者 and 刘行},
+  journal = {中文期刊全称},
   year = {2026},
+  volume = {1},
+  number = {1},
+  pages = {1--12},
+  public = {true},
   status = {published},
-  patent_status = {granted},
-  public = {true}
+  language = {zh},
+  corresponding_author = {2},
+  ccf = {T1},
+  ccf_source = {填写计算领域高质量科技期刊分级目录版本}
+}
+
+% 国际会议论文
+@inproceedings{ConferenceKey,
+  title = {Approved Conference Paper},
+  author = {Hang Liu and Other Author},
+  booktitle = {Official Conference Proceedings},
+  year = {2026},
+  public = {true},
+  status = {published}
+}
+
+% 已录用，且获准公开书目信息
+@article{AcceptedKey,
+  title = {Approved Accepted Paper Title},
+  author = {Hang Liu and Other Author},
+  journal = {Verified Journal},
+  public = {true},
+  status = {accepted}
+}
+
+% 网络首发，卷期及页码待分配
+@article{OnlineFirstKey,
+  title = {Approved Online-First Paper},
+  author = {Hang Liu and Other Author},
+  journal = {Verified Journal},
+  date = {2026-01-20},
+  public = {true},
+  status = {early_access}
 }
 ```
 
-已公开的申请专利用 `patent_status = {application}`。专利归入 Research，仍在同一个 BibTeX 文件维护。公开代表作在 `_data/publication_settings.yml` 按顺序填写 BibTeX 键，如下。移出代表作时也要移除该论文旧的 `selected = {true}`（如有）。首页最多显示 6 篇。非标准姓名拼写在 `owner_aliases` 添加。关联研究方向使用 `_data/research.yml` 中的 `id`。
+专利继续使用 `@patent`。公开专利填 `status = {published}`，并按官方状态选择 `patent_status = {granted}` 或 `{application}`。专利展示在 Research。
+
+在 `_data/publication_settings.yml` 用 BibTeX 引用键维护代表作和首页顺序，列表靠前的先显示。首页展示篇数可通过 `_config.yml` 的 `home_publications_limit` 调整。由旧条目的 `selected = {true}` 设置过的代表作，在移除时要同步清理该字段。用 `owner_aliases` 扩展姓名拼法。用 `research` 关联 `_data/research.yml` 中的方向 ID。
 
 ```yaml
 selected_order:
-  - PaperKey
+  - EnglishJournalKey
+  - ConferenceKey
+  - ChineseJournalKey
 ```
 
 本地论文 PDF 放入 `assets/pdf/`，加入 `approved_assets` 并在 BibTeX 填根路径。获准使用的外部 PDF 或专利文件链接在 `_data/release.yml` 的 `approved_document_urls` 加入完整网址。先用官方页面核对 DOI、年份、作者和卷期。
 
 ## 论文等级与成果标签
 
-在 `_bibliography/papers.bib` 的相应条目中按需增加字段。示例刊名与档次仅说明格式。上线前以适用的正式目录、年份和实际获奖记录为准。CCF、JCR、中科院分区分别使用 `A–C`、`Q1–Q4`、`1–4`。ESI 高被引填写 `highly_cited`，`award` 和 `note` 填公开文字。可用 `ccf_source`、`jcr_source`、`cas_source`、`esi_source`、`award_source`、`note_source` 记录对应依据。带依据的标签可悬停查看，读屏也能读到依据。
+在 `_bibliography/papers.bib` 的相应条目中按需增加字段。示例刊名与档次仅说明格式。上线前以适用的正式目录、年份和实际获奖记录为准。CCF 国际推荐目录使用 `A`、`B`、`C`，高质量科技期刊分级目录使用 `T1`、`T2`、`T3`。JCR 分区使用 `Q1–Q4`，中科院分区使用 `1–4`。ESI 高被引填写 `highly_cited`，`award` 和 `note` 填公开文字。可用 `ccf_source`、`jcr_source`、`cas_source`、`esi_source`、`award_source`、`note_source` 记录对应依据。带依据的标签可悬停查看，读屏也能读到依据。
 
 ```bibtex
 @article{ExampleKey,

@@ -2,7 +2,7 @@
 {% assign destination = lang_prefix | append: '/publications/' | relative_url %}
 {% if include.compact %}
   <li class="publication publication--compact">
-    <p class="publication-title"><a href="{{ destination }}#{{ paper.id }}">{{ paper.title | escape }}</a></p>
+    <p class="publication-title" lang="{{ paper.language }}"><a href="{{ destination }}#{{ paper.id }}">{{ paper.title | escape }}</a></p>
     {% include publication-details.html paper=paper %}
     {% if paper.status != 'published' %}<p class="publication-status">{{ t.publication_status[paper.status] }}</p>{% endif %}
     {% capture links %}{% include publication-links.html paper=paper %}{% endcapture %}
@@ -10,9 +10,9 @@
     {% if links != '' %}<div class="publication-actions">{{ links }}</div>{% endif %}
   </li>
 {% else %}
-  <li class="publication" id="{{ paper.id }}" data-paper data-year="{{ paper.year }}" data-type="{{ paper.type }}" data-venue="{{ paper.venue_key | escape }}" data-research="{{ paper.research | join: ' ' | escape }}" data-selected="{{ paper.selected }}" data-keywords="{{ paper.keywords | escape }}">
+  <li class="publication" id="{{ paper.id }}" data-paper data-year="{{ paper.year }}" data-type="{{ paper.type }}" data-language="{{ paper.language }}" data-venue="{{ paper.venue_key | escape }}" data-research="{{ paper.research | join: ' ' | escape }}" data-selected="{{ paper.selected }}" data-keywords="{{ paper.keywords | escape }}">
     <article>
-      <h3 class="publication-title">{{ paper.title | escape }}</h3>
+      <h3 class="publication-title" lang="{{ paper.language }}">{{ paper.title | escape }}</h3>
       {% include publication-details.html paper=paper %}
       {% if paper.status != 'published' %}
         <p class="publication-classification">

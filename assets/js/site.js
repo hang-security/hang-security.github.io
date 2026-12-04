@@ -47,6 +47,7 @@ if (publications) {
     const query = normalize(form.elements.q.value).trim().split(/\s+/).filter(Boolean);
     const year = form.elements.year.value;
     const type = form.elements.type.value;
+    const language = form.elements.language.value;
     const selected = form.elements.selected.checked;
     const venue = form.elements.venue?.value;
     const research = form.elements.research?.value;
@@ -57,6 +58,7 @@ if (publications) {
       for (const { paper, text } of entries) {
         const matches = (!year || paper.dataset.year === year) &&
           (!type || paper.dataset.type === type) &&
+          (!language || paper.dataset.language === language) &&
           (!venue || paper.dataset.venue === venue) &&
           (!research || paper.dataset.research.split(" ").includes(research)) &&
           (!selected || paper.dataset.selected === "true") &&

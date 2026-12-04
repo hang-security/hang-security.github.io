@@ -12,3 +12,6 @@
 - 研究方向用 `summary` 写首页短文，用 `description` 写研究页正文。可用 `keywords` 和稳定的研究 ID 关联已公开成果。
 - 论文标签用 BibTeX 字段 `ccf`、`jcr`、`cas`、`esi`、`award` 和 `note`，相应 `*_source` 记录版本、年份或依据。只录入经核验且可公开的标签。
 - 在 `_data/publication_settings.yml` 通过 `classification_labels` 控制显示类别，以期刊或会议全称维护 `venue_classifications`。条目字段优先，`venue_classification = {false}` 停用当条的刊会默认值。README 提供可复制的完整示例。三个页面共用标签组件，复制 BibTeX 的标准字段白名单应保留 `note`。
+- 论文记录保存为 UTF-8，引用键保持唯一。公开书目必须同时有 `public = {true}` 与核验过的 `status`（`published`、`accepted`、`early_access` 或 `preprint`）。`language = {zh}` 或 `{en}` 可覆盖标题判断。CCF 国际目录 `A/B/C` 与高质量科技期刊目录 `T1/T2/T3` 按各自来源记录。
+- `corresponding_author`、`cofirst_author`、`student_author` 使用完整作者列表中的一基位置，可填多个，分别显示 `*`、`†`、`#`。保留旧 `first_author` 的输入兼容性和位置检查。角色、语言、分级和选中标记保持在复制引用的字段白名单之外。
+- 首页代表作顺序使用 `_data/publication_settings.yml` 的 `selected_order`。完整的中英文期刊、会议、录用、网络首发、作者角色和排序模板见 [README 的论文维护说明](README.md#论文及专利)。在改动解析逻辑后运行 `bundle exec ruby tests/test_bibliography.rb` 和构建检查。

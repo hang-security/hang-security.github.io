@@ -46,6 +46,7 @@ interests: Research Interests
 recent_news: Recent News
 all_news: All news
 selected_publications: Selected Publications
+view_all_publications: View all publications
 all_publications: All publications
 no_news: No updates have been posted yet.
 no_selected: No selected publications have been posted yet.
@@ -68,6 +69,11 @@ role: Role
 duration: Period
 find_publications: Search publications
 search_placeholder: Title, author, venue, or keyword
+filter_language: Language
+all_languages: All Languages
+publication_languages:
+  en: English
+  zh: Chinese
 filter_year: Year
 filter_type: Type
 all_years: All years
@@ -104,9 +110,9 @@ copied: BibTeX copied.
 copy_failed: Select the BibTeX text to copy it manually.
 author_roles: Author notes
 author_role:
-  first: First author
-  cofirst: Co-first author
   corresponding: Corresponding author
+  cofirst: Equal contribution
+  student: My student
 course_code: Course Code
 credits: Credits
 term: Term

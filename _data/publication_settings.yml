@@ -1,12 +1,22 @@
-owner_aliases: []
-# Citation keys in homepage and CV display order. Legacy selected = {true} still works.
-selected_order: []
+owner_aliases: ["Liu, Hang"]
+# Citation keys in homepage display order. Legacy selected = {true} still works.
+# Liu2024TDSC (Comments) remains available in the full list.
+selected_order:
+  - Liu2026TIFS2
+  - Liu2024TSC
+  - Liu2024TIFS
+  - Liu2026TDSC
+  - Liu2026TMC
 # Exact journal/conference names matched case-insensitively. A record's venue_short takes precedence.
 venue_labels:
   "IEEE Transactions on Information Forensics and Security": TIFS
   "IEEE Transactions on Dependable and Secure Computing": TDSC
   "IEEE Transactions on Mobile Computing": TMC
   "IEEE Transactions on Services Computing": TSC
+  "IEEE Trans. Inf. Forensics Secur.": TIFS
+  "IEEE Trans. Depend. Secure Comput.": TDSC
+  "IEEE Trans. Mobile Comput.": TMC
+  "IEEE Trans. Serv. Comput.": TSC
   "中国科学：信息科学": 中国科学：信息科学
   "Science China Information Sciences": SCIS
   "计算机学报": 计算机学报
@@ -15,9 +25,9 @@ venue_labels:
   "Journal of Software": JoS
 # Shared author role notation used in both languages.
 role_symbols:
-  first: '‡'
-  cofirst: '†'
   corresponding: '*'
+  cofirst: '†'
+  student: '#'
 
 # Remove kinds to hide them site-wide. An empty list hides all classification tags.
 classification_labels: [ccf, jcr, cas, esi, award, note]

@@ -35,12 +35,12 @@
 
 {% if site.data.selected_publications.size > 0 %}
   <section class="section" id="selected-publications">
-    <div class="section-heading">
-      <h2>{{ t.selected_publications }}</h2>
-      <a class="text-link" href="{{ lang_prefix | append: '/publications/' | relative_url }}">{{ t.all_publications }} <span aria-hidden="true">→</span></a>
-    </div>
+    <h2>{{ t.selected_publications }}</h2>
     {% assign home_limit = site.home_publications_limit | default: 6 %}
+    {% assign home_papers = site.data.selected_publications | slice: 0, home_limit %}
+    {% include author-role-legend.html papers=home_papers %}
     {% include selected-publications.html limit=home_limit %}
+    <p class="selected-publications-more"><a class="text-link" href="{{ lang_prefix | append: '/publications/' | relative_url }}">{{ t.view_all_publications }} <span aria-hidden="true">→</span></a></p>
   </section>
 {% endif %}
 

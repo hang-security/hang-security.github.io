@@ -1,7 +1,8 @@
 % Add public or authorized BibTeX records here.
 % Optional site fields: selected = {true}, status = {published|accepted|early_access|preprint},
 % site_type = {journal|conference|preprint|patent}, venue_short = {IEEE TIFS},
-% pdf, code, project, keywords, first_author, cofirst_author, corresponding_author.
+% pdf, code, project, keywords, language, ccf, cofirst_author, corresponding_author, student_author.
+% first_author remains supported for compatibility and does not display a symbol.
 % Author-role fields are comma-separated, one-based positions in the full author list.
 % Place owner aliases and journal abbreviation mappings in _data/publication_settings.yml.
 % Every reviewed entry requires public = {true} and an explicit status.
@@ -50,6 +51,8 @@
 	doi={10.1109/TIFS.2024.3474969}
 }
 @ARTICLE{Liu2026TDSC,
+  public = {true},
+  status = {published},
   author={Liu, Hang and Ming, Yang and Wang, Chenhao and Zhao, Yi},
   ccf={A},
   ccf_source={CCF Recommended International Publications: TDSC, Class A},
@@ -62,6 +65,8 @@
   doi={10.1109/TDSC.2026.3697662}
 }
 @ARTICLE{Liu2026TMC,
+  public = {true},
+  status = {published},
   author={Liu, Hang and Ming, Yang and Wang, Chenhao and Zhao, Yi},
   ccf={A},
   ccf_source={CCF Recommended International Publications: TMC, Class A},
@@ -74,6 +79,8 @@
   doi={10.1109/TMC.2026.3682252}
 }
 @ARTICLE{Liu2026TVT,
+  public = {true},
+  status = {published},
   author={Ming, Yang and Zhang, Xinlin and Liu, Hang and Wang, Chenhao and Wang, Shan},
   journal={IEEE Trans. Veh. Technol.}, 
   title={Communication-Efficient Conditional Privacy-Preserving Authentication Based on Ring Signature in VANETs}, 
@@ -84,6 +91,8 @@
   doi={10.1109/TVT.2025.3610447}
 }
 @INPROCEEDINGS{Liu2025TrustCom,
+  public = {true},
+  status = {published},
   author={Liu, Hang and Ming, Yang and Cai, Aotian and Wang, Chenhao and Zhao, Yi},
   booktitle={IEEE International Conference on Trust, Security and Privacy in Computing and Communications (TrustCom)}, 
   title={Identity-Based Asymmetric Group Message Franking}, 
@@ -94,6 +103,8 @@
   doi={10.1109/Trustcom66490.2025.00012}
 }
 @ARTICLE{Liu2024TDSC,
+  public = {true},
+  status = {published},
   author={Liu, Hang and Ming, Yang and Wang, Chenhao and Zhao, Yi and Li, Yabin},
   ccf={A},
   ccf_source={CCF Recommended International Publications: TDSC, Class A},
@@ -106,6 +117,8 @@
   doi={10.1109/TDSC.2024.3374955}
 }
 @ARTICLE{Liu2024TCC,
+  public = {true},
+  status = {published},
   author={Ming, Yang and Liu, Hang and Wang, Chenhao and Zhao, Yi},
   journal={IEEE Trans. Cloud Comput.}, 
   title={Generic Construction: Cryptographic Reverse Firewalls for Public Key Encryption With Keyword Search in Cloud Storage}, 
@@ -116,12 +129,56 @@
   doi={10.1109/TCC.2024.3366435}
 }
 @inproceedings{SM9IBPRE,
+  public = {true},
+  status = {published},
   title={Identity-Based Proxy Re-encryption Based on {SM9}},
   author={Liu, Hang and Ming, Yang and Wang, Chenhao and Zhao, Yi},
   booktitle={International Conference on Information Security and Cryptology},
   publisher={Springer},
   address={Singapore},
   pages={320--339},
-  year={2023}
+  year={2024},
+  doi={10.1007/978-981-97-0942-7_16}
 }
 
+@article{liu2025sm9broadcast,
+  title = {基于SM9的可验证公平标识广播代理重加密},
+  author = {刘行 and 明洋 and 王晨豪 and 赵一},
+  journal = {计算机学报},
+  year = {2025},
+  volume = {48},
+  number = {3},
+  pages = {721--737},
+  ccf = {T1},
+  language = {zh},
+  status = {published},
+  public = {true}
+}
+
+@article{liu2024certificatesearch,
+  title = {多接收者证书基可搜索加密方案},
+  author = {刘行 and 明洋 and 王晨豪 and 赵一},
+  journal = {计算机学报},
+  year = {2024},
+  volume = {47},
+  number = {3},
+  pages = {544--557},
+  ccf = {T1},
+  language = {zh},
+  corresponding_author = {2},
+  status = {published},
+  public = {true}
+}
+
+@article{liu2026sm9conditional,
+  title = {基于SM9的标识条件广播代理重加密},
+  author = {刘行 and 明洋 and 王晨豪 and 赵一},
+  journal = {中国科学: 信息科学},
+  doi = {10.1360/SSI-2025-0426},
+  ccf = {T1},
+  language = {zh},
+  date = {2026-03-09},
+  corresponding_author = {2},
+  status = {early_access},
+  public = {true}
+}

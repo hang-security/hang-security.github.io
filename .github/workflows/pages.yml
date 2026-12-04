@@ -52,6 +52,7 @@ jobs:
 
       - name: Check reviewed publication and release content
         run: |
+          bundle exec ruby tests/test_bibliography.rb
           python3 tools/audit_history.py
           bundle exec ruby tools/release_check.rb _site
 

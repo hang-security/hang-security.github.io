@@ -54,16 +54,13 @@ module ReleaseCheck
       end
     end
 
-    path = File.join(source, "_bibliography/papers.bib")
-    records = BibTeX.open(path, parse_names: false)
-    records.replace.join
-    if records.entries.values.any? { |record| !AcademicSite::Bibliography.approved?(record) }
-      errors << "Keep unapproved publication records out of the public BibTeX file."
-    end
+    path = File.join(source, AcademicSite::Bibliography::PATH)
+    bibliography = AcademicSite::Bibliography.new(site)
     begin
-      AcademicSite::Bibliography.new(site).read
+      records = bibliography.load
+      bibliography.read(bibliography: records, require_approval: true)
     rescue Jekyll::Errors::FatalException => error
-      errors << error.message
+      errors.concat(error.message.lines.map(&:strip))
     end
 
     assets = Dir.glob("assets/**/*", base: source).reject { |entry| File.directory?(File.join(source, entry)) }
@@ -106,7 +103,7 @@ module ReleaseCheck
         errors << "Keep unapproved #{key} information in private intake."
       end
     end
-    records.entries.each do |key, paper|
+    records&.entries&.each do |key, paper|
       %i[pdf code project url].each do |field|
         check_resource(site, paper[field].to_s, "BibTeX #{key} #{field}", release, errors, document: field == :pdf)
       end

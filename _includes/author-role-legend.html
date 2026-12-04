@@ -1,0 +1,11 @@
+{% assign used_roles = include.papers | map: 'author_roles' | join: ',' | split: ',' %}
+{% capture legend %}
+  {% for role in t.author_role %}
+    {% if used_roles contains role[0] %}
+      {% assign role_key = role[0] %}
+      <span>{{ site.data.publication_settings.role_symbols[role_key] }} {{ role[1] }}</span>
+    {% endif %}
+  {% endfor %}
+{% endcapture %}
+{% assign legend = legend | strip %}
+{% if legend != '' %}<p class="role-legend" aria-label="{{ t.author_roles }}">{{ legend }}</p>{% endif %}

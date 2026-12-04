@@ -297,10 +297,11 @@ main:focus { outline: 0; }
 
 .publication-filters {
   display: grid;
-  grid-template-columns: minmax(10rem, 1fr) minmax(5rem, auto) minmax(6.5rem, auto) auto auto;
+  grid-template-columns: minmax(0, 1fr) minmax(4.5rem, auto) minmax(5rem, auto) minmax(6rem, auto) auto auto;
   gap: .4rem .6rem;
   align-items: end;
 }
+.publication-filters > div { min-width: 0; }
 .publication-facets { grid-column: 1 / -1; min-width: 0; }
 .publication-facets summary { width: fit-content; padding-block: .2rem; color: var(--link); font-size: .82rem; cursor: pointer; }
 .publication-facet-fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .4rem .6rem; margin-top: .2rem; }
@@ -322,7 +323,10 @@ main:focus { outline: 0; }
 .publication-notes { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .18rem .8rem; color: var(--muted); font-size: .78rem; }
 .publication-notes:has(> :not([hidden])) { margin-top: .48rem; }
 .result-count { font-variant-numeric: tabular-nums; }
-.role-legend { display: flex; flex-wrap: wrap; gap: .12rem .72rem; }
+.role-legend { display: flex; flex-wrap: wrap; gap: .12rem .72rem; color: var(--muted); font-size: .78rem; }
+:is(#selected-publications, .research-area) > .role-legend { margin-top: .32rem; }
+.selected-publications-more { margin-top: .66rem; }
+.selected-publications-more a { text-decoration: underline; }
 .year-group { display: grid; grid-template-columns: minmax(4rem, 5.3rem) minmax(0, 1fr); align-items: start; gap: .75rem; margin-top: .68rem; border-top: 1px solid var(--strong-line); padding-top: .68rem; }
 .year-group h2 { color: var(--heading); font-variant-numeric: lining-nums tabular-nums; font-size: 1.28rem; }
 .year-group .year-undated { font-size: 1rem; overflow-wrap: normal; }
@@ -454,8 +458,8 @@ main:focus { outline: 0; }
 @media (max-width: 51rem) {
   .interest-list { grid-template-columns: minmax(0, 1fr); }
   .interest-list h3 { min-block-size: 0; text-wrap: wrap; }
-  .publication-filters { grid-template-columns: minmax(0, 1fr) minmax(5.5rem, auto) minmax(6.5rem, auto); }
-  .publication-filters button[type="reset"] { grid-column: -2; justify-self: end; }
+  .publication-filters { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .publication-filters button[type="reset"] { justify-self: end; }
 }
 
 @media (max-width: 45rem) {

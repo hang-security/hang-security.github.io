@@ -26,6 +26,14 @@
           {% endfor %}
         </select>
       </div>
+      <div>
+        <label for="publication-language">{{ t.filter_language }}</label>
+        <select id="publication-language" name="language">
+          <option value="">{{ t.all_languages }}</option>
+          <option value="en">{{ t.publication_languages.en }}</option>
+          <option value="zh">{{ t.publication_languages.zh }}</option>
+        </select>
+      </div>
       <label class="filter-check"><input type="checkbox" name="selected"> {{ t.selected_only }}</label>
       <button class="button button-text" type="reset">{{ t.reset_filters }}</button>
       {% assign venues = site.data.publications | where_exp: 'paper', 'paper.venue_key != ""' | uniq: 'venue_key' | sort_natural: 'venue' %}
@@ -63,16 +71,7 @@
     </form>
     <div class="publication-notes">
       <p class="result-count" role="status" data-result-count data-label="{{ t.result_label }}" hidden></p>
-      {% assign roles = site.data.publications | map: 'authors' | map: 'roles' | join: ',' | split: ',' %}
-      {% capture role_legend %}
-        {% for role in t.author_role %}
-          {% if roles contains role[0] %}
-            {% assign role_key = role[0] %}<span>{{ site.data.publication_settings.role_symbols[role_key] }} {{ role[1] }}</span>
-          {% endif %}
-        {% endfor %}
-      {% endcapture %}
-      {% assign role_legend = role_legend | strip %}
-      {% if role_legend != '' %}<p class="role-legend" aria-label="{{ t.author_roles }}">{{ role_legend }}</p>{% endif %}
+      {% include author-role-legend.html papers=site.data.publications %}
     </div>
     <p class="empty" data-no-results hidden>{{ t.no_matches }}</p>
 

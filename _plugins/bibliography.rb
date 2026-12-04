@@ -7,15 +7,17 @@ require "digest"
 
 module AcademicSite
   class Bibliography
+    PATH = "_bibliography/papers.bib"
+    ENTRY_HEADER = /^[ \t]*@([a-z]+)\s*[({]\s*([^,{}()\s]+)\s*,/i
     TYPES = %w[journal conference preprint patent].freeze
     STATUSES = %w[published accepted early_access preprint].freeze
     PATENT_STATUSES = %w[application granted].freeze
     CLASSIFICATION_KINDS = %w[ccf jcr cas esi award note].freeze
     CLASSIFICATION_VALUES = {
-      "ccf" => /\A[ABC]\z/, "jcr" => /\AQ[1-4]\z/, "cas" => /\A[1-4]\z/,
+      "ccf" => /\A(?:[ABC]|T[1-3])\z/, "jcr" => /\AQ[1-4]\z/, "cas" => /\A[1-4]\z/,
       "esi" => /\Ahighly_cited\z/
     }.freeze
-    ROLES = { first_author: "first", cofirst_author: "cofirst", corresponding_author: "corresponding" }.freeze
+    ROLES = { corresponding_author: "corresponding", cofirst_author: "cofirst", student_author: "student" }.freeze
     CITATION_FIELDS = %i[title author editor journal journaltitle booktitle year month date volume
                          number issue pages doi publisher organization address edition series
                          institution school howpublished type isbn issn eprint eprinttype
@@ -38,33 +40,101 @@ module AcademicSite
       @venue_labels = settings.fetch("venue_labels", {}).transform_keys { |name| normalize(name) }
     end
 
-    def read
-      path = File.join(@site.source, "_bibliography", "papers.bib")
-      bibliography = BibTeX.open(path, parse_names: false)
+    def load
+      text = File.read(File.join(@site.source, PATH), encoding: "UTF-8")
+      unless text.valid_encoding?
+        line = text.lines.find_index { |value| !value.valid_encoding? }
+        location = line ? "#{PATH}:#{line + 1}" : PATH
+        raise Jekyll::Errors::FatalException, "#{location}: encoding: save the file as UTF-8."
+      end
+
+      @entry_sources = {}
+      current = nil
+      text.delete_prefix("\uFEFF").each_line.with_index(1) do |line, number|
+        header = line.match(ENTRY_HEADER)
+        if header && !%w[string preamble comment].include?(header[1].downcase)
+          key = header[2]
+          if @entry_sources.key?(key)
+            first = @entry_sources.fetch(key).fetch(:line)
+            raise Jekyll::Errors::FatalException,
+                  "#{PATH}:#{number}: #{key}: citation key: already defined on line #{first}; use a unique key."
+          end
+          current = @entry_sources[key] = { line: number, fields: {} }
+        elsif current && (field = line[/\A\s*(\w+)\s*=/, 1])
+          current[:fields][field.downcase.to_sym] ||= number
+        end
+      end
+
+      begin
+        bibliography = BibTeX.parse(text.delete_prefix("\uFEFF"), parse_names: false)
+      rescue BibTeX::ParseError => error
+        key = @entry_sources.keys.last if error.message.include?("$end")
+        raise Jekyll::Errors::FatalException,
+              diagnostic(key, :syntax, "check matching braces or quotes and the commas between fields.")
+      end
       unless bibliography.errors.empty?
-        raise Jekyll::Errors::FatalException, "Check the BibTeX syntax in _bibliography/papers.bib."
+        messages = bibliography.errors.map do |error|
+          fragment = error.content.to_s.sub(/\A\s*@[a-z]+\s*[{(]\s*/i, "")
+          key = @entry_sources.keys.select { |candidate| fragment.start_with?(candidate) }.max_by(&:length)
+          diagnostic(key, :syntax, "check matching braces or quotes and the commas between fields.")
+        end
+        raise Jekyll::Errors::FatalException, messages.uniq.join("\n")
       end
-
       bibliography.replace.join
-      papers = bibliography.entries.values.filter_map do |entry|
-        next unless self.class.approved?(entry)
+      bibliography
+    end
 
-        publication(entry)
+    def read(bibliography: load, require_approval: false)
+      errors = []
+      papers = bibliography.entries.values.filter_map do |entry|
+        unless self.class.approved?(entry)
+          next unless require_approval
+
+          errors << diagnostic(entry.key, :public, "set public = {true} once authorized; keep drafts outside the repository.")
+          unless STATUSES.include?(value(entry, :status)&.downcase)
+            errors << diagnostic(entry.key, :status, status_hint)
+          end
+          next
+        end
+
+        begin
+          publication(entry)
+        rescue Jekyll::Errors::FatalException => error
+          errors << error.message
+          nil
+        end
       end
-      duplicate = papers.select { |paper| paper["doi"] }.group_by { |paper| paper["doi"].downcase }
-        .values.find { |group| group.length > 1 }
-      if duplicate
-        keys = duplicate.map { |paper| paper["key"] }.join(", ")
-        raise Jekyll::Errors::FatalException, "Duplicate publication DOI in #{keys}; review these entries."
+      papers.select { |paper| paper["doi"] }.group_by { |paper| paper["doi"].downcase }.each_value do |group|
+        next if group.size == 1
+
+        keys = group.map { |paper| paper["key"] }
+        keys.each { |key| errors << diagnostic(key, :doi, "duplicate DOI in #{keys.join(', ')}; merge duplicate records.") }
       end
+      raise Jekyll::Errors::FatalException, errors.join("\n") unless errors.empty?
+
       missing_keys = @selected_keys - papers.map { |paper| paper["key"] }
       unless missing_keys.empty?
-        Jekyll.logger.warn "Publications:", "selected_order contains unknown or non-public keys: #{missing_keys.join(', ')}"
+        Jekyll.logger.warn "Publications:", "_data/publication_settings.yml: selected_order contains unknown or non-public keys: #{missing_keys.join(', ')}"
       end
       papers.sort_by { |paper| [-paper["year"].to_i, paper["title"].downcase, paper["key"]] }
     end
 
     private
+
+    def diagnostic(key, field, message)
+      source = @entry_sources[key]
+      line = source && (source[:fields][field] || source[:line])
+      location = line ? "#{PATH}:#{line}" : PATH
+      [location, key, field, message].compact.join(": ")
+    end
+
+    def invalid(entry, field, message)
+      raise Jekyll::Errors::FatalException, diagnostic(entry.key, field, message)
+    end
+
+    def status_hint
+      "set an independently verified status: #{STATUSES.join(', ')}."
+    end
 
     def value(entry, field)
       text = entry[field].to_s.strip
@@ -81,23 +151,35 @@ module AcademicSite
       text.to_s.unicode_normalize(:nfkc).downcase.gsub(/[^\p{L}\p{N}]/u, "")
     end
 
+    def author_positions(entry, field, count)
+      raw = value(entry, field)
+      return [] unless raw
+
+      parts = raw.split(/[,\s]+/)
+      if raw.match?(/(?:\A|,)\s*(?:,|\z)/) ||
+         parts.any? { |part| !part.match?(/\A[1-9]\d*\z/) || part.to_i > count }
+        invalid(entry, field, "use one-based author positions from 1 to #{count}, separated by commas (for example {1,2} when there are two or more authors).")
+      end
+      parts.map(&:to_i).uniq
+    end
+
     def authors(entry)
       source = value(entry, :author)
-      return [] unless source
+      invalid(entry, :author, "add the author list; separate people with 'and'.") unless source
 
-      names = BibTeX::Names.parse(source)
-      unless names && !names.to_a.empty?
-        raise Jekyll::Errors::FatalException, "Check BibTeX author names in #{entry.key}."
+      names = BibTeX::Names.parse(source)&.to_a || []
+      if names.empty?
+        invalid(entry, :author, "check name syntax and braces; separate people with 'and'.")
       end
 
-      # Each role keeps its own list even when several roles identify the same authors.
-      role_positions = ROLES.map { |field, role| [role, value(entry, field).to_s.split(/[\s,]+/).map(&:to_i)] }.to_h
+      author_positions(entry, :first_author, names.size) # Legacy field is validated without rendering a symbol.
+      roles = ROLES.to_h { |field, role| [role, author_positions(entry, field, names.size)] }
       names.each_with_index.map do |name, index|
         full_name = display(name.display_order)
         {
           "name" => full_name,
           "owner" => [full_name, display(name.to_s)].any? { |form| @aliases.include?(normalize(form)) },
-          "roles" => role_positions.keys.select { |role| role_positions[role].include?(index + 1) }
+          "roles" => roles.keys.select { |role| roles[role].include?(index + 1) }
         }
       end
     end
@@ -105,7 +187,7 @@ module AcademicSite
     def type(entry, status)
       explicit = value(entry, :site_type)
       if explicit && !TYPES.include?(explicit)
-        raise Jekyll::Errors::FatalException, "BibTeX #{entry.key}: unrecognized site_type."
+        invalid(entry, :site_type, "use #{TYPES.join(', ')}.")
       end
 
       implied = case entry.type.to_s
@@ -120,7 +202,7 @@ module AcademicSite
                 (implied == "patent" && kind != "patent") ||
                 (implied == "preprint" && kind != "preprint")
       if invalid
-        raise Jekyll::Errors::FatalException, "BibTeX #{entry.key}: publication status and type conflict or require clarification."
+        invalid(entry, :site_type, "check entry type and status; use @article for journals, @inproceedings for conferences, or an appropriate explicit site_type.")
       end
 
       kind
@@ -157,30 +239,51 @@ module AcademicSite
     def publication(entry)
       title = display(value(entry, :title))
       if title.to_s.empty?
-        raise Jekyll::Errors::FatalException, "A public BibTeX entry is missing its title (#{entry.key})."
+        invalid(entry, :title, "add the original publication title.")
       end
 
       status = value(entry, :status)&.downcase
       unless STATUSES.include?(status)
-        raise Jekyll::Errors::FatalException, "BibTeX #{entry.key}: reviewed records require status (#{STATUSES.join(', ')})."
+        invalid(entry, :status, status_hint)
       end
       kind = type(entry, status)
       patent_status = value(entry, :patent_status)&.downcase
       if kind == "patent" && !PATENT_STATUSES.include?(patent_status)
-        raise Jekyll::Errors::FatalException, "BibTeX #{entry.key}: public patents require patent_status (#{PATENT_STATUSES.join(', ')})."
+        invalid(entry, :patent_status, "use #{PATENT_STATUSES.join(', ')}.")
       end
       venue = display(value(entry, :journal) || value(entry, :journaltitle) || value(entry, :booktitle) ||
                       value(entry, :publisher) || value(entry, :eprinttype) || value(entry, :archiveprefix))
-      year = (value(entry, :year) || value(entry, :date)).to_s[/\A\d{4}\b/]
+      if kind == "journal" && !(value(entry, :journal) || value(entry, :journaltitle))
+        invalid(entry, :journal, "add the journal name (journal or journaltitle).")
+      elsif kind == "conference" && !value(entry, :booktitle)
+        invalid(entry, :booktitle, "add the conference proceedings title.")
+      end
+      year_field = value(entry, :year) ? :year : :date
+      date = value(entry, year_field)
+      year = date.to_s[/\A\d{4}\b/]
+      if (date && !year) || (!year && status == "published" && %w[journal conference].include?(kind))
+        invalid(entry, date ? year_field : :year, "use a verified four-digit year or an ISO publication date.")
+      end
+      ccf = value(entry, :ccf)
+      if ccf && !CLASSIFICATION_VALUES.fetch("ccf").match?(ccf.upcase)
+        invalid(entry, :ccf, "use A, B, C, T1, T2 or T3, or leave the field empty.")
+      end
+      language = value(entry, :language)&.downcase
+      if language && !%w[en zh].include?(language)
+        invalid(entry, :language, "use en or zh, or omit this field to infer it from the title.")
+      end
+      language ||= title.match?(/\p{Han}/) ? "zh" : "en"
       doi = value(entry, :doi)&.sub(%r{\A(?:https?://(?:dx\.)?doi\.org/|doi:\s*)}i, "")
       if doi && !doi.match?(%r{\A10\.\d{4,9}/[^\s[:cntrl:]<>]+\z})
-        raise Jekyll::Errors::FatalException, "BibTeX #{entry.key}: malformed DOI."
+        invalid(entry, :doi, "use a valid DOI such as 10.1234/example, or omit it if none exists.")
       end
 
+      author_list = authors(entry)
       {
         "key" => entry.key, "id" => "pub-#{Digest::SHA256.hexdigest(entry.key)[0, 16]}",
-        "title" => title, "authors" => authors(entry), "venue" => venue, "year" => year,
-        "type" => kind, "status" => status,
+        "title" => title, "authors" => author_list, "venue" => venue, "year" => year,
+        "author_roles" => author_list.flat_map { |author| author["roles"] }.uniq,
+        "type" => kind, "status" => status, "language" => language,
         "selected" => @selected_keys.include?(entry.key) || value(entry, :selected)&.downcase == "true",
         "research" => value(entry, :research).to_s.split(/\s*,\s*/).map(&:strip).uniq & @research_ids,
         "venue_key" => normalize(venue), "venue_label" => display(value(entry, :venue_short)) || @venue_labels[normalize(venue)],
