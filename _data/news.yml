@@ -1,2 +1,4 @@
 # Each approved entry requires public: true, date (YYYY-MM-DD), text (en/zh or shared), optional url.
-[true, 2026-12-04, 祝贺]
+- public: true
+  date: "2026-01-01"
+  text: {en: "Approved announcement.", zh: "经过确认的新闻正文。"}
