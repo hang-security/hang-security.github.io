@@ -8,6 +8,7 @@ basic_profile_approved: false
 approved_email: "liuhang@xidian.edu.cn"
 # Keys are root-relative paths. Values are SHA-256 hashes of approved public assets.
 approved_assets:
+  /assets/img/HangLiu.jpeg: 07b795ba7a951be021cb7036eda69c8ef56e5b57663e38ead3c2e3d12e13a4f3
   /assets/img/favicon.svg: 9bd563547106d789ae108c87ab54a3f16de8fd980de37a3ba32da979057f9878
   /assets/img/profile-icons.svg: ccb8212e4a91ce00c71057e2abcc5f4ffa811573dfc32467c3e03d65d3685482
 # External URLs serving a PDF or a patent document require explicit approval.

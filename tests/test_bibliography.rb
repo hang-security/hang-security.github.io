@@ -71,5 +71,24 @@ Dir.mktmpdir do |source|
       check(error.message.include?(expected), "Expected #{expected}, got #{error.message}")
     end
   end
+
+  data["publication_settings"]["classification_labels"] = []
+  bibliography = AcademicSite::Bibliography.new(Struct.new(:source, :data).new(source, data))
+  papers = [
+    ["z_t1_first", "刘行 and Other Author", "T1", "", 2026],
+    ["y_first", "Hang Liu and Other Author", "C", "", 2026],
+    ["x_student", "Student Author and Liu, Hang", "A", "student_author = {1},", 2026],
+    ["w_corresponding", "Other Author and 刘行", "B", "corresponding_author = {2},", 2026],
+    ["v_a_other", "Other Author and Liu, Hang", "A", "corresponding_author = {1},", 2026],
+    ["u_other", "Other Author and 刘行", "C", "student_author = {2},", 2026],
+    ["a_newest", "Other Author and Hang Liu", "C", "", 2027]
+  ]
+  File.write(path, papers.reverse.map do |key, authors, ccf, role, year|
+    "@article{#{key}, title={#{key}}, author={#{authors}}, journal={Journal}, year={#{year}}, " \
+      "ccf={#{ccf}}, #{role} status={published}, public={true}}"
+  end.join("\n"))
+  sorted = bibliography.read
+  expected = %w[a_newest z_t1_first y_first w_corresponding x_student v_a_other u_other]
+  check(sorted.map { |paper| paper["key"] } == expected, "Year and authorship groups should sort independently of label visibility.")
 end
 puts "Bibliography checks passed."

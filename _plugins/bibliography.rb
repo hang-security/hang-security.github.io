@@ -116,10 +116,21 @@ module AcademicSite
       unless missing_keys.empty?
         Jekyll.logger.warn "Publications:", "_data/publication_settings.yml: selected_order contains unknown or non-public keys: #{missing_keys.join(', ')}"
       end
-      papers.sort_by { |paper| [-paper["year"].to_i, paper["title"].downcase, paper["key"]] }
+      papers.sort_by { |paper| [-paper["year"].to_i, publication_priority(paper), paper["title"].downcase, paper["key"]] }
     end
 
     private
+
+    def publication_priority(paper)
+      first = paper.fetch("authors").first
+      top_venue = %w[A T1].include?(paper["ccf_grade"])
+      return top_venue ? 0 : 1 if first["owner"]
+
+      owner_corresponds = paper.fetch("authors").any? { |author| author["owner"] && author["roles"].include?("corresponding") }
+      return 2 if owner_corresponds || first["roles"].include?("student")
+
+      top_venue ? 3 : 4
+    end
 
     def diagnostic(key, field, message)
       source = @entry_sources[key]
@@ -218,7 +229,7 @@ module AcademicSite
       if %w[journal conference].include?(kind) && !value(entry, :venue_classification).to_s.casecmp?("false")
         defaults = @venue_classifications[normalize(venue)] || {}
       end
-      @visible_classifications.filter_map do |key|
+      CLASSIFICATION_KINDS.filter_map do |key|
         explicit = value(entry, key.to_sym)
         # Awards, notes and ESI recognition apply to individual papers.
         inherited = %w[ccf jcr cas].include?(key) ? defaults[key] : nil
@@ -279,6 +290,7 @@ module AcademicSite
       end
 
       author_list = authors(entry)
+      tags = classifications(entry, venue, kind)
       {
         "key" => entry.key, "id" => "pub-#{Digest::SHA256.hexdigest(entry.key)[0, 16]}",
         "title" => title, "authors" => author_list, "venue" => venue, "year" => year,
@@ -293,7 +305,8 @@ module AcademicSite
         "patent_status" => patent_status,
         "pages" => display(value(entry, :pages))&.gsub("--", "–"),
         "doi" => doi, "doi_url" => doi && "https://doi.org/#{CGI.escape(doi).gsub('%2F', '/')}",
-        "classifications" => classifications(entry, venue, kind),
+        "ccf_grade" => tags.find { |tag| tag["kind"] == "ccf" }&.fetch("value"),
+        "classifications" => tags.select { |tag| @visible_classifications.include?(tag["kind"]) },
         "abstract" => display(value(entry, :abstract)), "keywords" => display(value(entry, :keywords)),
         "pdf" => value(entry, :pdf), "code" => value(entry, :code),
         "project" => value(entry, :project) || value(entry, :url), "bibtex" => citation(entry)

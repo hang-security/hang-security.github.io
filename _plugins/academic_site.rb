@@ -144,6 +144,11 @@ module AcademicSite
     end
 
     def visible_content
+      news = @data["news"]
+      unless news.nil? || (news.is_a?(Array) && news.all? { |entry| entry.is_a?(Hash) })
+        raise Jekyll::Errors::FatalException,
+              "_data/news.yml: use [] if there is no news, or list mappings with public, date and text."
+      end
       projects = Content.public_entries(@data["projects"])
       projects = projects.sort_by { |project| project["end"].to_s.empty? ? project["start"].to_s : project["end"].to_s }.reverse
       projects = projects.map.with_index(1) { |project, index| project.merge("anchor" => "public-project-#{index}") }
@@ -166,7 +171,7 @@ module AcademicSite
         "research" => Content.public_entries(@data["research"]),
         "projects" => projects,
         "courses" => courses,
-        "news" => Content.public_entries(@data["news"]).sort_by { |item| item["date"].to_s }.reverse,
+        "news" => Content.public_entries(news).sort_by { |item| item["date"].to_s }.reverse,
         "awards" => Content.public_entries(@data["awards"]).sort_by { |item| item["date"].to_s }.reverse,
         "services" => Content.public_entries(@data["services"]).sort_by { |item| item["date"].to_s }.reverse,
         "students_visible" => !!students_visible, "show_on_home" => !!students_visible && students["show_on_home"] == true,

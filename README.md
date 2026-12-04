@@ -145,6 +145,8 @@ selected_order:
   - ChineseJournalKey
 ```
 
+完整论文页先按年份倒序，再按以下顺序排列同年论文：本人第一作者且刊会为 CCF A 或 T1、本人第一作者的其他论文、本人通信作者或学生第一作者、本人其他署名论文。最后一组也优先显示 CCF A 或 T1。第一作者由 `author` 的顺序识别，学生第一作者须显式填写 `student_author = {1}`。CCF 标签的显示开关只控制页面标签，首页代表作顺序仍由 `selected_order` 管理。
+
 本地论文 PDF 放入 `assets/pdf/`，加入 `approved_assets` 并在 BibTeX 填根路径。获准使用的外部 PDF 或专利文件链接在 `_data/release.yml` 的 `approved_document_urls` 加入完整网址。先用官方页面核对 DOI、年份、作者和卷期。
 
 ## 论文等级与成果标签
@@ -190,7 +192,7 @@ venue_classifications:
 
 ## 新闻、项目、教学与学术活动
 
-**新闻 · `_data/news.yml`**。首页自动选日期最新的 3 条。
+**新闻 · `_data/news.yml`**。首页自动选日期最新的 3 条。没有新闻时保留 `[]`。添加第一条新闻时，把 `[]` 替换为下面的列表条目。
 
 ```yaml
 - public: true
