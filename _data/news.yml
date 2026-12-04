@@ -1,4 +1,22 @@
 # Each approved entry requires public: true, date (YYYY-MM-DD), text (en/zh or shared), optional url.
 - public: true
   date: "2026-11-17"
-  text: {en: "Congratulations on our paper 'Robust and Redactable Blockchain From Pre-Constrained Threshold Chameleon' Hash being accepted for publication in the IEEE Transactions on Information Forensics & Security.", zh: "恭喜我们的论文Robust and Redactable Blockchain From Pre-Constrained Threshold Chameleon Hash被CCF A类期刊IEEE Transactions on Information Forensics & Security录用！！！"}
+  text: {en: "Congratulations on our paper 'Robust and Redactable Blockchain From Pre-Constrained Threshold Chameleon Hash' being accepted for publication in the IEEE Transactions on Information Forensics & Security.", zh: "恭喜我们的论文Robust and Redactable Blockchain From Pre-Constrained Threshold Chameleon Hash被CCF A类期刊IEEE Transactions on Information Forensics & Security录用！！！"}
+- public: true
+  date: "2026-09-16"
+  text: {en: "Congratulations on our paper 'Registration-Based Pre-Constrained Conditional Privacy-Preserving Authentication Scheme for Digital Twin-Empowered Industrial IoT' being accepted for publication in the IEEE Transactions on Industrial Informatics.", zh: "恭喜我们的论文Registration-Based Pre-Constrained Conditional Privacy-Preserving Authentication Scheme for Digital Twin-Empowered Industrial IoT被中科院1区Top期刊IEEE Transactions on Industrial Informatics录用！！！"}
+- public: true
+  date: "2026-08-17"
+  text: {en: "Congratulations on our paper 'Blockchain-Aided Authenticated Key Agreement With Message-Dependent Traceability for WBANs' being accepted for publication in the IEEE Transactions on Network and Service Management.", zh: "恭喜我们的论文Blockchain-Aided Authenticated Key Agreement With Message-Dependent Traceability for WBANs被中科院2区期刊IEEE Transactions on Network and Service Management录用！！！"}
+- public: true
+  date: "2026-07-23"
+  text: {en: "Congratulations on our paper 'Expressive Dynamic Threshold Attribute-Based Anonymous Credentials With Succinct Showing' being accepted for publication in the IEEE Transactions on Information Forensics & Security.", zh: "恭喜我们的论文Expressive Dynamic Threshold Attribute-Based Anonymous Credentials With Succinct Showing被CCF A类期刊IEEE Transactions on Information Forensics & Security录用！！！"}
+- public: true
+  date: "2026-05-25"
+  text: {en: "Congratulations on our paper 'PVCA: Privacy-Preserving and Verifiable Cross-System Authorization for Platoon Communications in VANETs' being accepted for publication in the IEEE Transactions on Dependable and Secure Computing.", zh: "恭喜我们的论文PVCA: Privacy-Preserving and Verifiable Cross-System Authorization for Platoon Communications in VANETs被CCF A类期刊IEEE Transactions on Dependable and Secure Computing录用！！！"}
+- public: true
+  date: "2026-04-06"
+  text: {en: "Congratulations on our paper 'Traceable Fine-Grained Data Sharing With Dual Policy Control for VANETs' being accepted for publication in the IEEE Transactions on Mobile Computing.", zh: "恭喜我们的论文Traceable Fine-Grained Data Sharing With Dual Policy Control for VANETs被CCF A类期刊IEEE Transactions on Mobile Computing录用！！！"}
+- public: true
+  date: "2026-02-27"
+  text: {en: "Congratulations on our paper 'Identity-Based Conditional Broadcast Proxy Re-encryption Based on SM9' being accepted for publication in the SCIENTIA SINICA Informationis.", zh: "恭喜我们的论文'基于SM9的标识条件广播代理重加密'被CCF T1类期刊中国科学: 信息科学录用！！！"}
