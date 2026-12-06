@@ -1,0 +1,6 @@
+<link rel="stylesheet" href="{{ '/assets/css/analytics.css' | relative_url }}">
+<script src="{{ '/assets/js/analytics.js' | relative_url }}" id="academic-analytics" defer
+        data-measurement-id="{{ analytics_id | escape }}"
+        data-origin="{{ site.analytics.production_origin | escape }}"
+        data-frame-path="{{ '/analytics-frame.html' | relative_url }}"
+        data-page-path="{{ page.url | relative_url | escape }}"></script>

@@ -1,0 +1,38 @@
+.analytics-preferences {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--link);
+  font: inherit;
+  text-decoration: underline;
+  cursor: pointer;
+}
+.analytics-notice {
+  position: fixed;
+  z-index: 5;
+  inset-inline-end: 1rem;
+  inset-block-end: 1rem;
+  width: min(24rem, calc(100% - 2rem));
+  max-height: calc(100dvh - 2rem);
+  overflow: auto;
+  padding: .95rem 1rem;
+  border: 1px solid var(--strong-line);
+  border-radius: .25rem;
+  background: var(--paper);
+}
+.analytics-notice h2 { font: 650 .98rem/1.38 var(--sans); }
+.analytics-notice p { margin-block: .4rem .7rem; font-size: .86rem; }
+.analytics-actions { display: flex; justify-content: flex-end; gap: .5rem; flex-wrap: wrap; }
+@media print {
+  .analytics-notice { display: none; }
+}
+/* Keep the tag document rendered with its own viewport and out of the interface. */
+.analytics-frame {
+  position: fixed;
+  inset: 0 auto auto 0;
+  inline-size: 1px;
+  block-size: 1px;
+  border: 0;
+  clip-path: inset(100%);
+  pointer-events: none;
+}

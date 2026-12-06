@@ -1,9 +1,9 @@
 {% assign resource_paper = include.paper %}
 {% assign pdf = resource_paper.pdf | public_link %}
-{% if pdf %}<a href="{{ pdf | escape }}">{{ t.pdf }}</a>{% endif %}
+{% if pdf %}<a href="{{ pdf | escape }}"{% if analytics_enabled %} data-analytics-event="paper_pdf_click"{% endif %}>{{ t.pdf }}</a>{% endif %}
 {% include publication-classifications.html paper=resource_paper inline_ranks=true %}
-{% if resource_paper.doi_url %}<a href="{{ resource_paper.doi_url | escape }}">{{ t.doi }}</a>{% endif %}
+{% if resource_paper.doi_url %}<a href="{{ resource_paper.doi_url | escape }}"{% if analytics_enabled %} data-analytics-event="paper_doi_click"{% endif %}>{{ t.doi }}</a>{% endif %}
 {% assign code = resource_paper.code | public_link %}
-{% if code %}<a href="{{ code | escape }}">{{ t.code }}</a>{% endif %}
+{% if code %}<a href="{{ code | escape }}"{% if analytics_enabled %} data-analytics-event="paper_code_click"{% endif %}>{{ t.code }}</a>{% endif %}
 {% assign project = resource_paper.project | public_link %}
 {% if project %}<a href="{{ project | escape }}">{{ t.project_page }}</a>{% endif %}

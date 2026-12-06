@@ -23,7 +23,7 @@
 {%- capture links -%}
   {% if address %}
     <li class="profile-contact" data-email-contact>
-      <a href="mailto:{{ address | escape }}" data-email-link>{% include profile-icon.html name="email" %}{{ t.email }}</a>
+      <a href="mailto:{{ address | escape }}" data-email-link{% if analytics_enabled %} data-analytics-event="email_click"{% endif %}>{% include profile-icon.html name="email" %}{{ t.email }}</a>
       <button class="profile-copy" type="button" data-copy-email data-success="{{ t.email_copied | escape }}" data-failure="{{ t.email_copy_failed | escape }}" aria-label="{{ t.copy_email | escape }}" title="{{ t.copy_email | escape }}" hidden>{% include profile-icon.html name="copy" %}</button>
       <input type="text" value="{{ address | escape }}" aria-label="{{ t.email | escape }}" readonly hidden data-email-value>
       <span class="copy-status" role="status" data-email-status></span>
@@ -32,7 +32,7 @@
   {%- for platform in t.platforms -%}
     {%- assign platform_key = platform[0] -%}
     {%- assign platform_url = profile.links[platform_key] | public_link -%}
-    {%- if platform_url -%}<li><a href="{{ platform_url | escape }}">{% include profile-icon.html name=platform_key %}{{ platform[1] }}</a></li>{%- endif -%}
+    {%- if platform_url -%}<li><a href="{{ platform_url | escape }}"{% if analytics_enabled %}{% case platform_key %}{% when 'dblp' %} data-analytics-event="dblp_click"{% when 'orcid' %} data-analytics-event="orcid_click"{% when 'scholar' %} data-analytics-event="scholar_click"{% endcase %}{% endif %}>{% include profile-icon.html name=platform_key %}{{ platform[1] }}</a></li>{%- endif -%}
   {%- endfor -%}
   {%- if cv_file -%}<li><a href="{{ cv_file | escape }}" download>{% include profile-icon.html name="document" %}{{ t.cv_link }}</a></li>{%- endif -%}
 {%- endcapture -%}

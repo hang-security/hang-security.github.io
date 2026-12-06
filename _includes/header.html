@@ -12,7 +12,7 @@
       {% include home-nav-links.html %}
     </nav>
     <div class="preferences">
-      <a class="language-link" href="{{ alternate | relative_url }}" data-language-switch hreflang="{{ site.data.i18n[other_lang].language }}" lang="{{ site.data.i18n[other_lang].language }}" aria-label="{{ t.switch_language }}">{{ t.switch_label }}</a>
+      <a class="language-link" href="{{ alternate | relative_url }}" data-language-switch{% if analytics_enabled %} data-analytics-event="language_switch"{% endif %} hreflang="{{ site.data.i18n[other_lang].language }}" lang="{{ site.data.i18n[other_lang].language }}" aria-label="{{ t.switch_language }}">{{ t.switch_label }}</a>
       <button class="theme-button" type="button" data-theme-toggle data-dark-label="{{ t.theme }}" data-light-label="{{ t.theme_light }}" aria-label="{{ t.theme }}" aria-pressed="false" hidden>
         <span class="theme-icon" aria-hidden="true"></span>
       </button>
