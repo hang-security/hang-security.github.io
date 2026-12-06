@@ -17,11 +17,6 @@
   {%- if site.home_layout == 'b' -%}{%- assign home_layout = 'b' -%}{%- endif -%}
   {%- assign document_title = site_name | append: ' | ' | append: t.home_title -%}
 {%- endif -%}
-{%- assign analytics_id = site.analytics.measurement_id | strip -%}
-{%- assign analytics_enabled = false -%}
-{%- if jekyll.environment == 'production' and site.analytics.enabled == true and site.analytics.provider == 'google' and site.url == site.analytics.production_origin and site.baseurl == '' and analytics_id != '' -%}
-  {%- assign analytics_enabled = true -%}
-{%- endif -%}
 <!doctype html>
 <html lang="{{ t.language }}">
 <head>
@@ -57,8 +52,10 @@
   {% endif %}
   <script src="{{ '/assets/js/theme.js' | relative_url }}"></script>
   <link rel="stylesheet" href="{{ '/assets/css/site.css' | relative_url }}">
+  {% if jekyll.environment == 'production' and site.url == 'https://hang-security.github.io' and site.baseurl == '' %}
+  <script src="{{ '/assets/js/clear-retired-storage.js' | relative_url }}" defer></script>
+  {% endif %}
   <script src="{{ '/assets/js/site.js' | relative_url }}" defer></script>
-  {% if analytics_enabled %}{% include analytics-head.html %}{% endif %}
 </head>
 <body id="top" class="page-{{ page.page_kind }}"{% if home_layout %} data-home-layout="{{ home_layout }}"{% endif %}>
   <a class="skip-link" href="#main">{{ t.skip }}</a>
@@ -76,14 +73,10 @@
     <div class="footer-inner">
       <div class="footer-meta">
         <span>© {{ site_name | escape }}</span>
-        {% if analytics_enabled %}
-          <button class="analytics-preferences" type="button" data-analytics-preferences aria-controls="analytics-notice" aria-expanded="false" hidden>{{ t.analytics.preferences }}</button>
-        {% endif %}
         {% if site.data.content_updated %}<span>{{ t.content_updated }} <time datetime="{{ site.data.content_updated }}">{{ site.data.content_updated }}</time></span>{% endif %}
       </div>
       <a href="#top">{{ t.footer_top }} <span aria-hidden="true">↑</span></a>
     </div>
   </footer>
-  {% if analytics_enabled %}{% include analytics-notice.html %}{% endif %}
 </body>
 </html>

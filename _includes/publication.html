@@ -1,7 +1,7 @@
 {% assign paper = include.paper %}
 {% assign destination = lang_prefix | append: '/publications/' | relative_url %}
 <li class="publication{% if include.compact %} publication--compact{% endif %}"{% unless include.compact %} id="{{ paper.id }}" data-paper data-year="{{ paper.year }}" data-type="{{ paper.type }}" data-language="{{ paper.language }}" data-venue="{{ paper.venue_key | escape }}" data-venue-name="{{ paper.venue | escape }}" data-research="{{ paper.research | join: ' ' | escape }}" data-owner-first-or-corresponding="{{ paper.owner_first_or_corresponding }}" data-keywords="{{ paper.keywords | escape }}"{% endunless %}>
-  <article{% if analytics_enabled %} data-analytics-paper="{{ paper.key | escape }}" data-analytics-venue="{{ paper.venue_abbreviation | default: paper.venue_citation | default: paper.venue | escape }}" data-analytics-year="{{ paper.year | escape }}" data-analytics-ccf="{{ paper.ccf_grade | escape }}"{% endif %}>
+  <article>
     <h3 class="publication-title" lang="{{ paper.language }}">{% if include.compact %}<a href="{{ destination }}#{{ paper.id }}">{{ paper.title | escape }}</a>{% else %}{{ paper.title | escape }}{% endif %}</h3>
     {% include publication-details.html paper=paper %}
     {% if paper.status != 'published' %}

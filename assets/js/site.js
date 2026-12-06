@@ -98,7 +98,6 @@ for (const button of document.querySelectorAll("[data-copy]")) {
     try {
       await navigator.clipboard.writeText(citation.textContent);
       status.textContent = button.dataset.success;
-      button.dispatchEvent(new Event("academic:bibtex-copied", { bubbles: true }));
     } catch {
       disclosure.open = true;
       const range = document.createRange();
@@ -122,7 +121,6 @@ if (emailContact) {
       await navigator.clipboard.writeText(field.value);
       field.hidden = true;
       status.textContent = button.dataset.success;
-      button.dispatchEvent(new Event("academic:email-copied", { bubbles: true }));
     } catch {
       field.hidden = false;
       field.focus();

@@ -1,7 +1,0 @@
-{% assign analytics_asset_version = site.time | date: "%s" %}
-<link rel="stylesheet" href="{{ '/assets/css/analytics.css' | relative_url }}">
-<script src="{{ '/assets/js/analytics.js' | relative_url }}?v={{ analytics_asset_version }}" id="academic-analytics" defer
-        data-measurement-id="{{ analytics_id | escape }}"
-        data-origin="{{ site.analytics.production_origin | escape }}"
-        data-frame-path="{{ '/analytics-frame.html' | relative_url }}?v={{ analytics_asset_version }}"
-        data-page-path="{{ page.url | relative_url | escape }}"></script>

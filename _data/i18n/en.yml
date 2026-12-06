@@ -172,11 +172,3 @@ cas_zones:
   "2": CAS Zone 2
   "3": CAS Zone 3
   "4": CAS Zone 4
-
-analytics:
-  preferences: Privacy and analytics
-  description: With your consent, Google Analytics uses cookies to measure visits, page interactions and traffic sources, including approximate location and device or browser type. You can change your choice from this page’s footer at any time.
-  google_privacy: How Google uses this data
-  reject: Reject
-  allow: Allow analytics
-  withdraw: Withdraw consent

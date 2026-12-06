@@ -43,7 +43,7 @@
     {% assign home_papers = site.data.selected_publications | slice: 0, home_limit %}
     {% include author-role-legend.html papers=home_papers %}
     {% include selected-publications.html limit=home_limit %}
-    <p class="selected-publications-more"><a class="text-link" href="{{ lang_prefix | append: '/publications/' | relative_url }}"{% if analytics_enabled %} data-analytics-event="view_all_publications"{% endif %}>{{ t.view_all_publications }} <span aria-hidden="true">→</span></a></p>
+    <p class="selected-publications-more"><a class="text-link" href="{{ lang_prefix | append: '/publications/' | relative_url }}">{{ t.view_all_publications }} <span aria-hidden="true">→</span></a></p>
   </section>
 {% endif %}
 

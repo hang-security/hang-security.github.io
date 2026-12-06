@@ -329,7 +329,7 @@ module AcademicSite
         "selected" => @selected_keys.include?(entry.key) || value(entry, :selected)&.downcase == "true",
         "research" => value(entry, :research).to_s.split(/\s*,\s*/).map(&:strip).uniq & @research_ids,
         "venue_key" => normalize(venue_label || venue), "venue_label" => chinese_venue ? nil : venue_label,
-        "venue_citation" => venue_citation, "venue_abbreviation" => venue_label,
+        "venue_citation" => venue_citation,
         "volume" => display(value(entry, :volume)),
         "issue" => display(value(entry, kind == "patent" ? :issue : :number) || value(entry, :issue)),
         "patent_number" => kind == "patent" ? value(entry, :number) : nil,

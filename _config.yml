@@ -14,11 +14,6 @@ liquid:
 home_layout: a
 news_limit: 3
 home_publications_limit: 6
-analytics:
-  enabled: true
-  provider: google
-  measurement_id: "G-95J9QXRV58"
-  production_origin: "https://hang-security.github.io"
 exclude:
   - AGENTS.md
   - README.md
