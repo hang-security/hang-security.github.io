@@ -4,6 +4,7 @@
   if (parent === window) return;
 
   let measurementId;
+  let ready = false;
   window.dataLayer = [];
   function gtag() {
     window.dataLayer.push(arguments);
@@ -39,13 +40,18 @@
 
     const script = document.createElement("script");
     script.async = true;
+    script.addEventListener("load", () => { ready = true; }, { once: true });
     script.referrerPolicy = "no-referrer";
     script.src = `https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(measurementId)}`;
     document.head.append(script);
   };
 
-  window.sendAcademicAnalytics = (name, params) => {
+  window.isAcademicAnalyticsReady = () => ready;
+
+  window.sendAcademicAnalytics = (name, params, onSent) => {
     if (!measurementId) return;
-    gtag("event", name, { ...JSON.parse(params), send_to: measurementId });
+    const options = { ...JSON.parse(params), send_to: measurementId };
+    if (onSent) options.event_callback = onSent;
+    gtag("event", name, options);
   };
 })();

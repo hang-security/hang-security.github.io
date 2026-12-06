@@ -79,7 +79,7 @@ def check(destination, origin, baseurl):
         if relative == "analytics-frame.html":
             assert page.meta["robots"] == "noindex, nofollow"
             assert page.meta["referrer"] == "no-referrer"
-            assert page.links == [f"{baseurl}/assets/js/analytics-frame.js"]
+            assert [urlsplit(link).path for link in page.links] == [f"{baseurl}/assets/js/analytics-frame.js"]
             find_target(origin + page.links[0])
             continue
         if relative in legacy_routes:

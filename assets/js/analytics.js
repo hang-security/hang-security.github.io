@@ -59,7 +59,7 @@
       const context = isolatedFrame.contentWindow;
       if (!context.startAcademicAnalytics) return;
       context.startAcademicAnalytics(measurementId, pageLocation, referrer, document.title);
-      send = (name, parameters) => context.sendAcademicAnalytics(name, JSON.stringify(parameters));
+      send = (name, parameters, onSent) => context.sendAcademicAnalytics(name, JSON.stringify(parameters), onSent);
       for (const [name, parameters] of pending.splice(0)) send(name, parameters);
     }, { once: true });
     frame = isolatedFrame;
@@ -106,7 +106,7 @@
     activeSince = consent === "granted" && document.visibilityState === "visible" && document.hasFocus() ? now : null;
   }
 
-  function track(name, parameters = {}) {
+  function track(name, parameters = {}, onSent) {
     if (consent !== "granted") return;
     updateEngagement();
     const duration = Math.floor(engagementMs);
@@ -114,7 +114,7 @@
       parameters.engagement_time_msec = duration;
       engagementMs -= duration;
     } else if (name === "user_engagement") return;
-    if (send) send(name, parameters);
+    if (send) send(name, parameters, onSent);
     else if (pending.length < 32) pending.push([name, parameters]);
   }
 
@@ -126,34 +126,61 @@
   });
   window.addEventListener("pagehide", () => track("user_engagement"));
 
-  function trackPaper(name, element) {
+  function paperParameters(element) {
     const paper = element.closest("[data-analytics-paper]");
-    if (!paper) return;
-    track(name, {
+    if (!paper) return null;
+    return {
       paper_id: paper.dataset.analyticsPaper,
       venue: paper.dataset.analyticsVenue || "unknown",
       publication_year: paper.dataset.analyticsYear || "unknown",
       ccf_rank: paper.dataset.analyticsCcf || "unclassified",
-    });
+    };
   }
 
   const paperActions = new Set(["paper_doi_click", "paper_pdf_click", "paper_code_click"]);
-  const siteActions = new Set(["email_click", "dblp_click", "orcid_click", "scholar_click", "view_all_publications"]);
+  const siteActions = new Set(["email_click", "dblp_click", "orcid_click", "scholar_click", "view_all_publications", "language_switch"]);
   function handleLink(event) {
-    if (event.type === "auxclick" && event.button !== 1) return;
+    if (consent !== "granted" || (event.type === "auxclick" && event.button !== 1)) return;
     const link = event.target.closest("a[data-analytics-event]");
     if (!link) return;
     const name = link.dataset.analyticsEvent;
-    if (paperActions.has(name)) trackPaper(name, link);
-    else if (siteActions.has(name)) track(name);
-    else if (name === "language_switch") {
-      track(name, { target_language: link.hreflang === "zh-CN" ? "zh" : "en" });
+    if (!paperActions.has(name) && !siteActions.has(name)) return;
+
+    const parameters = paperActions.has(name) ? paperParameters(link) : {};
+    if (!parameters) return;
+    if (name === "language_switch") parameters.target_language = link.hreflang === "zh-CN" ? "zh" : "en";
+
+    // Allow ordinary same-tab clicks to dispatch before the analytics frame is destroyed.
+    const unloads = event.type === "click" && event.button === 0 && !event.defaultPrevented &&
+      !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey &&
+      (!link.target || link.target === "_self") && !link.hasAttribute("download") &&
+      /^https?:$/.test(link.protocol);
+    if (!unloads || !frame?.contentWindow.isAcademicAnalyticsReady?.()) {
+      track(name, parameters);
+      return;
     }
+
+    event.preventDefault();
+    const destination = link.href;
+    let navigated = false;
+    function navigate() {
+      if (navigated) return;
+      navigated = true;
+      clearTimeout(deadline);
+      // The child document can be discarded before it receives its own pagehide.
+      frame?.contentWindow.dispatchEvent(new PageTransitionEvent("pagehide"));
+      location.assign(destination);
+    }
+    const deadline = setTimeout(navigate, 180);
+    track(name, parameters, navigate);
   }
 
   document.addEventListener("click", handleLink);
   document.addEventListener("auxclick", handleLink);
-  document.addEventListener("academic:bibtex-copied", (event) => trackPaper("bibtex_copy", event.target));
+  document.addEventListener("academic:bibtex-copied", (event) => {
+    const parameters = paperParameters(event.target);
+    if (parameters) track("bibtex_copy", parameters);
+  });
   document.addEventListener("academic:email-copied", () => track("email_copy"));
 
   const filters = document.querySelector("[data-filters]");
